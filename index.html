@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d5fd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Our trip</title>
+<meta name="claude:search" content="A shared trip companion for two travellers. It shows the day-by-day itinerary, a route view with one-tap map links for every stop, a shared task checklist and a shared notes feed. Like a joint travel planner or itinerary app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#14202b,#e9eef5);--mut:light-dark(#5b6876,#98a6b6);--sea:light-dark(#1d5fd6,#3b7ef0);--sea2:light-dark(#e8f0ff,#16243a);--cor:light-dark(#f2552c,#ff7a52);--line:light-dark(#e3e8ef,#243245);--card:light-dark(#f6f8fb,#132033)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+a{color:var(--sea)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:22px 16px 0}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+#ttl{font-size:clamp(30px,7vw,46px)}
+#sub{opacity:.9;margin-top:6px}
+.who{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px}
+.who select{background:#fff;color:#14202b;border:0;border-radius:999px;padding:8px 10px;min-height:40px}
+.count{display:flex;gap:18px;margin:18px 0 0;flex-wrap:wrap}
+.count b{display:block;font:600 30px/1 Prompt,sans-serif}
+.count span{font-size:13px;opacity:.85}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:12px 6px;border-radius:12px 12px 0 0;font-weight:600;min-width:62px;opacity:.8}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+#banner{display:none;background:var(--cor);color:#fff;padding:8px 16px;font-size:14px;text-align:center}
+main{padding:18px 16px 110px}
+section[hidden]{display:none}
+.btn{background:var(--sea);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
+.ghost{background:transparent;color:var(--sea);border:1.5px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut)}
+input[type=text],input[type=date],input:not([type]),select,textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1 id="ttl">Our trip</h1><div id="sub">Itinerary loading…</div></div>
+   <label class="who">Writing as <select id="me"></select></label>
+  </div>
+  <div class="count" id="count"></div>
+  <nav id="tabs">
+   <a href="#plan">Plan</a><a href="#map">Map</a><a href="#budget">Budget</a><a href="#tasks">Tasks</a><a href="#notes">Notes</a>
+  </nav>
+ </div>
+</header>
+<div id="banner"></div>
+
+<main class="wrap">
+
+<style>
+.day{border:1.5px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.day.today{border-color:var(--cor);box-shadow:0 0 0 2px var(--cor)}
+.dh{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card)}
+.dn{background:var(--sea);color:#fff;border-radius:12px;width:52px;height:52px;display:grid;place-items:center;text-align:center;font:600 12px/1.1 Prompt,sans-serif;flex:none}
+.dn b{font-size:20px;display:block}
+.dh h3{font-size:18px}
+.dh .ed{margin-inline-start:auto}
+.stops{list-style:none;margin:0;padding:6px 14px 14px}
+.stops li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.stops li input{width:26px;height:26px;margin:6px 0 0;accent-color:var(--cor)}
+.stops li.done b{text-decoration:line-through;color:var(--mut);font-weight:400}
+.dprog{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mut)}
+.dprog .bar{flex:1;width:90px;height:6px;margin:0}
+.day.alldone .dh{background:var(--sea2)}
+.stops li:last-child{border-bottom:0}
+.tm{font-weight:600;color:var(--sea);font-size:14px;padding-top:2px}
+.pin{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sea2);text-decoration:none;font-size:18px}
+.pin svg{width:20px;height:20px;fill:var(--sea)}
+.dnote{padding:0 14px 14px;color:var(--mut);font-size:14px}
+</style>
+<section id="plan">
+ <div class="row" style="justify-content:space-between;margin-bottom:14px">
+  <h2 style="font-size:24px">Day by day</h2>
+  <div class="row"><button class="btn ghost" id="editTrip">Trip details</button><button class="btn" id="addDay">Add day</button></div>
+ </div>
+ <div id="days"></div>
+</section>
+
+<style>
+.route{position:relative;padding-inline-start:28px}
+.route::before{content:"";position:absolute;inset-inline-start:11px;top:8px;bottom:8px;width:3px;background:var(--sea);border-radius:3px}
+.rday{margin:0 0 18px}
+.rday h3{font-size:17px;margin-bottom:8px;position:relative}
+.rday h3::before{content:"";position:absolute;inset-inline-start:-24px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--cor);border:3px solid var(--bg)}
+.rstop{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:6px;text-decoration:none;color:var(--ink);min-height:52px}
+.rstop span{flex:1}
+.rstop small{display:block;color:var(--mut)}
+.dir{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;font-weight:600;text-decoration:none;background:var(--sea);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+</style>
+<section id="map" hidden>
+ <h2 style="font-size:24px;margin-bottom:6px">Route</h2>
+ <p class="small" style="margin:0 0 16px">Tap a stop to open it in Google Maps, or open a whole day's route with directions.</p>
+ <div id="route" class="route"></div>
+</section>
+
+<style>
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.big div{background:var(--card);border-radius:16px;padding:12px}
+.big b{display:block;font:600 clamp(19px,5vw,28px)/1.15 Prompt,sans-serif}
+.big .neg{color:var(--cor)}
+.eform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:0 14px;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:520px){.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cats{margin:18px 0}
+.cr{display:grid;grid-template-columns:96px minmax(0,1fr) 84px;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.cr .bar{margin:0}
+.cr span:last-child{text-align:end;font-weight:600}
+.settle{background:var(--sea2);border-radius:16px;padding:14px;margin-bottom:18px}
+.exp{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.exp .tx{flex:1}
+.exp .am{text-align:end;font-weight:600}
+.exp .am small{display:block;font-weight:400;color:var(--mut)}
+h3.sec{font-size:18px;margin:18px 0 8px}
+</style>
+<section id="budget" hidden>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px">
+  <h2 style="font-size:24px">Budget</h2>
+  <button class="btn ghost" id="bset">Budget &amp; rate</button>
+ </div>
+ <div class="big" id="bsum"></div>
+ <div class="bar"><i id="bbar"></i></div>
+ <form id="eform">
+  <div class="eform">
+   <input id="eamt" inputmode="decimal" placeholder="Amount" autocomplete="off" aria-label="Amount">
+   <div class="seg" id="ecur"><button type="button" data-cur="JPY" aria-pressed="true">¥ JPY</button><button type="button" data-cur="THB" aria-pressed="false">฿ THB</button></div>
+  </div>
+  <div class="g3">
+   <select id="ecat" aria-label="Category"><option>Food</option><option>Shopping</option><option>Souvenirs</option><option>Activities</option><option>Transport</option><option>Tips</option><option>Other</option></select>
+   <select id="epay" aria-label="Paid by"></select>
+   <select id="esplit" aria-label="Split"><option value="shared">Shared 50/50</option><option value="personal">Personal</option></select>
+   <select id="eday" aria-label="Day"></select>
+   <input id="enote" placeholder="What for? (optional)" autocomplete="off" style="grid-column:span 2">
+  </div>
+  <button class="btn" style="width:100%">Add expense</button>
+ </form>
+ <div class="cats" id="bcats"></div>
+ <div class="settle" id="bsettle"></div>
+ <h3 class="sec">Spending by day</h3>
+ <div id="bdays"></div>
+ <h3 class="sec">All expenses</h3>
+ <div id="elist"></div>
+</section>
+
+<style>
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+.filters{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.task{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:26px;height:26px;accent-color:var(--cor);flex:none}
+.task .tx{flex:1}
+.task.done .tx b{text-decoration:line-through;color:var(--mut);font-weight:400}
+.tag{font-size:12px;background:var(--sea2);color:var(--sea);border-radius:999px;padding:2px 8px;margin-inline-end:4px}
+.x{border:0;background:none;color:var(--mut);width:44px;height:44px;border-radius:12px;font-size:20px;flex:none}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--cor);width:0}
+</style>
+<section id="tasks" hidden>
+ <h2 style="font-size:24px;margin-bottom:10px">Tasks</h2>
+ <div class="bar"><i id="tbar"></i></div>
+ <form class="add" id="tform">
+  <input id="tin" placeholder="Add a task, e.g. exchange money" autocomplete="off">
+  <button class="btn">Add</button>
+ </form>
+ <div class="row" style="flex-wrap:nowrap">
+  <select id="tcat" aria-label="Category"><option>To do</option><option>Packing</option><option>Booking</option><option>Shopping</option></select>
+  <select id="twho" aria-label="Who"></select>
+ </div>
+ <div class="filters" id="tfil"></div>
+ <div id="tlist"></div>
+</section>
+
+<style>
+.note{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}
+.note p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.nm{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.nm .x{margin-inline-start:auto;width:36px;height:36px}
+</style>
+<section id="notes" hidden>
+ <h2 style="font-size:24px;margin-bottom:10px">Notes</h2>
+ <form id="nform" style="display:grid;gap:8px;margin-bottom:16px">
+  <textarea id="nin" placeholder="Write a note: a restaurant to try, a hotel Wi-Fi password, something you saw…"></textarea>
+  <div class="row" style="flex-wrap:nowrap"><select id="nday" aria-label="Link to day"></select><button class="btn" style="flex:none">Save note</button></div>
+ </form>
+ <div class="filters" id="nfil"></div>
+ <div id="nlist"></div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,30,.55)}
+.dlg{padding:18px;display:grid;gap:10px}
+.dlg label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.srow{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:6px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:8px}
+.srow .full{grid-column:2/3}
+</style>
+<style>
+#fx{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;background:var(--cor);color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 20px;font:600 17px Prompt,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#fxp{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;max-width:420px;margin-inline-start:auto;background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#fxp[hidden]{display:none}
+.fxr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.fxr input{font:600 24px Prompt,sans-serif;min-height:56px}
+#fxout{font:600 clamp(30px,9vw,40px)/1.1 Prompt,sans-serif;color:var(--sea);margin:12px 0 4px;overflow-wrap:anywhere}
+.fxc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+</style>
+<button id="fx" aria-expanded="false" aria-controls="fxp">¥ → ฿</button>
+<div id="fxp" hidden>
+ <div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="fxt">Yen to baht</b><button class="chip" id="fxs" type="button">⇄ Swap</button></div>
+ <div class="fxr"><input id="fxin" inputmode="decimal" placeholder="0" aria-label="Amount to convert" autocomplete="off"><span id="fxu" style="font-weight:600">¥</span></div>
+ <div id="fxout">฿0</div>
+ <div class="small" id="fxr"></div>
+ <div class="fxc" id="fxq"></div>
+</div>
+
+<dialog id="dlg"><form method="dialog" class="dlg" id="dform"></form></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const local=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=local(Date.now());
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>{const d=pd(s);return d?d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):''};
+const gmap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
+
+const S={meta:{},days:new Map(),tasks:new Map(),notes:new Map(),expenses:new Map()};
+let db=null,ro=false,tf='All',nf='All';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const people=()=>(S.meta.people&&S.meta.people.length?S.meta.people:['Me','Wife']);
+const me=()=>{const p=people(),v=ls.get('trip-me');return p.includes(v)?v:p[0]};
+const banner=t=>{const b=$('#banner');b.textContent=t||'';b.style.display=t?'block':'none'};
+
+async function put(col,id,data){
+ if(!db){S[col==='trip'?'meta':col] instanceof Map?S[col].set(id,data):(S.meta=data);renderAll();return}
+ try{await db.doc(col+'/'+id).set(data)}catch(e){fail(e)}
+}
+async function patch(col,id,data){
+ if(!db){Object.assign(S[col].get(id),data);renderAll();return}
+ try{await db.doc(col+'/'+id).update(data)}catch(e){fail(e)}
+}
+async function del(col,id){
+ if(!db){S[col].delete(id);renderAll();return}
+ try{await db.doc(col+'/'+id).delete()}catch(e){fail(e)}
+}
+function fail(e){banner(e&&e.code==='permission-denied'?'Firebase refused the change. Check the Firestore rules in the README.':'Could not save just now. Please try again.')}
+
+/* header */
+function renderHead(){
+ const m=S.meta;
+ $('#ttl').textContent=m.title||'Our trip';
+ const ds=[...S.days.values()].map(d=>d.date).filter(Boolean).sort();
+ const st=m.start||ds[0],en=m.end||ds[ds.length-1];
+ $('#sub').textContent=[m.dest,st&&(fmt(st)+(en&&en!==st?' – '+fmt(en):''))].filter(Boolean).join(' · ')||'Add your trip details';
+ const sel=$('#me');sel.innerHTML=people().map(p=>`<option>${esc(p)}</option>`).join('');sel.value=me();
+ const done=[...S.tasks.values()].filter(t=>t.done).length,tot=S.tasks.size;
+ let c='';
+ if(st){const n=Math.round((pd(st)-pd(today))/864e5);const e=en?Math.round((pd(en)-pd(today))/864e5):n;
+  c+=n>0?`<div><b>${n}</b><span>days to go</span></div>`:e>=0?`<div><b>Day ${1-n}</b><span>on the trip</span></div>`:`<div><b>Home</b><span>trip finished</span></div>`}
+ c+=`<div><b>${S.days.size}</b><span>days planned</span></div><div><b>${done}/${tot}</b><span>tasks done</span></div><div><b>${S.notes.size}</b><span>notes</span></div>`;
+ $('#count').innerHTML=c;
+}
+$('#me').onchange=e=>{ls.set('trip-me',e.target.value);renderTasks();};
+
+const sortedDays=()=>[...S.days.entries()].sort((a,b)=>(a[1].n||0)-(b[1].n||0)||String(a[1].date).localeCompare(String(b[1].date)));
+
+/* plan */
+function renderPlan(){
+ const el=$('#days'),list=sortedDays();
+ if(!list.length){el.innerHTML='<div class="empty">No days yet. Your itinerary will appear here once it is added, or tap <b>Add day</b>.</div>';return}
+ el.innerHTML=list.map(([id,d])=>{
+  const st=d.stops||[],dn=st.filter(s=>s.done).length,all=st.length&&dn===st.length;
+  return `<article class="day${d.date===today?' today':''}${all?' alldone':''}">
+   <div class="dh"><div class="dn"><span>DAY</span><b>${esc(d.n)}</b></div>
+    <div><h3>${all?'✓ ':''}${esc(d.title||'Day '+d.n)}</h3><div class="small">${esc(fmt(d.date))}${d.hotel?' · 🛏 '+esc(d.hotel):''}</div>${st.length?`<div class="dprog"><div class="bar"><i style="width:${dn/st.length*100}%"></i></div><span>${dn}/${st.length} done</span></div>`:''}</div>
+    <button class="btn ghost ed" data-ed="${esc(id)}">Edit</button></div>
+   <ul class="stops">${st.map((s,i)=>`<li class="${s.done?'done':''}"><input type="checkbox" data-sd="${esc(id)}" data-si="${i}" ${s.done?'checked':''} aria-label="Mark ${esc(s.name)} done"><div>${s.t?`<span class="tm">${esc(s.t)}</span> `:''}<b>${esc(s.name)}</b>${s.note?`<div class="small">${esc(s.note)}</div>`:''}</div>${s.name?`<a class="pin" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)} in Google Maps">${PIN}</a>`:'<span></span>'}</li>`).join('')}</ul>
+   ${d.meals?`<div class="dnote">🍽 ${esc(d.meals)}</div>`:''}
+   ${daySpent(id)?`<div class="dnote">Spent this day: <b>${baht(daySpent(id))}</b></div>`:''}
+  </article>`}).join('');
+}
+$('#days').onclick=e=>{const b=e.target.closest('[data-ed]');if(b)editDay(b.dataset.ed)};
+$('#days').onchange=e=>{const c=e.target;if(!c.dataset.sd)return;const d=S.days.get(c.dataset.sd);if(!d)return;
+ const stops=(d.stops||[]).map((s,i)=>i===Number(c.dataset.si)?{...s,done:c.checked}:{...s});
+ if(!db){d.stops=stops;renderAll();return}patch('days',c.dataset.sd,{stops})};
+
+/* map / route */
+function renderRoute(){
+ const el=$('#route'),list=sortedDays();
+ if(!list.length){el.innerHTML='<div class="empty">Stops will show here once the itinerary is in.</div>';return}
+ el.innerHTML=list.map(([id,d])=>{
+  const st=(d.stops||[]).filter(s=>s.name);
+  const q=st.map(s=>s.place||s.name);
+  let dir='';
+  if(q.length>1){dir='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q[q.length-1])+(q.length>2?'&waypoints='+encodeURIComponent(q.slice(1,-1).slice(0,8).join('|')):'')}
+  return `<div class="rday"><h3>Day ${esc(d.n)} · ${esc(d.title||'')}</h3>
+   ${dir?`<a class="dir" href="${esc(dir)}" target="_blank" rel="noopener">Directions for the whole day ↗</a>`:''}
+   ${st.map(s=>`<a class="rstop" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener"><span><b>${esc(s.name)}</b>${s.t?`<small>${esc(s.t)}</small>`:''}</span><i class="pin">${PIN}</i></a>`).join('')||'<div class="small">No stops</div>'}
+  </div>`}).join('');
+}
+
+/* tasks */
+function renderTasks(){
+ $('#twho').innerHTML=['Both',...people()].map(p=>`<option>${esc(p)}</option>`).join('');
+ const cats=['All','Mine','To do','Packing','Booking','Shopping','Done'];
+ $('#tfil').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===tf}" data-c="${c}">${c}</button>`).join('');
+ const all=[...S.tasks.entries()].sort((a,b)=>(a[1].done-b[1].done)||(a[1].ts||0)-(b[1].ts||0));
+ const m=me();
+ const vis=all.filter(([,t])=>tf==='All'?true:tf==='Done'?t.done:tf==='Mine'?(t.who===m||t.who==='Both')&&!t.done:t.cat===tf);
+ const done=all.filter(([,t])=>t.done).length;
+ $('#tbar').style.width=(all.length?done/all.length*100:0)+'%';
+ $('#tlist').innerHTML=vis.length?vis.map(([id,t])=>`<div class="task${t.done?' done':''}"><input type="checkbox" data-t="${esc(id)}" ${t.done?'checked':''} aria-label="Done"><div class="tx"><b>${esc(t.text)}</b><div><span class="tag">${esc(t.cat||'To do')}</span><span class="small">${esc(t.who||'Both')}</span></div></div><button class="x" data-dt="${esc(id)}" aria-label="Delete task">×</button></div>`).join(''):'<div class="empty">Nothing here yet.</div>';
+}
+$('#tfil').onclick=e=>{const b=e.target.closest('[data-c]');if(b){tf=b.dataset.c;renderTasks()}};
+$('#tlist').onchange=e=>{const id=e.target.dataset.t;if(id)patch('tasks',id,{done:e.target.checked})};
+$('#tlist').onclick=e=>{const b=e.target.closest('[data-dt]');if(b)del('tasks',b.dataset.dt)};
+$('#tform').onsubmit=e=>{e.preventDefault();const v=$('#tin').value.trim();if(!v)return;$('#tin').value='';put('tasks',uid(),{text:v,done:false,cat:$('#tcat').value,who:$('#twho').value,by:me(),ts:Date.now()})};
+
+/* notes */
+function renderNotes(){
+ const list=sortedDays();
+ const cur=$('#nday').value;
+ $('#nday').innerHTML='<option value="">General note</option>'+list.map(([id,d])=>`<option value="${esc(id)}">Day ${esc(d.n)} · ${esc(d.title||'')}</option>`).join('');
+ $('#nday').value=cur;
+ $('#nfil').innerHTML=['All','General',...list.map(([id,d])=>'Day '+d.n)].map(c=>`<button class="chip" aria-pressed="${c===nf}" data-n="${esc(c)}">${esc(c)}</button>`).join('');
+ const dl=id=>{const d=S.days.get(id);return d?'Day '+d.n:'General'};
+ const all=[...S.notes.entries()].sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)).filter(([,n])=>nf==='All'||dl(n.day)===nf);
+ $('#nlist').innerHTML=all.length?all.map(([id,n])=>`<div class="note"><p>${esc(n.text)}</p><div class="nm"><span class="tag">${esc(dl(n.day))}</span>${esc(n.by||'')} · ${esc(new Date(n.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}<button class="x" data-dn="${esc(id)}" aria-label="Delete note">×</button></div></div>`).join(''):'<div class="empty">No notes yet.</div>';
+}
+$('#nfil').onclick=e=>{const b=e.target.closest('[data-n]');if(b){nf=b.dataset.n;renderNotes()}};
+$('#nlist').onclick=e=>{const b=e.target.closest('[data-dn]');if(b)del('notes',b.dataset.dn)};
+$('#nform').onsubmit=e=>{e.preventDefault();const v=$('#nin').value.trim();if(!v)return;$('#nin').value='';put('notes',uid(),{text:v,day:$('#nday').value,by:me(),ts:Date.now()})};
+
+/* budget */
+let cur=ls.get('trip-cur')||'JPY';
+const rate=()=>Number(S.meta.rate)||0.2125;
+const thb=e=>e.cur==='THB'?Number(e.amt)||0:(Number(e.amt)||0)*rate();
+const baht=n=>'฿'+Math.round(n).toLocaleString('en-US');
+const yen=n=>'¥'+Math.round(n).toLocaleString('en-US');
+const daySpent=id=>[...S.expenses.values()].filter(e=>e.day===id).reduce((a,e)=>a+thb(e),0);
+function renderBudget(){
+ $('#epay').innerHTML=people().map(p=>`<option>${esc(p)}</option>`).join('');$('#epay').value=me();
+ const dv=$('#eday').value,list=sortedDays();
+ $('#eday').innerHTML='<option value="">No day</option>'+list.map(([id,d])=>`<option value="${esc(id)}">Day ${esc(d.n)}</option>`).join('');
+ const td=list.find(([,d])=>d.date===today);$('#eday').value=dv||(td?td[0]:'');
+ document.querySelectorAll('#ecur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===cur));
+ const ex=[...S.expenses.entries()].sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+ const tot=ex.reduce((a,[,e])=>a+thb(e),0),bud=Number(S.meta.budget)||0,left=bud-tot;
+ $('#bsum').innerHTML=`<div><span class="small">Spent</span><b>${baht(tot)}</b><span class="small">${yen(tot/rate())}</span></div>`+
+  (bud?`<div><span class="small">${left<0?'Over budget':'Left of '+baht(bud)}</span><b class="${left<0?'neg':''}">${baht(Math.abs(left))}</b><span class="small">${yen(Math.abs(left)/rate())}</span></div>`:`<div><span class="small">Budget</span><b>Not set</b><span class="small">Tap Budget &amp; rate</span></div>`)+
+  `<div><span class="small">Rate</span><b>${(1/rate()).toFixed(2)}</b><span class="small">yen per baht</span></div>`;
+ $('#bbar').style.width=(bud?Math.min(100,tot/bud*100):0)+'%';
+ const cats={};ex.forEach(([,e])=>cats[e.cat||'Other']=(cats[e.cat||'Other']||0)+thb(e));
+ const cl=Object.entries(cats).sort((a,b)=>b[1]-a[1]),mx=cl[0]?cl[0][1]:1;
+ $('#bcats').innerHTML=cl.length?'<h3 class="sec" style="margin-top:0">By category</h3>'+cl.map(([c,v])=>`<div class="cr"><span>${esc(c)}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span>${baht(v)}</span></div>`).join(''):'';
+ const P=people(),paid={},sh={};P.forEach(p=>{paid[p]=0;sh[p]=0});
+ ex.forEach(([,e])=>{const v=thb(e),w=P.includes(e.by)?e.by:P[0];paid[w]+=v;if(e.split==='personal')sh[w]+=v;else P.forEach(p=>sh[p]+=v/P.length)});
+ const bal=P.map(p=>[p,paid[p]-sh[p]]),cred=bal.find(b=>b[1]>0.5),debt=bal.find(b=>b[1]<-0.5);
+ $('#bsettle').innerHTML=`<b>Who paid what</b><div class="small" style="margin:4px 0 8px">${P.map(p=>`${esc(p)} paid ${baht(paid[p])}`).join(' · ')}</div>`+(cred&&debt?`<div>${esc(debt[0])} owes ${esc(cred[0])} <b>${baht(cred[1])}</b> <span class="small">(${yen(cred[1]/rate())})</span></div>`:'<div>All square</div>');
+ $('#bdays').innerHTML=list.map(([id,d])=>{const v=daySpent(id);return `<div class="cr"><span>Day ${esc(d.n)}</span><div class="bar"><i style="width:${tot?v/tot*100:0}%"></i></div><span>${baht(v)}</span></div>`}).join('')||'<div class="small">No days yet</div>';
+ $('#elist').innerHTML=ex.length?ex.map(([id,e])=>{const d=S.days.get(e.day);return `<div class="exp"><div class="tx"><b>${esc(e.note||e.cat)}</b><div><span class="tag">${esc(e.cat)}</span><span class="small">${esc(e.by||'')}${e.split==='personal'?' · personal':''}${d?' · Day '+esc(d.n):''}</span></div></div><div class="am">${e.cur==='THB'?baht(e.amt):yen(e.amt)}<small>${e.cur==='THB'?yen(thb(e)/rate()):baht(thb(e))}</small></div><button class="x" data-de="${esc(id)}" aria-label="Delete expense">×</button></div>`}).join(''):'<div class="empty">No spending yet. Add the first expense above.</div>';
+}
+$('#ecur').onclick=e=>{const b=e.target.closest('[data-cur]');if(b){cur=b.dataset.cur;ls.set('trip-cur',cur);document.querySelectorAll('#ecur button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+$('#elist').onclick=e=>{const b=e.target.closest('[data-de]');if(b)del('expenses',b.dataset.de)};
+$('#eform').onsubmit=e=>{e.preventDefault();const a=parseFloat($('#eamt').value.replace(/,/g,''));if(!(a>0)){$('#eamt').focus();return}
+ $('#eamt').value='';const n=$('#enote').value.trim();$('#enote').value='';
+ put('expenses',uid(),{amt:a,cur,cat:$('#ecat').value,by:$('#epay').value,split:$('#esplit').value,day:$('#eday').value,note:n,ts:Date.now()})};
+$('#bset').onclick=()=>{
+ df.innerHTML=`<h3>Budget &amp; rate</h3><label>Total trip budget (THB)<input name="budget" inputmode="decimal" value="${esc(S.meta.budget||'')}"></label>
+ <label>Exchange rate: baht per 1 yen<input name="rate" inputmode="decimal" value="${esc(rate())}"></label>
+ <div class="small">Default 0.2125 is the rate in your tour sheet. Check your bank's rate and update it if needed.</div>
+ <div class="row" style="justify-content:flex-end"><button value="cancel" class="btn ghost">Cancel</button><button value="ok" class="btn">Save</button></div>`;
+ dlg.onclose=()=>{if(dlg.returnValue!=='ok')return;const f=new FormData(df);put('trip','meta',{...S.meta,budget:parseFloat(String(f.get('budget')).replace(/,/g,''))||0,rate:parseFloat(f.get('rate'))||0.2125})};
+ dlg.returnValue='';dlg.showModal();
+};
+
+/* quick converter */
+let fxd=ls.get('trip-fx')||'JPY';
+function fx(){
+ const j=fxd==='JPY',v=parseFloat(($('#fxin').value||'').replace(/,/g,''))||0;
+ $('#fxt').textContent=j?'Yen to baht':'Baht to yen';$('#fxu').textContent=j?'¥':'฿';
+ $('#fx').textContent=j?'¥ → ฿':'฿ → ¥';
+ $('#fxout').textContent=j?'฿'+(v*rate()).toLocaleString('en-US',{maximumFractionDigits:2}):'¥'+Math.round(v/rate()).toLocaleString('en-US');
+ $('#fxr').textContent=`1 yen = ${rate()} baht · 1 baht = ${(1/rate()).toFixed(2)} yen`;
+ $('#fxq').innerHTML=(j?[100,500,1000,3000,5000,10000]:[100,500,1000,2000,5000]).map(n=>`<button class="chip" type="button" data-q="${n}">${j?'¥':'฿'}${n.toLocaleString('en-US')}</button>`).join('');
+}
+$('#fx').onclick=()=>{const p=$('#fxp');p.hidden=!p.hidden;$('#fx').setAttribute('aria-expanded',!p.hidden);if(!p.hidden){fx();$('#fxin').focus()}};
+$('#fxin').oninput=fx;
+$('#fxs').onclick=()=>{fxd=fxd==='JPY'?'THB':'JPY';ls.set('trip-fx',fxd);$('#fxin').value='';fx()};
+$('#fxq').onclick=e=>{const b=e.target.closest('[data-q]');if(b){$('#fxin').value=b.dataset.q;fx()}};
+fx();
+
+/* dialogs */
+const dlg=$('#dlg'),df=$('#dform');
+function stopRow(s={}){return `<div class="srow"><input name="t" placeholder="Time" value="${esc(s.t)}"><input name="name" placeholder="Place or activity" value="${esc(s.name)}"><button type="button" class="x" data-rm aria-label="Remove stop">×</button><input class="full" name="note" placeholder="Note (optional)" value="${esc(s.note)}"><input type="hidden" name="place" value="${esc(s.place)}"><input type="hidden" name="done" value="${s.done?1:''}"></div>`}
+function editDay(id){
+ const d=id?S.days.get(id):{n:S.days.size+1,stops:[]};
+ df.innerHTML=`<h3>${id?'Edit day':'New day'}</h3>
+  <div class="row" style="flex-wrap:nowrap"><label style="width:90px">Day<input name="n" inputmode="numeric" value="${esc(d.n)}"></label><label style="flex:1">Date<input type="date" name="date" value="${esc(d.date)}"></label></div>
+  <label>Title<input name="title" value="${esc(d.title)}"></label>
+  <label>Hotel<input name="hotel" value="${esc(d.hotel)}"></label>
+  <label>Meals<input name="meals" value="${esc(d.meals)}"></label>
+  <b>Stops</b><div id="srows">${(d.stops||[]).map(stopRow).join('')}</div>
+  <button type="button" class="btn ghost" id="addStop">Add stop</button>
+  <div class="row" style="justify-content:space-between;margin-top:6px">${id?'<button type="button" class="btn ghost" id="delDay" style="color:var(--cor)">Delete day</button>':'<span></span>'}<div class="row"><button value="cancel" class="btn ghost">Cancel</button><button value="ok" class="btn">Save</button></div></div>`;
+ $('#addStop').onclick=()=>$('#srows').insertAdjacentHTML('beforeend',stopRow());
+ $('#srows').onclick=e=>{if(e.target.closest('[data-rm]'))e.target.closest('.srow').remove()};
+ if(id)$('#delDay').onclick=()=>{dlg.close();del('days',id)};
+ dlg.onclose=()=>{if(dlg.returnValue!=='ok')return;const f=new FormData(df);
+  const stops=[...df.querySelectorAll('.srow')].map(r=>({t:r.querySelector('[name=t]').value.trim(),name:r.querySelector('[name=name]').value.trim(),note:r.querySelector('[name=note]').value.trim(),place:r.querySelector('[name=place]').value.trim(),done:!!r.querySelector('[name=done]').value})).filter(s=>s.name);
+  put('days',id||uid(),{n:Number(f.get('n'))||1,date:f.get('date')||'',title:f.get('title').trim(),hotel:f.get('hotel').trim(),meals:f.get('meals').trim(),stops})};
+ dlg.returnValue='';dlg.showModal();
+}
+$('#addDay').onclick=()=>editDay(null);
+$('#editTrip').onclick=()=>{
+ const m=S.meta;
+ df.innerHTML=`<h3>Trip details</h3><label>Trip name<input name="title" value="${esc(m.title)}"></label><label>Destination<input name="dest" value="${esc(m.dest)}"></label>
+ <div class="row" style="flex-wrap:nowrap"><label style="flex:1">Start<input type="date" name="start" value="${esc(m.start)}"></label><label style="flex:1">End<input type="date" name="end" value="${esc(m.end)}"></label></div>
+ <div class="row" style="flex-wrap:nowrap"><label style="flex:1">Traveller 1<input name="p1" value="${esc(people()[0])}"></label><label style="flex:1">Traveller 2<input name="p2" value="${esc(people()[1]||'')}"></label></div>
+ <div class="row" style="justify-content:flex-end"><button value="cancel" class="btn ghost">Cancel</button><button value="ok" class="btn">Save</button></div>`;
+ dlg.onclose=()=>{if(dlg.returnValue!=='ok')return;const f=new FormData(df);put('trip','meta',{...S.meta,title:f.get('title').trim(),dest:f.get('dest').trim(),start:f.get('start'),end:f.get('end'),people:[f.get('p1').trim()||'Me',f.get('p2').trim()||'Wife']})};
+ dlg.returnValue='';dlg.showModal();
+};
+
+/* tabs */
+const views=['plan','map','budget','tasks','notes'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'plan';views.forEach(x=>$('#'+x).hidden=x!==v);document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',route);route();
+
+function renderAll(){fx();renderHead();renderPlan();renderRoute();renderBudget();renderTasks();renderNotes()}
+renderAll();
+
+/* sync & share */
+const qp=new URLSearchParams(location.search);
+const parseCfg=t=>{if(!t)return null;try{const j=JSON.parse(t);if(j&&j.projectId)return j}catch(e){}
+ const o={};for(const k of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']){const m=String(t).match(new RegExp(k+'\\s*["\']?\\s*:\\s*["\']([^"\']+)["\']'));if(m)o[k]=m[1]}return o.projectId&&o.apiKey?o:null};
+let cfg=(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.projectId)?window.FIREBASE_CONFIG:null,cfgLocal=false;
+if(!cfg&&qp.get('cfg')){try{cfg=parseCfg(decodeURIComponent(escape(atob(qp.get('cfg')))));if(cfg)ls.set('trip-fb',JSON.stringify(cfg))}catch(e){}}
+if(!cfg){cfg=parseCfg(ls.get('trip-fb'));cfgLocal=!!cfg}
+let TRIP=qp.get('trip')||ls.get('trip-id');
+if(qp.get('trip'))ls.set('trip-id',qp.get('trip'));
+const shareLink=()=>{const u=new URL(location.href.split('#')[0].split('?')[0]);u.searchParams.set('trip',TRIP);if(cfgLocal||qp.get('cfg'))u.searchParams.set('cfg',btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))));return u.toString()};
+const newId=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return 'trip-'+[...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
+
+function setupScreen(){
+ $('#plan').insertAdjacentHTML('afterbegin',`<div class="settle" id="setup" style="margin-bottom:18px"><h3 style="font-size:20px;margin-bottom:6px">Connect your Firebase</h3>
+ <p class="small" style="margin:0 0 10px">Paste the <b>firebaseConfig</b> from your Firebase web app (see README). Until then, changes stay on this phone only.</p>
+ <textarea id="cfgin" placeholder="const firebaseConfig = { apiKey: ..., projectId: ... }"></textarea>
+ <button class="btn" id="cfgok" style="margin-top:8px;width:100%">Connect</button></div>`);
+ $('#cfgok').onclick=()=>{const c=parseCfg($('#cfgin').value);if(!c){banner('That doesn\'t look like a Firebase config. It needs apiKey and projectId.');return}
+  ls.set('trip-fb',JSON.stringify(c));if(!TRIP){TRIP=newId();ls.set('trip-id',TRIP)}location.href=location.pathname+'?trip='+encodeURIComponent(TRIP)};
+}
+
+async function importTrip(j){
+ if(!j||typeof j!=='object')throw new Error('bad file');
+ if(j.meta)await put('trip','meta',j.meta);
+ for(const c of ['days','tasks','notes','expenses'])for(const[id,d]of Object.entries(j[c]||{}))if(/^[\w-]{1,60}$/.test(id)&&d&&typeof d==='object')await put(c,id,d);
+}
+const exportTrip=()=>{const o={meta:S.meta};for(const c of ['days','tasks','notes','expenses'])o[c]=Object.fromEntries(S[c]);return o};
+$('#plan .row .row').insertAdjacentHTML('afterbegin','<button class="btn ghost" id="sync">Sync &amp; share</button>');
+$('#sync').onclick=()=>{
+ df.innerHTML=`<h3>Sync &amp; share</h3>
+ ${db?`<p class="small" style="margin:0">Connected to <b>${esc(cfg.projectId)}</b>. Send this link to Anne so she opens the same trip:</p>
+ <input id="slink" readonly value="${esc(shareLink())}"><button type="button" class="btn" id="scopy">Copy link</button>
+ <p class="small" style="margin:0">Anyone with this link can see and edit the trip, so only send it to people you trust.</p>`:'<p class="small" style="margin:0">Not connected yet. Paste your Firebase config on the Plan tab first.</p>'}
+ <label>Import a trip file (.json)<input type="file" id="ifile" accept=".json,application/json"></label>
+ <button type="button" class="btn ghost" id="exp">Download a backup (.json)</button>
+ <div class="row" style="justify-content:flex-end"><button value="cancel" class="btn ghost">Close</button></div>`;
+ dlg.onclose=null;
+ if(db)$('#scopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareLink());$('#scopy').textContent='Copied ✓'}catch(e){$('#slink').select()}};
+ $('#ifile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await importTrip(JSON.parse(await f.text()));banner('');dlg.close();banner('Trip imported ✓');setTimeout(()=>banner(''),3000)}catch(x){banner('Could not read that file. Is it a trip .json?')}};
+ $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(exportTrip(),null,1)],{type:'application/json'}));a.download='trip-backup.json';a.click()};
+ dlg.returnValue='';dlg.showModal();
+};
+
+/* data */
+(async()=>{
+ if(!cfg){setupScreen();banner('Not synced yet: changes stay on this phone until you connect Firebase.');return}
+ if(!TRIP){TRIP=newId();ls.set('trip-id',TRIP)}
+ if(!qp.get('trip'))history.replaceState(null,'',location.pathname+'?trip='+encodeURIComponent(TRIP)+location.hash);
+ let timer=setTimeout(()=>banner('Still connecting… check your internet.'),10000);
+ try{
+  if(!window.firebase)throw new Error('sdk');
+  firebase.initializeApp(cfg);
+  await firebase.auth().signInAnonymously();
+  const base=firebase.firestore().collection('trips').doc(TRIP);
+  db={doc:p=>{const[c,id]=p.split('/');return base.collection(c).doc(id)},collection:c=>base.collection(c)};
+ }catch(e){clearTimeout(timer);db=null;banner(e&&e.message==='sdk'?'Could not load Firebase. Check your internet and reload.':'Could not sign in to Firebase. Is Anonymous sign-in turned on? ('+(e&&e.code||'error')+')');return}
+ const ok=()=>{clearTimeout(timer);if($('#banner').textContent.startsWith('Still'))banner('')};
+ const err=e=>{clearTimeout(timer);banner(e&&e.code==='permission-denied'?'Firebase refused access. Check the Firestore rules in the README.':'Lost the connection to the shared trip. Reload to reconnect.')};
+ db.doc('trip/meta').onSnapshot(s=>{S.meta=s.exists?{...s.data()}:{};if(!s.metadata.fromCache)ok();renderHead();renderTasks();renderBudget()},err);
+ for(const c of ['days','tasks','notes','expenses']){
+  db.collection(c).onSnapshot(q=>{S[c]=new Map(q.docs.map(d=>[d.id,{...d.data()}]));if(!q.metadata.fromCache)ok();renderAll()},err);
+ }
+})();
+}
+</script>
+</body>
+</html>

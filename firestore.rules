@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each trip lives at /trips/{tripId}/... The trip id is a long random code
+    // in your share link. Trips can't be listed, only opened by their id.
+    match /trips/{trip}/{col}/{doc} {
+      allow read, write: if request.auth != null
+        && col in ['trip', 'days', 'tasks', 'notes', 'expenses'];
+    }
+  }
+}
