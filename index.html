@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Our trip</title>
-<meta name="theme-color" content="#FBF6EC">
+<meta name="theme-color" content="#3D6FE0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,56 +13,64 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#FBF6EC;--ink:#161616;--mut:#5C574E;--line:#EDE6D6;--yellow:#F6D96B;--sage:#B3C27F;--pink:#F4B6D2;--peri:#CDD2F7;--mint:#BFE6D8;--peach:#F7CDB8}
+:root{color-scheme:light;--bg:#F2F7FF;--ink:#1B2A5C;--mut:#4A5A86;--line:#DCE6F5;--yellow:#FFE066;--pink:#FFB8CC;--peri:#C9C2FF;--mint:#9EE0D0;--ice:#CFE3FF;--blue:#3D6FE0;--navy:#23408E;--red:#E8445A;--bagel:"Bagel Fat One","IBM Plex Sans Thai",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Geist,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
 a{color:inherit}
-h1{font-size:44px;font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:16px 0 0}
-h2{font-size:26px;font-weight:500;letter-spacing:-.025em;line-height:1.15;margin:4px 0 2px}
-h3{font-size:18px;font-weight:500;letter-spacing:-.015em;margin:0}
-.wrap{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(110px + env(safe-area-inset-bottom))}
+h1{font:400 64px/.95 var(--bagel);margin:12px 0 0;text-transform:uppercase}
+h2{font:400 28px/1.08 var(--bagel);margin:4px 0 4px;text-transform:uppercase}
+h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
+.wrap{max-width:480px;margin:0 auto;padding:4px 16px calc(110px + env(safe-area-inset-bottom))}
 .sub{color:var(--mut);font-size:15px;margin:4px 0 0}
 .small{font-size:13px;color:var(--mut)}
-.card{border-radius:28px;padding:20px;margin-top:12px}
-.yellow{background:var(--yellow)}.sage{background:var(--sage)}.pink{background:var(--pink)}.peri{background:var(--peri)}.mint{background:var(--mint)}.peach{background:var(--peach)}.white{background:#fff}
+.card{border-radius:26px;padding:18px;margin-top:12px}
+.yellow{background:var(--yellow)}.sage{background:var(--ink);color:#fff}.pink{background:var(--pink)}.peri{background:var(--peri)}.mint{background:var(--mint)}.ice{background:var(--ice)}.white{background:#fff}
+.sage .pill{background:#fff;color:var(--ink)}.sage .pill.on{background:var(--yellow)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn{height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:var(--ink);font:400 15px var(--bagel);text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
 .btn.dark{background:var(--ink);color:#fff}
 .btn.wide{width:100%;margin-top:12px}
 .btn.danger{background:#fff;color:#B4231B;border:1.5px solid #F3C5C1}
-.chip{height:38px;padding:0 14px;border-radius:999px;border:0;background:#fff;font-size:13px;font-weight:500;white-space:nowrap}
+.chip{height:38px;padding:0 14px;border-radius:999px;border:0;background:#fff;font-size:13px;font-weight:800;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips .chip{flex:none}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.mini{border-radius:20px;padding:14px}
-.mini .l{font-size:12px;opacity:.75}
-.mini .v{font-size:20px;font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{border-radius:18px;padding:10px 12px}
+.mini .l{font-size:11px;font-weight:800;text-transform:uppercase;opacity:.85}
+.mini .v{font:400 20px/1.25 var(--bagel);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pills{display:flex;flex-direction:column;gap:5px}
 .pill{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 6px 4px 14px;border-radius:22px;background:rgba(255,255,255,.5)}
 .pill.on{background:#fff}
 .pill .tx{flex:1;font-size:14px;line-height:1.3;padding:6px 0}
 .pill .tx small{display:block;font-size:12px;opacity:.7}
 .pill.done .tx b{text-decoration:line-through;opacity:.55;font-weight:400}
-.pill .tx b{font-weight:500}
+.pill .tx b{font-weight:800}
 .ck{width:28px;height:28px;border-radius:50%;border:0;background:none;padding:0;display:grid;place-items:center;flex:none}
-.ck i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.ck i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center}
 .ck[aria-pressed=true] i{background:var(--ink)}
 .ck[aria-pressed=true] i::after{content:"";width:6px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 .go{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .x{width:36px;height:36px;border-radius:50%;border:0;background:none;font-size:20px;color:var(--mut);flex:none}
-.empty{border:1.5px dashed #D9CFBA;border-radius:22px;padding:18px;text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+.empty{border:2px dashed #B9CBEA;border-radius:22px;padding:18px;text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
 .bar{height:6px;background:rgba(0,0,0,.08);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
 .wx{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);margin-top:10px}
-.wx b{font-weight:600}
+.wx b{font-weight:800}
+.num{width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:400 13px var(--bagel);flex:none;padding:0}
+.num[aria-pressed=true]{background:var(--mint);color:#0F4D40}
+.st{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;flex:none;background:var(--bg);color:var(--mut)}
+.st.next{background:var(--red);color:#fff}.st.done{background:var(--mint);color:#0F4D40}
+@keyframes snowfall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(var(--dx),110vh,0)}}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#snow i{position:absolute;top:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(61,111,224,.18);animation:snowfall linear infinite}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -70,49 +78,173 @@ h3{font-size:18px;font-weight:500;letter-spacing:-.015em;margin:0}
 <body>
 
 <style>
+#hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 58px;min-height:calc(232px + env(safe-area-inset-top))}
+#hero .hin{max-width:480px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.top .l{font-size:13px;color:var(--mut)}
-.avatar{width:40px;height:40px;border-radius:50%;border:0;background:var(--pink);font-weight:600;font-size:14px}
+.top .l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+#hero h1{color:#fff;text-shadow:0 4px 0 var(--ink);transform:rotate(-3deg);transform-origin:left;max-width:62%}
+#hero .hs{font-size:14px;font-weight:800;color:var(--yellow);margin-top:10px;text-transform:uppercase;max-width:60%}
+#hero .wx{transform:rotate(2deg)}
+#hero .dog{position:absolute;right:max(8px,calc(50% - 232px));bottom:18px;z-index:1;line-height:0}
+#hero .bank{position:absolute;left:0;bottom:-1px;width:100%;height:46px;z-index:3}
+#hero .mtn{position:absolute;inset:auto 0 0 0;width:100%;height:120px;z-index:0}
+.avatar{width:40px;height:40px;border-radius:50%;border:0;background:var(--pink);color:var(--ink);font:400 16px var(--bagel)}
+#hero .chip{background:#fff;color:var(--ink)}
 #off{background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 #banner{background:var(--ink);color:#fff;border-radius:18px;padding:10px 14px;font-size:13px;margin-top:10px}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.moods button{height:84px;border:0;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:4px 0 7px;font:400 12px var(--bagel);color:var(--ink)}
+.moods button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);background:var(--yellow)}
 </style>
-<div class="wrap">
-<div class="top">
- <span class="l" id="topL"></span>
- <div class="row" style="flex-wrap:nowrap">
-  <span id="off" hidden>Offline</span>
-  <button class="chip" id="fxBtn" aria-label="Yen to baht converter">¥ → ฿</button>
-  <button class="avatar" id="meBtn" aria-label="Switch who is using the app"></button>
+<header id="hero">
+ <svg class="mtn" id="mtn" hidden viewBox="0 0 390 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120 L70 26 L120 68 L190 0 L270 76 L310 46 L400 120 Z" fill="#7FA6F0"/><path d="M70 26 L52 47 Q62 42 70 48 Q78 42 88 46 Z M190 0 L168 25 Q180 19 190 26 Q200 19 212 24 Z" fill="#fff"/></svg>
+ <div class="hin">
+  <div class="top">
+   <span class="l" id="topL"></span>
+   <div class="row" style="flex-wrap:nowrap">
+    <span id="off" hidden>Offline</span>
+    <button class="chip" id="fxBtn" aria-label="Yen to baht converter">¥ → ฿</button>
+    <button class="avatar" id="meBtn" aria-label="Switch who is using the app"></button>
+   </div>
+  </div>
+  <div id="hToday"><h1 id="tdTitle">Today</h1><div class="hs" id="tdSub"></div><div id="tdWx"></div></div>
+  <div id="hOther" hidden><h1 id="hT"></h1><div class="hs" id="hS"></div></div>
  </div>
-</div>
+ <div class="dog" data-dog="today" hidden><svg role="img" aria-label="Golden retriever puppy sitting in the snow in a red scarf" width="150" height="144" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
+<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
+<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
+<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
+<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M64 94 Q100 116 136 94 L138 108 Q100 130 62 108 Z" fill="#E8445A"/><path d="M114 112 L120 140 L134 136 L126 108 Z" fill="#E8445A"/><path d="M118 124 L130 122" stroke="#FFFFFF" stroke-width="3"/><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
+<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
+<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
+<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
+<circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/>
+<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
+<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></svg></div>
+ <div class="dog" data-dog="plan" hidden><svg role="img" aria-label="Golden retriever puppy napping on a snowbank" width="200" height="107" viewBox="0 -6 244 130" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M214 84 C234 74 240 54 232 40 C226 56 218 64 206 68 Z" fill="#F3D06E"/>
+<path d="M66 72 C64 46 104 36 150 40 C196 44 220 62 220 88 C220 108 200 118 160 118 H72 Z" fill="#F3D06E"/>
+<path d="M176 118 C174 98 192 90 206 104" stroke-width="4"/>
+<path d="M108 44 Q126 30 146 40 Q166 32 182 46 Q150 52 108 48 Z" fill="#FFFFFF" stroke-width="3"/>
+<path d="M30 102 H96 Q104 102 104 111 Q104 120 96 120 H30 Q20 120 20 111 Q20 102 30 102 Z" fill="#F3D06E"/>
+<path d="M34 106 V116 M44 106 V116" stroke-width="3"/>
+<path d="M28 60 C28 36 48 24 70 24 C94 24 112 40 112 62 C112 86 94 102 70 102 C46 102 28 86 28 60 Z" fill="#F3D06E"/>
+<path d="M62 26 Q68 18 74 26 Q80 18 86 28" stroke-width="4"/>
+<path d="M40 38 C24 42 20 70 30 80 C38 86 44 70 46 54 Z" fill="#F3D06E"/>
+<path d="M100 38 C116 42 120 70 110 80 C102 86 96 70 94 54 Z" fill="#F3D06E"/>
+<path d="M52 58 Q58 64 64 58 M76 58 Q82 64 88 58" stroke-width="4"/>
+<ellipse cx="70" cy="74" rx="8" ry="6" fill="#161616"/>
+<path d="M62 84 Q70 90 78 84" stroke-width="3.5"/>
+<path d="M118 14 H130 L118 28 H130 M140 0 H148 L140 10 H148" stroke-width="3.5"/></svg></div>
+ <div class="dog" data-dog="budget" hidden><svg role="img" aria-label="Golden retriever puppy in a red bobble beanie" width="140" height="134" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
+<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
+<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
+<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
+<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M90 106 L95 116 L100 108 L105 116 L110 106" stroke-width="4"/><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
+<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
+<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
+<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
+<circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/>
+<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
+<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/><path d="M58 48 Q100 -14 142 48 Z" fill="#E8445A"/><rect x="52" y="40" width="96" height="16" rx="8" fill="#FFFFFF"/><circle cx="100" cy="4" r="11" fill="#FFFFFF"/><g transform="translate(100 44) scale(1.1)" stroke="#3D6FE0" stroke-width="2.4"><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5"/></g></svg></div>
+ <div class="dog" data-dog="lists" hidden><svg role="img" aria-label="Golden retriever puppy leaping through the snow" width="190" height="110" viewBox="10 6 210 122" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M62 62 C44 50 34 34 38 20 C48 34 56 42 70 50 Z" fill="#F3D06E"/>
+<path d="M74 86 L38 104" stroke="#161616" stroke-width="20"/><path d="M74 86 L38 104" stroke="#F3D06E" stroke-width="11"/>
+<path d="M150 86 L186 104" stroke="#161616" stroke-width="20"/><path d="M150 86 L186 104" stroke="#F3D06E" stroke-width="11"/>
+<path d="M60 60 C72 44 130 40 160 52 C178 60 178 86 160 94 C130 102 82 100 64 92 C50 86 50 70 60 60 Z" fill="#F3D06E"/>
+<path d="M164 20 C188 20 204 36 202 56 C200 74 184 84 166 82 C148 80 138 64 142 46 C146 30 154 20 164 20 Z" fill="#F3D06E"/>
+<path d="M160 28 C142 20 128 30 130 46 C138 40 148 40 154 44 Z" fill="#F3D06E"/>
+<circle cx="180" cy="44" r="5" fill="#161616" stroke="none"/>
+<ellipse cx="199" cy="56" rx="7" ry="6" fill="#161616"/>
+<path d="M184 66 Q192 74 200 66" stroke-width="4"/>
+<path d="M188 70 Q186 86 196 82 Q198 76 194 70" fill="#FF8FA8" stroke-width="3.5"/>
+<g fill="#FFFFFF" stroke-width="3"><circle cx="28" cy="112" r="8"/><circle cx="44" cy="118" r="6"/><circle cx="196" cy="114" r="7"/></g></svg></div>
+ <div class="dog" data-dog="more" hidden><svg role="img" aria-label="Golden retriever puppy sitting nicely" width="140" height="134" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
+<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
+<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
+<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
+<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M90 106 L95 116 L100 108 L105 116 L110 106" stroke-width="4"/><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
+<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
+<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
+<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
+<circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/>
+<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
+<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></svg></div>
+ <svg class="bank" viewBox="0 0 390 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 Q30 6 70 20 Q110 34 150 18 Q190 4 230 20 Q262 32 290 24 Q330 12 360 22 Q378 28 390 18 V46 H0 Z" fill="#F2F7FF"/></svg>
+</header>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
 <div id="banner" hidden></div>
 
 <section id="v-today">
- <h1 id="tdTitle">Today</h1>
- <p class="sub" id="tdSub"></p>
- <div id="tdWx"></div>
  <div id="tdNext"></div>
  <div class="three">
-  <div class="mini peri"><div class="l">Japan</div><div class="v" id="tJP">--:--</div></div>
-  <div class="mini mint"><div class="l">Thailand</div><div class="v" id="tTH">--:--</div></div>
-  <div class="mini peach"><div class="l" id="tSpentL">Spent today</div><div class="v" id="tSpent">¥0</div></div>
+  <div class="mini mint" style="color:#0F4D40"><div class="l">Japan</div><div class="v" id="tJP">--:--</div></div>
+  <div class="mini pink" style="color:#7A1530"><div class="l">Thailand</div><div class="v" id="tTH">--:--</div></div>
+  <div class="mini peri" style="color:#2E2380"><div class="l" id="tSpentL">Spent today</div><div class="v" id="tSpent">¥0</div></div>
  </div>
+ <div class="moods" id="moods" aria-label="Today's mood"><button data-mood="play" aria-pressed="false"><svg role="img" aria-label="Puppy playing" width="74" height="43" viewBox="10 6 210 122" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M62 62 C44 50 34 34 38 20 C48 34 56 42 70 50 Z" fill="#F3D06E"/>
+<path d="M74 86 L38 104" stroke="#161616" stroke-width="20"/><path d="M74 86 L38 104" stroke="#F3D06E" stroke-width="11"/>
+<path d="M150 86 L186 104" stroke="#161616" stroke-width="20"/><path d="M150 86 L186 104" stroke="#F3D06E" stroke-width="11"/>
+<path d="M60 60 C72 44 130 40 160 52 C178 60 178 86 160 94 C130 102 82 100 64 92 C50 86 50 70 60 60 Z" fill="#F3D06E"/>
+<path d="M164 20 C188 20 204 36 202 56 C200 74 184 84 166 82 C148 80 138 64 142 46 C146 30 154 20 164 20 Z" fill="#F3D06E"/>
+<path d="M160 28 C142 20 128 30 130 46 C138 40 148 40 154 44 Z" fill="#F3D06E"/>
+<circle cx="180" cy="44" r="5" fill="#161616" stroke="none"/>
+<ellipse cx="199" cy="56" rx="7" ry="6" fill="#161616"/>
+<path d="M184 66 Q192 74 200 66" stroke-width="4"/>
+<path d="M188 70 Q186 86 196 82 Q198 76 194 70" fill="#FF8FA8" stroke-width="3.5"/>
+<g fill="#FFFFFF" stroke-width="3"><circle cx="28" cy="112" r="8"/><circle cx="44" cy="118" r="6"/><circle cx="196" cy="114" r="7"/></g></svg>PLAY</button><button data-mood="snow" aria-pressed="false"><svg role="img" aria-label="Puppy in a beanie" width="48" height="46" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
+<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
+<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
+<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
+<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M90 106 L95 116 L100 108 L105 116 L110 106" stroke-width="4"/><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
+<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
+<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
+<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
+<circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/>
+<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
+<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/><path d="M58 48 Q100 -14 142 48 Z" fill="#E8445A"/><rect x="52" y="40" width="96" height="16" rx="8" fill="#FFFFFF"/><circle cx="100" cy="4" r="11" fill="#FFFFFF"/><g transform="translate(100 44) scale(1.1)" stroke="#3D6FE0" stroke-width="2.4"><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5"/></g></svg>SNOW</button><button data-mood="sit" aria-pressed="false"><svg role="img" aria-label="Puppy sitting" width="48" height="46" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
+<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
+<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
+<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
+<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M90 106 L95 116 L100 108 L105 116 L110 106" stroke-width="4"/><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
+<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
+<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
+<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
+<circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/>
+<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
+<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></svg>SIT</button><button data-mood="nap" aria-pressed="false"><svg role="img" aria-label="Puppy napping" width="76" height="40" viewBox="0 -6 244 130" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M214 84 C234 74 240 54 232 40 C226 56 218 64 206 68 Z" fill="#F3D06E"/>
+<path d="M66 72 C64 46 104 36 150 40 C196 44 220 62 220 88 C220 108 200 118 160 118 H72 Z" fill="#F3D06E"/>
+<path d="M176 118 C174 98 192 90 206 104" stroke-width="4"/>
+<path d="M108 44 Q126 30 146 40 Q166 32 182 46 Q150 52 108 48 Z" fill="#FFFFFF" stroke-width="3"/>
+<path d="M30 102 H96 Q104 102 104 111 Q104 120 96 120 H30 Q20 120 20 111 Q20 102 30 102 Z" fill="#F3D06E"/>
+<path d="M34 106 V116 M44 106 V116" stroke-width="3"/>
+<path d="M28 60 C28 36 48 24 70 24 C94 24 112 40 112 62 C112 86 94 102 70 102 C46 102 28 86 28 60 Z" fill="#F3D06E"/>
+<path d="M62 26 Q68 18 74 26 Q80 18 86 28" stroke-width="4"/>
+<path d="M40 38 C24 42 20 70 30 80 C38 86 44 70 46 54 Z" fill="#F3D06E"/>
+<path d="M100 38 C116 42 120 70 110 80 C102 86 96 70 94 54 Z" fill="#F3D06E"/>
+<path d="M52 58 Q58 64 64 58 M76 58 Q82 64 88 58" stroke-width="4"/>
+<ellipse cx="70" cy="74" rx="8" ry="6" fill="#161616"/>
+<path d="M62 84 Q70 90 78 84" stroke-width="3.5"/>
+<path d="M118 14 H130 L118 28 H130 M140 0 H148 L140 10 H148" stroke-width="3.5"/></svg>NAP</button></div>
  <div id="tdStops"></div>
 </section>
 
 <style>
-.daypick{display:flex;gap:6px;background:#fff;border-radius:999px;padding:6px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.daypick{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .daypick::-webkit-scrollbar{display:none}
-.daypick button{flex:1;min-width:46px;height:64px;border-radius:999px;border:0;background:transparent;font-size:11px;line-height:1.1;font-weight:500}
-.daypick button b{display:block;font-size:16px;font-weight:500}
-.daypick .done{background:var(--pink)}
+.daypick button{flex:1;min-width:50px;height:80px;border-radius:18px;border:0;position:relative;overflow:hidden;font-size:11px;line-height:1.1;font-weight:800;padding-top:10px;text-transform:uppercase}
+.daypick button::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%}
+.daypick button b{display:block;font:400 22px/1.15 var(--bagel)}
 .daypick .t{display:block;font-style:normal;font-size:11px;margin-top:3px;opacity:.8}
-.daypick [aria-pressed=true]{background:var(--ink);color:#fff}
-.up{border-radius:20px;padding:12px 14px;border:0;text-align:left;font-size:14px;font-weight:500;line-height:1.25}
-.up small{display:block;font-size:12px;font-weight:400;opacity:.75;margin-bottom:4px}
+.daypick [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.up{border-radius:20px;padding:12px 14px;border:0;text-align:left;font:400 14px/1.2 var(--bagel);text-transform:uppercase;color:var(--ink)}
+.up small{display:block;font:800 11px Nunito,sans-serif;opacity:.8;margin-bottom:4px}
 </style>
 <section id="v-plan" hidden>
- <h1>Plan</h1>
  <div class="daypick" id="dayPick"></div>
  <div id="dayCard"></div>
  <div class="three" id="comingUp"></div>
@@ -131,8 +263,7 @@ h3{font-size:18px;font-weight:500;letter-spacing:-.015em;margin:0}
 .exp .am small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 </style>
 <section id="v-budget" hidden>
- <h1>Budget</h1>
- <div class="card peach" id="bSum"></div>
+ <div class="card yellow" id="bSum"></div>
  <button class="btn dark wide" id="addExp">Add expense</button>
  <div class="card peri" id="bOwe"></div>
  <div class="card mint" id="bCats"></div>
@@ -152,7 +283,6 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:28px;background:
 .note small{font-size:12px;opacity:.7}
 </style>
 <section id="v-lists" hidden>
- <h1>Lists</h1>
  <div class="seg"><button id="segT" aria-pressed="true">Tasks</button><button id="segN" aria-pressed="false">Notes</button></div>
  <div id="pT">
   <div class="card yellow">
@@ -181,7 +311,6 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:28px;background:
 .menu button small{font-weight:400;color:var(--mut);font-size:13px}
 </style>
 <section id="v-more" hidden>
- <h1>More</h1>
  <div class="card pink" id="emg"></div>
  <div class="menu">
   <button id="mTrip">Trip details <small>names, dates</small></button>
@@ -194,8 +323,11 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:28px;background:
 </div>
 
 <style>
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 32px));height:62px;border-radius:999px;background:var(--ink);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 6px;z-index:5;box-shadow:0 8px 24px rgba(22,22,22,.18)}
-nav a{height:48px;margin:0 3px;border-radius:999px;display:grid;place-items:center;color:#fff}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 32px));height:62px;border-radius:999px;background:var(--ink);display:flex;justify-content:space-around;align-items:center;padding:0 6px;z-index:5;box-shadow:0 8px 24px rgba(27,42,92,.25)}
+nav a{height:46px;min-width:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;font:400 14px var(--bagel);text-transform:uppercase}
+nav a span{display:none}
+nav a[aria-current]{background:var(--yellow);padding:0 14px}
+nav a[aria-current] span{display:inline}
 nav a[aria-current]{color:var(--ink)}
 nav svg{width:22px;height:22px}
 #snack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:12px;font-size:14px;z-index:6;max-width:calc(100% - 32px)}
@@ -237,7 +369,7 @@ const gmap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 const tel=p=>'tel:'+String(p||'').replace(/[^\d+]/g,'');
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const ARROW='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-const COLORS=['yellow','peri','mint','peach','pink','sage'];
+const COLORS=['yellow','peri','mint','pink','ice'];
 
 const S={meta:{},days:new Map(),tasks:new Map(),notes:new Map(),expenses:new Map()};
 let db=null;
@@ -355,10 +487,11 @@ function todayInfo(){
  return{mode:'during',id:list[0][0],d:list[0][1]};
 }
 function stopPills(id,d,withNote){
- return (d.stops||[]).map((s,i)=>`<div class="pill${s.done?' done':''}${!s.done&&i===(d.stops||[]).findIndex(x=>!x.done)?' on':''}">
-  <button class="ck" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"><i></i></button>
+ const nx=(d.stops||[]).findIndex(x=>!x.done);
+ return (d.stops||[]).map((s,i)=>`<div class="pill${s.done?' done':''}${!s.done&&i===nx&&!withNote?' on':''}"${withNote?' style="background:#fff;padding-left:8px"':''}>
+  ${withNote?`<button class="num" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button>`:`<button class="ck" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"><i></i></button>`}
   <div class="tx">${s.t?`<span class="small">${esc(s.t)} · </span>`:''}<b>${esc(s.name)}</b>${withNote&&s.note?`<small>${esc(s.note)}</small>`:''}</div>
-  ${s.name?`<a class="go" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)} in Google Maps">${ARROW}</a>`:''}
+  ${withNote?`<span class="st ${s.done?'done':i===nx?'next':''}">${s.done?'DONE':i===nx?'NEXT':'LATER'}</span>`:''}${s.name?`<a class="go" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)} in Google Maps">${ARROW}</a>`:''}
  </div>`).join('');
 }
 function renderToday(){
@@ -367,11 +500,12 @@ function renderToday(){
  $('#tSpentL').textContent=T.mode==='during'?'Spent today':'Spent so far';
  $('#tSpent').textContent=yen((T.mode==='during'?spentToday:spentAll)/rate());
  $('#tdWx').innerHTML='';
+ $('#moods').hidden=!(T.id&&T.mode!=='after');if(T.id){const md=(S.days.get(T.id)||{}).mood;document.querySelectorAll('#moods [data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===md)))}
  if(T.mode==='none'){$('#tdTitle').textContent='Hello';$('#tdSub').textContent='Your trip will appear here.';$('#tdNext').innerHTML='<div class="empty">No itinerary yet. Go to More → Sync, share &amp; backup → Import a trip file.</div>';$('#tdStops').innerHTML='';return}
  if(T.mode==='after'){$('#tdTitle').textContent='Welcome home';$('#tdSub').textContent='Trip finished · '+baht(spentAll)+' spent in total';$('#tdNext').innerHTML='';$('#tdStops').innerHTML='';return}
  const d=T.d,stops=d.stops||[],ni=stops.findIndex(s=>!s.done),nx=stops[ni];
  if(T.mode==='before'){$('#tdTitle').textContent=T.left===1?'Tomorrow':T.left+' days to go';$('#tdSub').textContent='Day 1 · '+(d.title||'')}
- else{$('#tdTitle').textContent='Day '+d.n;$('#tdSub').textContent=[d.title,d.hotel&&'Sleep: '+d.hotel].filter(Boolean).join(' · ')}
+ else{$('#tdTitle').textContent='Day '+d.n;$('#tdSub').textContent=d.title||''}
  $('#tdWx').innerHTML=wxPill(d,true);
  $('#tdNext').innerHTML=nx?`<div class="card yellow">
   <div class="small" style="color:#4A4330">${T.mode==='before'?'First up':'Up next'}${nx.t?' · '+esc(nx.t):''}</div>
@@ -380,12 +514,15 @@ function renderToday(){
  </div>`:`<div class="card yellow"><h2>All done today</h2><div style="font-size:14px;color:#4A4330">${esc(d.hotel?'Rest well at '+d.hotel:'Rest well')}</div></div>`;
  const dn=stops.filter(s=>s.done).length;
  $('#tdStops').innerHTML=stops.length?`<div class="card sage" style="padding:18px 14px 14px">
-  <div class="row" style="justify-content:space-between;padding:0 6px 12px"><h3>${T.mode==='before'?'Day 1 stops':'Today’s stops'}</h3><span class="small" style="color:#2F3A1C">${dn} of ${stops.length}</span></div>
+  <div class="row" style="justify-content:space-between;padding:0 6px 12px"><h3 style="color:#fff">${T.mode==='before'?'Day 1 sniffs':'Snowy sniffs'}</h3><span class="small" style="color:#FFE066;font-weight:800">${dn} OF ${stops.length}</span></div>
   <div class="pills">${stopPills(T.id,d,false)}</div>
-  ${d.meals?`<div class="small" style="color:#2F3A1C;padding:10px 6px 0">${esc(d.meals)}</div>`:''}
+  ${d.meals?`<div class="small" style="color:#CFE3FF;padding:10px 6px 0">${esc(d.meals)}</div>`:''}
  </div>`:'';
 }
 
+$('#moods').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;const T=todayInfo();if(!T.id)return;const d=S.days.get(T.id);const m=d.mood===b.dataset.mood?'':b.dataset.mood;if(!db){d.mood=m;renderAll();return}patch('days',T.id,{mood:m})};
+/* ---------- snow ---------- */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;let x='';for(let i=0;i<46;i++){const z=2+r()*5;x+=`<i style="left:${(r()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.55+r()*.45).toFixed(2)};animation-duration:${(8+r()*10).toFixed(1)}s;animation-delay:-${(r()*18).toFixed(1)}s;--dx:${((r()-.5)*60).toFixed(0)}px"></i>`}$('#snow').innerHTML=x})();
 /* ---------- stop toggle (shared) ---------- */
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-sd]');if(!b)return;
@@ -398,19 +535,20 @@ document.addEventListener('click',e=>{
 
 /* ---------- plan ---------- */
 let selDay=null,picked=false;
+const PAL=[['#FFB8CC','#7A1530'],['#9EE0D0','#0F4D40'],['#FFE066','#1B2A5C'],['#C9C2FF','#2E2380'],['#7FA6F0','#0F1A3D'],['#E8445A','#FFFFFF']];
 function renderPlan(){
  const list=sortedDays();
  if(!list.length){$('#dayPick').innerHTML='';$('#dayCard').innerHTML='<div class="empty">No days yet. Import your trip in More, or tap Add a day.</div>';$('#comingUp').innerHTML='';return}
  if(!picked||!selDay||!S.days.has(selDay)){const T=todayInfo();selDay=T.id||list[0][0]}
- $('#dayPick').innerHTML=list.map(([id,d])=>{const all=(d.stops||[]).length&&(d.stops||[]).every(s=>s.done);const w=wxOf(d);return `<button data-pick="${esc(id)}" aria-pressed="${id===selDay}" class="${all||(d.date&&d.date<today)?'done':''}"><b>${esc(dnum(d.date)||d.n)}</b>${esc(wk(d.date)||'Day')}<i class="t">${w?deg(w.max):'·'}</i></button>`}).join('');
+ $('#dayPick').innerHTML=list.map(([id,d])=>{const all=(d.stops||[]).length&&(d.stops||[]).every(s=>s.done);const w=wxOf(d),pc=PAL[list.findIndex(x=>x[0]===id)%PAL.length];return `<button data-pick="${esc(id)}" aria-pressed="${id===selDay}" style="background:${pc[0]};color:${pc[1]}"><b>${esc(dnum(d.date)||d.n)}</b>${esc(wk(d.date)||'Day')}<i class="t">${w?deg(w.max):'·'}</i></button>`}).join('');
  const d=S.days.get(selDay),stops=d.stops||[],dn=stops.filter(s=>s.done).length;
  const q=stops.filter(s=>s.name).map(s=>s.place||s.name);
  const dir=q.length>1?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q[q.length-1])+(q.length>2?'&waypoints='+encodeURIComponent(q.slice(1,-1).slice(0,8).join('|')):''):'';
- $('#dayCard').innerHTML=`<div class="card pink" style="padding:18px 14px 14px">
-  <div style="padding:0 6px 12px"><div class="small" style="color:#5A2A40">${d.date===today?'Today · ':''}Day ${esc(d.n)} · ${esc(fmt(d.date))} · ${dn} of ${stops.length} done</div>
-  <h2 style="font-size:22px">${esc(d.title||'Day '+d.n)}</h2>${d.hotel?`<div class="small" style="color:#5A2A40">Sleep: ${esc(d.hotel)}</div>`:''}${wxPill(d,true)}</div>
+ $('#dayCard').innerHTML=`<div class="card ice" style="padding:18px 14px 14px">
+  <div style="padding:0 6px 12px"><div class="small" style="color:#2452B8">${d.date===today?'Today · ':''}Day ${esc(d.n)} · ${esc(fmt(d.date))} · ${dn} of ${stops.length} done</div>
+  <h2 style="font-size:22px">${esc(d.title||'Day '+d.n)}</h2>${d.hotel?`<div class="small" style="color:#2452B8">Sleep: ${esc(d.hotel)}</div>`:''}${wxPill(d,true)}</div>
   <div class="pills">${stopPills(selDay,d,true)||'<div class="small" style="padding:0 6px">No stops yet</div>'}</div>
-  ${d.meals?`<div class="small" style="color:#5A2A40;padding:10px 6px 0">${esc(d.meals)}</div>`:''}
+  ${d.meals?`<div class="small" style="color:#2452B8;padding:10px 6px 0">${esc(d.meals)}</div>`:''}
   <div class="row" style="margin-top:12px;padding:0 2px">${dir?`<a class="btn dark" href="${esc(dir)}" target="_blank" rel="noopener">Directions for the day</a>`:''}<button class="btn" id="editDay">Edit day</button></div>
  </div>`;
  $('#editDay').onclick=()=>editDay(selDay);
@@ -441,8 +579,8 @@ function editDay(id){
 function renderBudget(){
  const ex=[...S.expenses.entries()].sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
  const tot=ex.reduce((a,[,e])=>a+thb(e),0),bud=Number(S.meta.budget)||0,left=bud-tot;
- $('#bSum').innerHTML=`<div class="small" style="color:#5C3A2A">Spent so far</div><div class="big">${baht(tot)}</div><div class="small" style="color:#5C3A2A">${yen(tot/rate())} · 1 baht = ${(1/rate()).toFixed(2)} yen</div>
-  ${bud?`<div class="bar" style="margin:14px 0 6px;background:rgba(255,255,255,.55)"><i style="width:${Math.min(100,tot/bud*100)}%"></i></div><div class="small" style="color:#5C3A2A">${left<0?baht(-left)+' over':baht(left)+' left'} of ${baht(bud)}</div>`:`<button class="btn" style="margin-top:12px" id="setBud">Set a budget</button>`}`;
+ $('#bSum').innerHTML=`<div class="small" style="color:#1B2A5C">Spent so far</div><div class="big">${baht(tot)}</div><div class="small" style="color:#1B2A5C">${yen(tot/rate())} · 1 baht = ${(1/rate()).toFixed(2)} yen</div>
+  ${bud?`<div class="bar" style="margin:14px 0 6px;background:rgba(255,255,255,.55)"><i style="width:${Math.min(100,tot/bud*100)}%"></i></div><div class="small" style="color:#1B2A5C">${left<0?baht(-left)+' over':baht(left)+' left'} of ${baht(bud)}</div>`:`<button class="btn" style="margin-top:12px" id="setBud">Set a budget</button>`}`;
  if(!bud)$('#setBud').onclick=rateSheet;
  const P=people(),paid={},sh={};P.forEach(p=>{paid[p]=0;sh[p]=0});
  ex.forEach(([,e])=>{const v=thb(e),w=P.includes(e.by)?e.by:P[0];paid[w]+=v;if(e.split==='personal')sh[w]+=v;else P.forEach(p=>sh[p]+=v/P.length)});
@@ -528,9 +666,9 @@ function renderMore(){
  const H=S.meta.hotels||[],C=S.meta.contacts||[];
  $('#emg').innerHTML=`<h3>Emergency in Japan</h3>
   <div class="em"><a href="tel:110"><b>110</b><span>Police</span></a><a href="tel:119"><b>119</b><span>Ambulance, fire</span></a><a href="tel:05038162787" style="grid-column:1/-1"><b>050-3816-2787</b><span>Japan Visitor Hotline · 24h · English</span></a></div>
-  ${H.length?`<div style="margin-top:16px;font-size:13px;color:#5A2A40">Hotels · tap to show a taxi driver</div><div class="pills" style="margin-top:6px">${H.map((h,i)=>`<div class="pill on"><button class="tx" data-taxi="${i}" style="border:0;background:none;text-align:left;padding:8px 0"><b>${esc(h.name)}</b><small>${esc(h.ja||'')}</small></button>${h.phone?`<a class="go" href="${esc(tel(h.phone))}" aria-label="Call ${esc(h.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>`:''}</div>`).join('')}</div>`:''}
-  ${C.length?`<div style="margin-top:16px;font-size:13px;color:#5A2A40">Contacts</div><div class="pills" style="margin-top:6px">${C.map(c=>`<div class="pill on"><div class="tx"><b>${esc(c.name)}</b><small>${esc([c.role,c.phone,c.line&&'LINE '+c.line].filter(Boolean).join(' · '))}</small></div>${c.phone?`<a class="go" href="${esc(tel(c.phone))}" aria-label="Call ${esc(c.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>`:''}</div>`).join('')}</div>`:''}
-  ${!H.length&&!C.length?'<div class="small" style="margin-top:12px;color:#5A2A40">Add your hotels and tour contacts below.</div>':''}`;
+  ${H.length?`<div style="margin-top:16px;font-size:13px;color:#2452B8">Hotels · tap to show a taxi driver</div><div class="pills" style="margin-top:6px">${H.map((h,i)=>`<div class="pill on"><button class="tx" data-taxi="${i}" style="border:0;background:none;text-align:left;padding:8px 0"><b>${esc(h.name)}</b><small>${esc(h.ja||'')}</small></button>${h.phone?`<a class="go" href="${esc(tel(h.phone))}" aria-label="Call ${esc(h.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>`:''}</div>`).join('')}</div>`:''}
+  ${C.length?`<div style="margin-top:16px;font-size:13px;color:#2452B8">Contacts</div><div class="pills" style="margin-top:6px">${C.map(c=>`<div class="pill on"><div class="tx"><b>${esc(c.name)}</b><small>${esc([c.role,c.phone,c.line&&'LINE '+c.line].filter(Boolean).join(' · '))}</small></div>${c.phone?`<a class="go" href="${esc(tel(c.phone))}" aria-label="Call ${esc(c.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>`:''}</div>`).join('')}</div>`:''}
+  ${!H.length&&!C.length?'<div class="small" style="margin-top:12px;color:#2452B8">Add your hotels and tour contacts below.</div>':''}`;
  $('#mRateS').textContent=(S.meta.budget?baht(S.meta.budget)+' · ':'')+(1/rate()).toFixed(2)+' ¥/฿';
 }
 $('#emg').onclick=e=>{const b=e.target.closest('[data-taxi]');if(!b)return;const h=(S.meta.hotels||[])[Number(b.dataset.taxi)];if(!h)return;
@@ -568,14 +706,23 @@ $('#fxBtn').onclick=()=>{
 
 /* ---------- nav ---------- */
 const V=[['today','Today','yellow','M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z'],['plan','Plan','pink','M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],['budget','Budget','peach','M4 7h16v12H4zM4 7l2-3h12l2 3M16 13h.01'],['lists','Lists','sage','M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'],['more','More','peri','M5 12h.01M12 12h.01M19 12h.01']];
-$('#nav').innerHTML=V.map(([k,l,c,p])=>`<a href="#${k}" aria-label="${l}" data-c="${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg></a>`).join('');
+$('#nav').innerHTML=V.map(([k,l,c,p])=>`<a href="#${k}" aria-label="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg><span>${l}</span></a>`).join('');
+let VIEW='today';
+const HERO={plan:['The plan','#23408E'],budget:['Budget','#3D6FE0'],lists:['Lists','#3D6FE0'],more:['More','#23408E'],today:['','#3D6FE0']};
+function renderHero(){
+ $('#hero').style.background=HERO[VIEW][1];$('#hToday').hidden=VIEW!=='today';$('#hOther').hidden=VIEW==='today';$('#mtn').hidden=VIEW!=='plan';
+ document.querySelectorAll('[data-dog]').forEach(x=>x.hidden=x.dataset.dog!==VIEW);
+ $('#hT').textContent=HERO[VIEW][0];
+ const n=S.days.size,sub={plan:n?n+' snowy days':'Add your days',budget:'Every yen, shared',lists:'Tasks & notes',more:'Help, contacts & settings'};$('#hS').textContent=sub[VIEW]||'';
+}
 function route(){const h=location.hash.slice(1),v=V.some(x=>x[0]===h)?h:'today';
  V.forEach(([k])=>$('#v-'+k).hidden=k!==v);
- document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;if(on){a.setAttribute('aria-current','page');a.style.background='var(--'+a.dataset.c+')'}else{a.removeAttribute('aria-current');a.style.background='transparent'}});
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ VIEW=v;renderHero();
  scrollTo(0,0)}
 addEventListener('hashchange',route);
 
-function renderAll(){renderTop();renderToday();renderPlan();renderBudget();renderTasks();renderNotes();renderMore()}
+function renderAll(){renderHero();renderTop();renderToday();renderPlan();renderBudget();renderTasks();renderNotes();renderMore()}
 route();renderAll();clocks();
 
 /* ---------- offline indicator ---------- */
