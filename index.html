@@ -255,7 +255,7 @@ const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7
 const S={meta:{},days:new Map(),tasks:new Map(),notes:new Map(),expenses:new Map()};
 let db=null,ro=false,tf='All',nf='All';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const people=()=>(S.meta.people&&S.meta.people.length?S.meta.people:['Me','Wife']);
+const people=()=>(S.meta.people&&S.meta.people.length?S.meta.people:['Meng','Anne']);
 const me=()=>{const p=people(),v=ls.get('trip-me');return p.includes(v)?v:p[0]};
 const banner=t=>{const b=$('#banner');b.textContent=t||'';b.style.display=t?'block':'none'};
 
@@ -446,7 +446,7 @@ $('#editTrip').onclick=()=>{
  <div class="row" style="flex-wrap:nowrap"><label style="flex:1">Start<input type="date" name="start" value="${esc(m.start)}"></label><label style="flex:1">End<input type="date" name="end" value="${esc(m.end)}"></label></div>
  <div class="row" style="flex-wrap:nowrap"><label style="flex:1">Traveller 1<input name="p1" value="${esc(people()[0])}"></label><label style="flex:1">Traveller 2<input name="p2" value="${esc(people()[1]||'')}"></label></div>
  <div class="row" style="justify-content:flex-end"><button value="cancel" class="btn ghost">Cancel</button><button value="ok" class="btn">Save</button></div>`;
- dlg.onclose=()=>{if(dlg.returnValue!=='ok')return;const f=new FormData(df);put('trip','meta',{...S.meta,title:f.get('title').trim(),dest:f.get('dest').trim(),start:f.get('start'),end:f.get('end'),people:[f.get('p1').trim()||'Me',f.get('p2').trim()||'Wife']})};
+ dlg.onclose=()=>{if(dlg.returnValue!=='ok')return;const f=new FormData(df);put('trip','meta',{...S.meta,title:f.get('title').trim(),dest:f.get('dest').trim(),start:f.get('start'),end:f.get('end'),people:[f.get('p1').trim()||'Meng',f.get('p2').trim()||'Anne']})};
  dlg.returnValue='';dlg.showModal();
 };
 
@@ -491,7 +491,7 @@ $('#sync').onclick=()=>{
  ${db?`<p class="small" style="margin:0">Connected to <b>${esc(cfg.projectId)}</b>. Send this link to Anne so she opens the same trip:</p>
  <input id="slink" readonly value="${esc(shareLink())}"><button type="button" class="btn" id="scopy">Copy link</button>
  <p class="small" style="margin:0">Anyone with this link can see and edit the trip, so only send it to people you trust.</p>`:'<p class="small" style="margin:0">Not connected yet. Paste your Firebase config on the Plan tab first.</p>'}
- <label>Import a trip file (.json)<input type="file" id="ifile" accept=".json,application/json"></label>
+ <label>Import a trip file (.json)<input type="file" id="ifile"></label>
  <button type="button" class="btn ghost" id="exp">Download a backup (.json)</button>
  <div class="row" style="justify-content:flex-end"><button value="cancel" class="btn ghost">Close</button></div>`;
  dlg.onclose=null;
