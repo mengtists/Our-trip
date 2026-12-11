@@ -2,12 +2,13 @@
 
 A shared trip planner for two people, built for phones. Everything you change shows up on the other person's phone straight away.
 
-- **Plan**: day-by-day itinerary. Tick each stop when you've done it.
-- **Map**: every stop opens in Google Maps, plus directions for a whole day.
+- **Today**: Japan and Thai time, the next stop with one-tap navigation, today's checklist.
+- **Plan**: day picker, tick each stop, Google Maps links and directions for a whole day.
 - **Budget**: log spending in yen or baht, split 50/50 or personal, see who owes whom.
-- **Tasks**: shared checklist with packing, booking and shopping categories.
-- **Notes**: shared notes, each one linked to a day.
-- **¥ → ฿ button**: quick yen/baht converter on every tab.
+- **Lists**: shared tasks and notes. Tap any item to edit it; deleting can be undone.
+- **More**: emergency card (110 / 119 / visitor hotline), hotel addresses in Japanese to show a taxi driver, settings.
+- **¥ → ฿ button**: quick yen/baht converter at the top.
+- **Works offline** once it has loaded once, and installs to the home screen with its own icon.
 
 The code has no trip details in it. Your itinerary lives only in your own Firebase database.
 
@@ -47,5 +48,7 @@ Pick one of these:
 | File | What it is |
 |---|---|
 | `index.html` | The whole app, in one file |
+| `sw.js` | Keeps the app working offline |
+| `manifest.json`, `*.png` | Home-screen name and icon |
 | `config.js` | Optional Firebase config |
 | `firestore.rules` | Database security rules to paste into Firebase |
