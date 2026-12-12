@@ -98,6 +98,33 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
 .moods button{height:84px;border:0;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:4px 0 7px;font:400 12px var(--bagel);color:var(--ink)}
 .moods button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);background:var(--yellow)}
+.btn,.chip,.moods button,nav a,.num,.ck,.go,.up,.daypick button,.menu button,.exp,.note,.em a,.seg button,.avatar{transition:transform .16s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .2s}
+.btn:active,.chip:active,.moods button:active,nav a:active,.num:active,.ck:active,.go:active,.up:active,.daypick button:active,.menu button:active,.exp:active,.note:active,.em a:active,.seg button:active,.avatar:active{transform:scale(.93)}
+.moods button svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.moods button[aria-pressed=true] svg{transform:translateY(-3px) scale(1.08)}
+.moods button.wig svg{animation:wiggle .5s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.1)}50%{transform:rotate(8deg) scale(1.1)}75%{transform:rotate(-4deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes hop{0%{transform:translateY(30px) scale(.9);opacity:0}60%{transform:translateY(-8px) scale(1.03);opacity:1}100%{transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes titleIn{from{opacity:0;transform:rotate(-3deg) translateY(10px)}to{opacity:1;transform:rotate(-3deg)}}
+section.enter>*{animation:fadeUp .42s cubic-bezier(.2,.8,.2,1) both}
+section.enter>*:nth-child(2){animation-delay:.05s}section.enter>*:nth-child(3){animation-delay:.1s}section.enter>*:nth-child(4){animation-delay:.15s}section.enter>*:nth-child(5){animation-delay:.2s}section.enter>*:nth-child(n+6){animation-delay:.25s}
+#hero.enter .dog:not([hidden]){animation:hop .55s cubic-bezier(.2,.8,.2,1) both}
+#hero.enter h1{animation:titleIn .4s ease both}
+dialog[open]{animation:sheetUp .32s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:fadeIn .25s ease}
+#snack:not([hidden]){animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
+nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
+.sdog{display:flex;justify-content:center;animation:popIn .45s cubic-bezier(.3,1.6,.5,1) both}
+.sdog svg{width:150px;height:auto}
+.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fc div{background:#fff;border-radius:16px;padding:8px 10px;font-size:12px;font-weight:800}
+.fc b{display:block;font:400 17px var(--bagel)}
+.tip{background:#fff;border-radius:16px;padding:10px 14px;font-size:14px}
+
 </style>
 <header id="hero">
  <svg class="mtn" id="mtn" hidden viewBox="0 0 390 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120 L70 26 L120 68 L190 0 L270 76 L310 46 L400 120 Z" fill="#7FA6F0"/><path d="M70 26 L52 47 Q62 42 70 48 Q78 42 88 46 Z M190 0 L168 25 Q180 19 190 26 Q200 19 212 24 Z" fill="#fff"/></svg>
@@ -535,7 +562,47 @@ function renderToday(){
  </div>`:'';
 }
 
-$('#moods').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;const T=todayInfo();if(!T.id)return;const d=S.days.get(T.id);const m=d.mood===b.dataset.mood?'':b.dataset.mood;if(!db){d.mood=m;renderAll();return}patch('days',T.id,{mood:m})};
+$('#moods').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;const T=todayInfo();
+ b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');
+ const k=b.dataset.mood,svg=b.querySelector('svg').outerHTML;
+ if(T.id){const d=S.days.get(T.id);if(d&&d.mood!==k){if(!db){d.mood=k;renderToday()}else patch('days',T.id,{mood:k})}}
+ setTimeout(()=>({play:playSheet,snow:snowSheet,sit:sitSheet,nap:napSheet})[k](T,svg),180)};
+const near=(what,where)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(what+(where?' near '+where:''));
+function anchorPlace(T){const d=T.d||{},st=(d.stops||[]),nx=st.find(s=>!s.done)||st[st.length-1];return nx?(nx.place||nx.name):(d.hotel||'')}
+function playSheet(T,svg){
+ const d=T.d||{},left=(d.stops||[]).map((s,i)=>[s,i]).filter(([s])=>!s.done),at=anchorPlace(T);
+ sheet(`<div class="sdog">${svg}</div><h3 style="text-align:center">Let's play!</h3>
+  ${left.length?`<div class="small" style="text-align:center">${left.length} fun stop${left.length>1?'s':''} left today</div><div class="pills">${left.map(([s,i])=>`<div class="pill on" style="background:#fff"><div class="tx"><b>${esc(nice(s.name))}</b>${s.t?`<small>${esc(s.t)}</small>`:''}</div><a class="go" style="background:var(--yellow)" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener" aria-label="Go to ${esc(s.name)}">${ARROW}</a></div>`).join('')}</div>`:'<div class="tip">All stops done. Free time to explore!</div>'}
+  <div class="row"><a class="btn dark" style="flex:1" href="${esc(near('things to do',at))}" target="_blank" rel="noopener">Fun nearby</a><a class="btn" style="flex:1" href="${esc(near('snow park',at))}" target="_blank" rel="noopener">Snow play</a></div>
+  <button value="cancel" class="btn">Close</button>`);
+}
+function dressTip(mn){if(mn==null)return'Check the forecast when you have signal.';if(mn<=-8)return'Very cold: thermal top and leggings, down coat, hat, gloves, scarf, wool socks and heat packs. Watch for icy pavements.';if(mn<=-2)return'Cold: thermal layer, warm coat, hat and gloves. Boots with grip for snow.';if(mn<=8)return'Chilly: sweater and a jacket. Bring gloves for the evening.';return'Warm: light clothes, but keep a jacket for the plane.'}
+function snowSheet(T,svg){
+ const w=T.d?wxOf(T.d):null,list=sortedDays();
+ sheet(`<div class="sdog">${svg}</div><h3 style="text-align:center">Snow report</h3>
+  ${w?`<div style="text-align:center"><div class="big" style="font-family:var(--bagel)">${deg(w.min)} / ${deg(w.max)}</div><div class="small" style="font-weight:800">${esc(wxLabel(w.code)[1])} · ${esc(w.city)}</div></div>`:'<div class="small" style="text-align:center">No forecast yet for today.</div>'}
+  <div class="tip"><b>What to wear:</b> ${esc(dressTip(w?w.min:null))}</div>
+  <div class="fc">${list.map(([,dd])=>{const x=wxOf(dd);return `<div>${esc(wk(dd.date))} ${esc(dnum(dd.date))}<b>${x?deg(x.max):'–'}</b>${x?esc(wxLabel(x.code)[1]):''}</div>`}).join('')}</div>
+  <div class="row"><button type="button" class="btn dark" style="flex:1" id="wxR">Refresh forecast</button><button value="cancel" class="btn" style="flex:1">Close</button></div>`,null,()=>{$('#wxR').onclick=async()=>{$('#wxR').textContent='Updating…';await fetchWeather(true);dlg.close();snowSheet(todayInfo(),svg)}});
+}
+function sitSheet(T,svg){
+ const d=T.d||{},at=anchorPlace(T),sp=T.id?daySpent(T.id):0;
+ sheet(`<div class="sdog">${svg}</div><h3 style="text-align:center">Sit, eat &amp; rest</h3>
+  ${d.meals?`<div class="tip"><b>Meals today:</b> ${esc(d.meals)}</div>`:''}
+  <div class="fc"><a class="btn" href="${esc(near('ramen',at))}" target="_blank" rel="noopener">Ramen</a><a class="btn" href="${esc(near('cafe',at))}" target="_blank" rel="noopener">Café</a><a class="btn" href="${esc(near('convenience store',at))}" target="_blank" rel="noopener">Konbini</a></div>
+  <div class="fc" style="grid-template-columns:repeat(2,minmax(0,1fr))"><a class="btn" href="${esc(near('restaurant',at))}" target="_blank" rel="noopener">Restaurant</a><a class="btn" href="${esc(near('toilet',at))}" target="_blank" rel="noopener">Toilet</a></div>
+  <div class="small" style="text-align:center">Spent today: ${yen(sp/rate())} · ${baht(sp)}</div>
+  <div class="row"><button type="button" class="btn dark" style="flex:1" id="sitE">Add what we ate</button><button value="cancel" class="btn" style="flex:1">Close</button></div>`,null,()=>{$('#sitE').onclick=()=>{dlg.close();setTimeout(()=>expSheet(null),120)}});
+}
+function napSheet(T,svg){
+ const d=T.d||{},hn=(d.hotel||'').toLowerCase(),H=(S.meta.hotels||[]).find(x=>hn&&(hn.includes(String(x.name).toLowerCase().split(' ').slice(0,2).join(' '))||String(x.name).toLowerCase().includes(hn.split(' (')[0])));
+ const dest=H?(H.addr||H.ja||H.name):(d.hotel||'');
+ sheet(`<div class="sdog">${svg}</div><h3 style="text-align:center">Nap time</h3>
+  ${d.hotel?`<div class="tip"><div class="small">Tonight we sleep at</div><b style="font-size:17px">${esc(H?H.name:d.hotel)}</b>${H&&H.ja?`<div class="taxi" style="font-size:24px;margin-top:6px">${esc(H.ja)}</div><div style="font-size:15px">${esc(H.addr||'')}</div>`:''}</div>
+  <div class="row">${dest&&!/flight|home/i.test(d.hotel)?`<a class="btn dark" style="flex:1" href="${esc('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest))}" target="_blank" rel="noopener">Take us there</a>`:''}${H&&H.phone?`<a class="btn" style="flex:1" href="${esc(tel(H.phone))}">Call hotel</a>`:''}</div>
+  ${H&&H.phone?`<div class="small" style="text-align:center">${esc(H.phone)}</div>`:''}`:'<div class="tip">No hotel set for today. Add one in Plan → Edit day.</div>'}
+  <button value="cancel" class="btn">Close</button>`);
+}
 /* ---------- snow ---------- */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;let x='';for(let i=0;i<46;i++){const z=2+r()*5;x+=`<i style="left:${(r()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.55+r()*.45).toFixed(2)};animation-duration:${(8+r()*10).toFixed(1)}s;animation-delay:-${(r()*18).toFixed(1)}s;--dx:${((r()-.5)*60).toFixed(0)}px"></i>`}$('#snow').innerHTML=x})();
 /* ---------- stop toggle (shared) ---------- */
@@ -731,6 +798,7 @@ function renderHero(){
  const n=S.days.size,sub={plan:n?n+' snowy days':'Add your days',budget:'Every yen, shared',lists:'Tasks & notes',more:'Help, contacts & settings'};$('#hS').textContent=sub[VIEW]||'';
 }
 function route(){const h=location.hash.slice(1),v=V.some(x=>x[0]===h)?h:'today';
+ const sec=$('#v-'+v);sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');const hero=$('#hero');hero.classList.remove('enter');void hero.offsetWidth;hero.classList.add('enter');clearTimeout(route.t);route.t=setTimeout(()=>{sec.classList.remove('enter');hero.classList.remove('enter')},900);
  V.forEach(([k])=>$('#v-'+k).hidden=k!==v);
  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  VIEW=v;renderHero();
