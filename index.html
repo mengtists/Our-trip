@@ -159,9 +159,11 @@ svg .sparkle{animation:flick 1.4s ease-in-out infinite}
 @keyframes look{0%,40%,100%{transform:translateX(0)}50%,85%{transform:translateX(-2px)}}
 @keyframes munch{from{transform:rotate(0)}to{transform:rotate(4deg) translateY(2px)}}
 @keyframes coin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-#hero .dog::before{content:'';position:absolute;left:-6%;right:-6%;top:12%;bottom:0;background:#fff;opacity:.9;border-radius:58% 42% 50% 50%/55% 48% 52% 45%;z-index:-1}
 #hero .dog svg{position:relative}
-#hero .dog[data-dog=plan]{bottom:40px}#hero .dog[data-dog=budget]{bottom:30px}
+svg .mapw{transform-box:view-box;transform-origin:100px 160px;animation:mapw 1.6s ease-in-out infinite}
+svg .steam{animation:steam 1.6s ease-in-out infinite}
+@keyframes mapw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes steam{0%{transform:translateY(4px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
 @keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
 @keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
@@ -212,40 +214,46 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 <ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
 <path d="M84 80 Q100 92 116 80" stroke-width="4"/>
 <path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></g></svg></div>
- <div class="dog" data-dog="plan" hidden><svg role="img" aria-label="Golden retriever puppy sniffing a trail in the snow" width="200" height="117" viewBox="-4 0 256 150" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g fill="#161616" stroke="none" opacity=".28"><ellipse cx="20" cy="144" rx="6" ry="3.2"/><ellipse cx="36" cy="138" rx="6" ry="3.2"/><ellipse cx="6" cy="136" rx="5" ry="2.8"/></g>
-<path class="tail4" d="M62 58 C46 40 46 18 56 4 C60 24 66 38 78 50 Z" fill="#F3D06E"/>
-<g class="legB"><path d="M74 92 L60 140" stroke="#161616" stroke-width="19"/><path d="M74 92 L60 140" stroke="#F3D06E" stroke-width="10"/></g><g class="legA"><path d="M94 96 L86 140" stroke="#161616" stroke-width="19"/><path d="M94 96 L86 140" stroke="#F3D06E" stroke-width="10"/></g>
-<g class="bob"><path d="M58 60 C66 40 112 40 150 54 C176 64 184 90 170 106 C152 120 84 112 66 102 C52 94 52 74 58 60 Z" fill="#F3D06E"/></g>
-<g class="legA"><path d="M150 100 L160 140" stroke="#161616" stroke-width="19"/><path d="M150 100 L160 140" stroke="#F3D06E" stroke-width="10"/></g><g class="legB"><path d="M166 98 L182 140" stroke="#161616" stroke-width="19"/><path d="M166 98 L182 140" stroke="#F3D06E" stroke-width="10"/></g>
-<g class="snf">
-<path d="M186 66 C212 64 228 84 226 106 C224 124 210 134 194 132 C176 130 164 116 166 98 C168 80 174 68 186 66 Z" fill="#F3D06E"/>
-<path d="M206 116 C218 118 232 124 230 134 C226 142 206 140 198 132" fill="#F3D06E"/>
-<ellipse cx="229" cy="134" rx="7" ry="5.5" fill="#161616"/>
-<path d="M178 74 C162 78 158 104 166 116 C172 122 180 110 182 94 Z" fill="#F3D06E"/>
-<path d="M190 68 Q196 60 202 68" stroke-width="3.5"/>
-<g class="eyes2"><circle cx="196" cy="96" r="9" fill="#FFFFFF"/><circle cx="214" cy="92" r="8" fill="#FFFFFF"/><circle cx="199" cy="99" r="4.5" fill="#161616" stroke="none"/><circle cx="216" cy="95" r="4" fill="#161616" stroke="none"/></g>
-<path d="M170 70 Q160 92 172 112" stroke="#161616" stroke-width="11"/><path d="M170 70 Q160 92 172 112" stroke="#E8445A" stroke-width="5"/>
-<circle cx="168" cy="116" r="6" fill="#FFE066" stroke-width="3"/>
-</g>
-<path class="snf2" d="M240 120 q6 -5 2 -12 M246 130 q8 -3 6 -12" stroke-width="3"/></svg></div>
- <div class="dog" data-dog="budget" hidden><svg role="img" aria-label="Golden retriever puppy happily eating from a bowl, with yen coins" width="184" height="108" viewBox="0 0 256 150" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail4" d="M62 58 C46 40 46 18 56 4 C60 24 66 38 78 50 Z" fill="#F3D06E"/>
-<g class=""><path d="M74 92 L62 140" stroke="#161616" stroke-width="19"/><path d="M74 92 L62 140" stroke="#F3D06E" stroke-width="10"/></g><g class=""><path d="M94 96 L88 140" stroke="#161616" stroke-width="19"/><path d="M94 96 L88 140" stroke="#F3D06E" stroke-width="10"/></g>
-<path d="M58 60 C66 40 112 40 150 54 C176 64 184 90 170 106 C152 120 84 112 66 102 C52 94 52 74 58 60 Z" fill="#F3D06E"/>
-<g class=""><path d="M150 100 L158 140" stroke="#161616" stroke-width="19"/><path d="M150 100 L158 140" stroke="#F3D06E" stroke-width="10"/></g><g class=""><path d="M166 98 L176 140" stroke="#161616" stroke-width="19"/><path d="M166 98 L176 140" stroke="#F3D06E" stroke-width="10"/></g>
-<g class="munch">
-<path d="M186 64 C212 62 228 82 226 104 C224 122 210 132 194 130 C176 128 164 114 166 96 C168 78 174 66 186 64 Z" fill="#F3D06E"/>
-<path d="M178 72 C162 76 158 102 166 114 C172 120 180 108 182 92 Z" fill="#F3D06E"/>
-<path d="M190 66 Q196 58 202 66" stroke-width="3.5"/>
-<path d="M192 96 Q198 102 204 96 M210 92 Q216 98 222 92" stroke-width="3.5"/>
-<path d="M170 68 Q160 90 172 110" stroke="#161616" stroke-width="11"/><path d="M170 68 Q160 90 172 110" stroke="#E8445A" stroke-width="5"/>
-<circle cx="168" cy="114" r="6" fill="#FFE066" stroke-width="3"/>
-</g>
-<g fill="#C98A3A" stroke-width="2.5"><circle cx="198" cy="118" r="5"/><circle cx="210" cy="116" r="5"/><circle cx="222" cy="118" r="5"/><circle cx="234" cy="117" r="4.5"/></g>
-<path d="M186 118 H246 L238 142 H194 Z" fill="#E8445A"/><path d="M186 118 H246" stroke-width="5"/>
-<path d="M210 126 L216 132 L222 126 M209 133 H223 M216 132 V140" stroke="#FFFFFF" stroke-width="2.6"/>
-<g class="coin"><circle cx="130" cy="138" r="8" fill="#FFE066" stroke-width="3"/><path d="M127 134 L130 138 L133 134 M126 139 H134 M130 138 V143" stroke-width="2"/></g>
-<g class="coin c2"><circle cx="112" cy="140" r="6" fill="#FFE066" stroke-width="3"/></g>
-<g class="sparkle" stroke-width="3"><path d="M240 100 v-10 M235 95 h10 M252 112 v-6 M249 109 h6"/></g></svg></div>
+ <div class="dog" data-dog="plan" hidden><svg role="img" aria-label="Golden retriever puppy with a backpack reading a trail map" width="140" height="134" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
+<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
+<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
+<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
+<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M90 106 L95 116 L100 108 L105 116 L110 106" stroke-width="4"/><g class="head"><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
+<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
+<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
+<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
+<g class="eyes"><circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/></g>
+<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
+<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></g><path d="M70 100 L82 132 M130 100 L118 132" stroke="#E8445A" stroke-width="7"/>
+<g class="mapw"><path d="M58 110 L84 104 L108 112 L142 104 L142 160 L108 168 L84 160 L58 166 Z" fill="#FFFFFF"/>
+<path d="M84 104 V160 M108 112 V168" stroke-width="2.5"/>
+<path d="M66 150 Q76 130 92 140 T124 126" stroke="#3D6FE0" stroke-width="3" stroke-dasharray="4 5"/>
+<path d="M126 112 C126 104 138 104 138 112 C138 120 132 126 132 126 C132 126 126 120 126 112 Z" fill="#E8445A" stroke-width="3"/>
+<circle cx="132" cy="112" r="2.2" fill="#FFFFFF" stroke="none"/>
+<circle cx="66" cy="150" r="3.5" fill="#161616" stroke="none"/></g>
+<g class="pawsF"><ellipse cx="62" cy="134" rx="10" ry="8" fill="#F3D06E"/><ellipse cx="140" cy="134" rx="10" ry="8" fill="#F3D06E"/></g></svg></div>
+ <div class="dog" data-dog="budget" hidden><svg role="img" aria-label="Golden retriever puppy holding a steaming bowl of ramen, with a yen coin" width="144" height="138" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
+<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
+<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
+<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
+<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M90 106 L95 116 L100 108 L105 116 L110 106" stroke-width="4"/><g class="head"><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
+<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
+<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
+<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
+<g class="eyes"><circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/></g>
+<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
+<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></g><g class="steam" stroke-width="3"><path d="M84 120 q-5 -6 0 -12 q5 -6 0 -12"/><path d="M112 120 q-5 -6 0 -12 q5 -6 0 -12"/></g>
+<path d="M128 126 L172 102 M134 130 L176 110" stroke-width="5"/>
+<path d="M56 126 H144 Q142 170 100 174 Q58 170 56 126 Z" fill="#E8445A"/>
+<path d="M70 126 Q78 118 86 126 Q94 118 102 126 Q110 118 118 126" stroke="#E8B04A" stroke-width="4"/>
+<path d="M56 126 H144" stroke-width="5"/>
+<ellipse cx="126" cy="122" rx="9" ry="6" fill="#FFFFFF" stroke-width="3"/><circle cx="126" cy="122" r="3" fill="#FFB020" stroke="none"/>
+<rect x="64" y="112" width="12" height="14" rx="2" fill="#2F4A2F" stroke-width="2.5"/>
+<path d="M74 148 Q100 158 126 148" stroke="#FFFFFF" stroke-width="3"/>
+<g class="pawsF"><ellipse cx="54" cy="140" rx="10" ry="8" fill="#F3D06E"/><ellipse cx="146" cy="140" rx="10" ry="8" fill="#F3D06E"/></g>
+<g class="coin"><circle cx="166" cy="160" r="10" fill="#FFE066" stroke-width="3"/><path d="M162 155 L166 160 L170 155 M161 161 H171 M166 160 V166" stroke-width="2.2"/></g></svg></div>
  <div class="dog" data-dog="lists" hidden><svg role="img" aria-label="Golden retriever puppy in glasses focusing on a checklist" width="140" height="134" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
 <path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
 <path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
