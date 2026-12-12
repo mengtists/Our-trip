@@ -64,6 +64,9 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
 .wx{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);margin-top:10px}
 .wx b{font-weight:800}
+.greet{font:400 18px/1.2 var(--bagel);text-transform:uppercase;color:#C42640}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hero h1.long{font-size:48px}
 .num{width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:400 13px var(--bagel);flex:none;padding:0}
 .num[aria-pressed=true]{background:var(--mint);color:#0F4D40}
 .st{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;flex:none;background:var(--bg);color:var(--mut)}
@@ -494,6 +497,11 @@ function stopPills(id,d,withNote){
   ${withNote?`<span class="st ${s.done?'done':i===nx?'next':''}">${s.done?'DONE':i===nx?'NEXT':'LATER'}</span>`:''}${s.name?`<a class="go" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)} in Google Maps">${ARROW}</a>`:''}
  </div>`).join('');
 }
+function goTitle(s){const n=String(s.name||'');
+ let m=n.match(/^(?:meet(?: the group)?|lunch|dinner|breakfast|check[- ]in)\s+at\s+(.+)$/i);if(m)return "Let's go to "+m[1];
+ if(/^flight\b/i.test(n))return 'Time to fly!';
+ if(/hotel/i.test(n))return 'Home time: '+n;
+ return "Let's go to "+n}
 function renderToday(){
  const T=todayInfo();
  const spentToday=T.id?daySpent(T.id):0,spentAll=[...S.expenses.values()].reduce((a,e)=>a+thb(e),0);
@@ -506,12 +514,19 @@ function renderToday(){
  const d=T.d,stops=d.stops||[],ni=stops.findIndex(s=>!s.done),nx=stops[ni];
  if(T.mode==='before'){$('#tdTitle').textContent=T.left===1?'Tomorrow':T.left+' days to go';$('#tdSub').textContent='Day 1 · '+(d.title||'')}
  else{$('#tdTitle').textContent='Day '+d.n;$('#tdSub').textContent=d.title||''}
+ $('#tdTitle').classList.toggle('long',$('#tdTitle').textContent.length>7);
  $('#tdWx').innerHTML=wxPill(d,true);
+ const who=[me(),...people().filter(p=>p!==me())].join(' & ');
+ const hr=new Date().getHours(),greet=hr<5?'Still awake':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+ const when=T.mode==='before'?(T.left===1?'Tomorrow':'In '+T.left+' days')+(nx&&nx.t?' at '+nx.t:''):(nx&&nx.t?'Next at '+nx.t:'Next stop');
  $('#tdNext').innerHTML=nx?`<div class="card yellow">
-  <div class="small" style="color:#4A4330">${T.mode==='before'?'First up':'Up next'}${nx.t?' · '+esc(nx.t):''}</div>
-  <h2>${esc(nx.name)}</h2>${nx.note?`<div style="font-size:14px;color:#4A4330">${esc(nx.note)}</div>`:''}
-  <div class="row" style="margin-top:14px"><a class="btn dark" href="${esc(gmap(nx.place||nx.name))}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Navigate</a>${T.mode==='during'?`<button class="btn" data-sd="${esc(T.id)}" data-si="${ni}">Mark done</button>`:''}</div>
- </div>`:`<div class="card yellow"><h2>All done today</h2><div style="font-size:14px;color:#4A4330">${esc(d.hotel?'Rest well at '+d.hotel:'Rest well')}</div></div>`;
+  <div class="greet">${esc(greet)}, ${esc(who)}!</div>
+  <div class="small" style="color:#1B2A5C;font-weight:800;margin-top:10px">${esc(when)}</div>
+  <h2>${esc(goTitle(nx))}</h2>
+  ${goTitle(nx)!==nx.name?`<div style="font-size:14px;font-weight:800">${esc(nx.name)}</div>`:''}
+  ${nx.note?`<div class="clamp" style="font-size:14px;color:#3A4670;margin-top:4px">${esc(nx.note)}</div>`:''}
+  <div class="row" style="margin-top:14px"><a class="btn dark" href="${esc(gmap(nx.place||nx.name))}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Let's go</a>${T.mode==='during'?`<button class="btn" data-sd="${esc(T.id)}" data-si="${ni}">We're here</button>`:''}</div>
+ </div>`:`<div class="card yellow"><div class="greet">${esc(greet)}, ${esc(who)}!</div><h2 style="margin-top:8px">All done today</h2><div style="font-size:14px">${esc(d.hotel?'Rest well at '+d.hotel:'Rest well')}</div></div>`;
  const dn=stops.filter(s=>s.done).length;
  $('#tdStops').innerHTML=stops.length?`<div class="card sage" style="padding:18px 14px 14px">
   <div class="row" style="justify-content:space-between;padding:0 6px 12px"><h3 style="color:#fff">${T.mode==='before'?'Day 1 sniffs':'Snowy sniffs'}</h3><span class="small" style="color:#FFE066;font-weight:800">${dn} OF ${stops.length}</span></div>
