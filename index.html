@@ -83,25 +83,26 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .pills.tl{position:relative}
 .pills.tl::before{content:'';position:absolute;left:24px;top:24px;bottom:24px;border-left:2.5px dashed #9DB6E6}
 .pills.tl .pill{position:relative}
-.sched{display:flex;flex-direction:column;gap:12px;position:relative;margin-top:6px}
-.sched::before{content:'';position:absolute;left:13px;top:30px;bottom:30px;border-left:2px dotted #B5C3E3}
-.srw{display:flex;align-items:center;gap:12px;position:relative}
-.srw .ok{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #B5C3E3;background:var(--bg);padding:0;display:grid;place-items:center;position:relative;z-index:1}
-.srw .ok[aria-pressed=true]{background:var(--red);border-color:var(--red)}
-.srw .ok[aria-pressed=true]::after{content:'';width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
-.srw.now .ok{border-color:var(--red);box-shadow:0 0 0 4px rgba(232,68,90,.15)}
-.scard{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 12px;box-shadow:0 2px 10px rgba(35,64,142,.06);cursor:pointer}
+.sched{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.srw{display:flex;align-items:flex-start;gap:10px}
+.stime{width:54px;flex:none;padding-top:14px}
+.stime b{display:block;font:800 17px/1.1 Nunito,sans-serif;color:var(--ink)}
+.stime span{display:block;font-size:12px;font-weight:700;color:#7D88A8;margin-top:2px}
+.stime i{display:block;width:16px;border-top:2.5px solid #C9D4EC;margin-top:9px}
+.srw.now .stime b{color:var(--red)}
+.scard{flex:1;min-width:0;background:#fff;border-radius:20px;padding:14px 14px 12px;box-shadow:0 2px 10px rgba(35,64,142,.06)}
 .srw.now .scard{box-shadow:0 0 0 2px var(--red),0 6px 16px rgba(232,68,90,.12)}
-.sic{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center}
-.sic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.stx{flex:1;min-width:0}
-.stx b{display:block;font-size:15.5px;font-weight:800;line-height:1.25;color:var(--ink)}
-.stx small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;color:#7D88A8;margin-top:3px;line-height:1.35}
+.stx{cursor:pointer}
+.stx b{display:block;font-size:16px;font-weight:800;line-height:1.25;color:var(--ink)}
+.stx small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#7D88A8;margin-top:3px;line-height:1.4}
 .srw.open .stx small{-webkit-line-clamp:unset;display:block}
-.stm{flex:none;min-width:52px;align-self:stretch;border-left:1.5px solid #EDF1FA;padding-left:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:800;color:#7D88A8}
-.stm svg{width:17px;height:17px;fill:var(--ink)}
-.srw.now .stm{color:var(--red)}.srw.now .stm svg{fill:var(--red)}
-.srw.done .stx b{text-decoration:line-through;opacity:.45}.srw.done .sic,.srw.done .stm{opacity:.45}
+.sft{display:flex;justify-content:space-between;align-items:center;margin-top:11px}
+.sch{border:0;border-radius:99px;padding:6px 12px;font:800 12.5px Nunito,sans-serif;display:inline-flex;align-items:center;gap:6px;background:#EEF2FA;color:#56607E}
+.sch::before{content:'';width:7px;height:7px;border-radius:50%;background:#A7B2CC}
+.sch.next{background:var(--red);color:#fff}.sch.next::before{background:#fff}
+.sch.done{background:var(--mint);color:#0F4D40}.sch.done::before{width:5px;height:9px;border-radius:0;background:none;border:solid #0F4D40;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.sno{font-size:12px;font-weight:700;color:#A7B2CC}
+.srw.done .stx b{text-decoration:line-through;opacity:.45}.srw.done .stx small,.srw.done .stime{opacity:.45}
 .shd{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
 .shd h3{font-size:20px;margin:0}.shd span{font-size:13px;font-weight:800;color:#7D88A8}
 .pill .tt{font:400 14px var(--bagel);color:var(--red)}
@@ -134,8 +135,8 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
 .moods button{height:84px;border:0;border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:4px 0 7px;font:400 12px var(--bagel);color:var(--ink)}
 .moods button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);background:var(--yellow)}
-.btn,.chip,.moods button,nav a,.num,.ck,.go,.up,.daypick button,.menu button,.exp,.note,.em a,.seg button,.avatar{transition:transform .16s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .2s}
-.btn:active,.chip:active,.moods button:active,nav a:active,.num:active,.ck:active,.go:active,.up:active,.daypick button:active,.menu button:active,.exp:active,.note:active,.em a:active,.seg button:active,.avatar:active{transform:scale(.93)}
+.btn,.sch,.chip,.moods button,nav a,.num,.ck,.go,.up,.daypick button,.menu button,.exp,.note,.em a,.seg button,.avatar{transition:transform .16s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .2s}
+.btn:active,.sch:active,.chip:active,.moods button:active,nav a:active,.num:active,.ck:active,.go:active,.up:active,.daypick button:active,.menu button:active,.exp:active,.note:active,.em a:active,.seg button:active,.avatar:active{transform:scale(.93)}
 .moods button svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .moods button[aria-pressed=true] svg{transform:translateY(-3px) scale(1.08)}
 .moods button.wig svg{animation:wiggle .5s ease}
@@ -621,11 +622,10 @@ function todayInfo(){
 }
 function stopPills(id,d,withNote){
  const st=d.stops||[],nx=st.findIndex(x=>!x.done);
- if(withNote)return `<div class="sched">`+st.map((s,i)=>{const k=kindOf(s.name);return `<div class="srw${s.done?' done':''}${i===nx?' now':''}">
-  <button class="ok" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"></button>
-  <div class="scard" data-open><span class="sic" style="background:${k[1]};color:${k[2]}" aria-hidden="true"><svg viewBox="0 0 24 24">${k[0]}</svg></span>
-  <span class="stx"><b>${esc(nice(s.name))}</b>${s.note?`<small>${esc(s.note)}</small>`:i===nx?'<small>Up next</small>':''}</span>
-  ${s.t?`<span class="stm"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6V7h-2v6.4l4.3 2.6 1-1.7z"/></svg>${esc(s.t)}</span>`:''}</div>
+ if(withNote)return `<div class="sched">`+st.map((s,i)=>{const m=String(s.t||'').match(/^(.*?)\s*(AM|PM)$/i);const st2=s.done?'done':i===nx?'next':'todo';return `<div class="srw${s.done?' done':''}${i===nx?' now':''}">
+  <div class="stime">${s.t?`<b>${esc(m?m[1]:s.t)}</b>${m?`<span>${esc(m[2].toUpperCase())}</span>`:''}`:'<i></i>'}</div>
+  <div class="scard"><div class="stx" data-open><b>${esc(nice(s.name))}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div>
+  <div class="sft"><button class="sch ${st2}" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'Done':i===nx?'Next up':'To do'}</button><span class="sno">Stop ${i+1} of ${st.length}</span></div></div>
  </div>`}).join('')+`</div>`;
  return st.map((s,i)=>`<div class="pill${s.done?' done':''}${!s.done&&i===nx?' on':''}">
   <button class="ck" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"><i></i></button>
