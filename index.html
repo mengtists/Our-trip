@@ -87,17 +87,23 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .sched::before{content:'';position:absolute;left:30px;top:30px;bottom:30px;border-left:2.5px dashed #9DB6E6}
 .srw{display:flex;align-items:flex-start;gap:12px;background:#fff;border-radius:20px;padding:14px 16px 14px 14px;position:relative}
 .srw.now{box-shadow:inset 0 0 0 2.5px var(--red)}
-.sleft{width:34px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px}
+.sleft{width:34px;flex:none;display:flex;flex-direction:column;align-items:center}
 .sleft .num{width:32px;height:32px;font-size:14px}
 .srw.now .sleft .num{background:var(--red)}
-.stt{font:400 13px/1 var(--bagel);color:var(--red);white-space:nowrap}
-.stx{flex:1;min-width:0;cursor:pointer;padding-top:1px}
-.sch{float:right;margin:2px 0 4px 8px;background:var(--red);color:#fff;border-radius:99px;padding:3px 9px;font:800 10.5px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.srw{cursor:pointer;transition:transform .16s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}.srw:active{transform:scale(.97)}
+.stop1{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.stt{display:inline-flex;align-items:center;gap:5px;background:#E8F0FF;color:#23408E;border-radius:99px;padding:4px 10px 4px 7px;font:800 13px/1 Nunito,sans-serif;white-space:nowrap}
+.stt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.srw.now .stt{background:#FFE3E8;color:var(--red)}
+.sdet .stt{font-size:15px;padding:6px 12px 6px 9px}.sdet .stt svg{width:17px;height:17px}
+.sdet p{font-size:15px;line-height:1.55;color:#3B4668;margin:0}
+.stx{flex:1;min-width:0;padding-top:5px}
+.sch.ok{background:var(--mint);color:#0F4D40}
+.sch{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;padding:3px 9px;font:800 10.5px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .stx b{display:block;font-size:16px;font-weight:800;line-height:1.28;color:var(--ink)}
 .stx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#5B6788;margin-top:4px;line-height:1.4}
-.srw.open .stx small{-webkit-line-clamp:unset;display:block}
-.srw.done{background:rgba(255,255,255,.6)}
-.srw.done .stx b{text-decoration:line-through;opacity:.45}.srw.done .stx small,.srw.done .stt{opacity:.45}
+.srw.done{background:#F3F7FF}
+.srw.done .stx b{text-decoration:line-through;opacity:.45}.srw.done .stx small,.srw.done .stt{opacity:.5}
 .shd{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
 .shd h3{font-size:20px;margin:0}.shd span{font-size:13px;font-weight:800;color:#7D88A8}
 .pill .tt{font:400 14px var(--bagel);color:var(--red)}
@@ -618,16 +624,26 @@ function todayInfo(){
 }
 function stopPills(id,d,withNote){
  const st=d.stops||[],nx=st.findIndex(x=>!x.done);
- if(withNote)return `<div class="sched">`+st.map((s,i)=>`<div class="srw${s.done?' done':''}${i===nx?' now':''}">
-  <div class="sleft"><button class="num" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button>${s.t?`<b class="stt">${esc(s.t)}</b>`:''}</div>
-  <div class="stx" data-open>${i===nx?'<span class="sch">Next</span>':''}<b>${esc(nice(s.name))}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div>
+ if(withNote)return `<div class="sched">`+st.map((s,i)=>`<div class="srw${s.done?' done':''}${i===nx?' now':''}" data-stop="${esc(id)}" data-si="${i}" role="button" tabindex="0" aria-label="Open ${esc(nice(s.name))}">
+  <div class="sleft"><button class="num" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button></div>
+  <div class="stx">${s.t||i===nx||s.done?`<div class="stop1">${s.t?`<span class="stt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(s.t)}</span>`:''}${i===nx?'<span class="sch">Next</span>':s.done?'<span class="sch ok">Done</span>':''}</div>`:''}<b>${esc(nice(s.name))}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div>
  </div>`).join('')+`</div>`;
  return st.map((s,i)=>`<div class="pill${s.done?' done':''}${!s.done&&i===nx?' on':''}">
   <button class="ck" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"><i></i></button>
   <div class="tx">${s.t?`<b class="tt">${esc(s.t)}</b> `:''}<b>${esc(nice(s.name))}</b></div>
  </div>`).join('');
 }
-document.addEventListener('click',e=>{const t=e.target.closest('.srw [data-open]');if(t)t.closest('.srw').classList.toggle('open')});
+function stopSheet(id,i){const d=S.days.get(id);if(!d)return;const s=(d.stops||[])[i];if(!s)return;
+ sheet(`<div class="sdet" style="display:grid;gap:14px">
+  <div class="small" style="color:#2452B8;font-weight:800">DAY ${esc(d.n)} · STOP ${i+1} OF ${(d.stops||[]).length}</div>
+  <h3 style="margin:0;font-size:22px;line-height:1.25">${esc(nice(s.name))}</h3>
+  ${s.t?`<div><span class="stt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(s.t)}</span></div>`:''}
+  ${s.note?`<p>${esc(s.note)}</p>`:''}
+  <div class="row" style="justify-content:space-between;margin-top:4px"><a class="btn" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener">Open in Maps</a>
+  <div class="row"><button value="cancel" class="btn">Close</button><button value="ok" class="btn dark">${s.done?'Mark not done':'Mark done'}</button></div></div></div>`,
+ ()=>{const stops=(d.stops||[]).map((x,j)=>j===i?{...x,done:!x.done}:{...x});if(!db){d.stops=stops;renderAll();return}patch('days',id,{stops})})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sd]'))return;const r=e.target.closest('.srw[data-stop]');if(r)stopSheet(r.dataset.stop,Number(r.dataset.si))});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const r=e.target.closest&&e.target.closest('.srw[data-stop]');if(r&&!e.target.closest('[data-sd]'))stopSheet(r.dataset.stop,Number(r.dataset.si))});
 const IC={plane:'<path d="M10.5 21l1.5-1.5V15l7 3v-2l-7-5V5.5a1.5 1.5 0 0 0-3 0V11l-7 5v2l7-3v4.5L10.5 21z" transform="translate(1.5 0)"/>',
 bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
 bowl:'<path d="M3 12h18a9 9 0 0 1-18 0zM8 20h8M14 3l-3 9M19 4l-5 8"/>',
