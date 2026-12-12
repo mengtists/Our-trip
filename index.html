@@ -53,10 +53,11 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .pill .tx small{display:block;font-size:12px;opacity:.7}
 .pill.done .tx b{text-decoration:line-through;opacity:.55;font-weight:400}
 .pill .tx b{font-weight:800}
-.ck{width:28px;height:28px;border-radius:50%;border:0;background:none;padding:0;display:grid;place-items:center;flex:none}
-.ck i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center}
-.ck[aria-pressed=true] i{background:var(--ink)}
-.ck[aria-pressed=true] i::after{content:"";width:6px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.ck{width:34px;height:34px;border-radius:0;border:0;background:none;padding:0;display:grid;place-items:center;flex:none;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.ck:active{transform:scale(.85) rotate(-8deg)}
+.ck i{width:32px;height:32px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-2%2048%2048%22%3E%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%231B2A5C%22%20stroke-width%3D%222.4%22%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2217%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20transform%3D%22rotate%28-20%209%2017%29%22/%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229%22%20rx%3D%224.6%22%20ry%3D%225.8%22%20transform%3D%22rotate%28-6%2017%209%29%22/%3E%3Cellipse%20cx%3D%2227%22%20cy%3D%229%22%20rx%3D%224.6%22%20ry%3D%225.8%22%20transform%3D%22rotate%286%2027%209%29%22/%3E%3Cellipse%20cx%3D%2235%22%20cy%3D%2217%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20transform%3D%22rotate%2820%2035%2017%29%22/%3E%3Cpath%20d%3D%22M22%2018c6.5%200%2012%207.4%2012%2013.2%200%204.6-3.6%207.3-7.4%207.3-2%200-3-.9-4.6-.9s-2.6.9-4.6.9c-3.8%200-7.4-2.7-7.4-7.3C10%2025.4%2015.5%2018%2022%2018z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;position:relative;display:block}
+.ck[aria-pressed=true] i{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-2%2048%2048%22%3E%3Cg%20fill%3D%22%239EE0D0%22%20stroke%3D%22%231B2A5C%22%20stroke-width%3D%222.4%22%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2217%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20transform%3D%22rotate%28-20%209%2017%29%22/%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229%22%20rx%3D%224.6%22%20ry%3D%225.8%22%20transform%3D%22rotate%28-6%2017%209%29%22/%3E%3Cellipse%20cx%3D%2227%22%20cy%3D%229%22%20rx%3D%224.6%22%20ry%3D%225.8%22%20transform%3D%22rotate%286%2027%209%29%22/%3E%3Cellipse%20cx%3D%2235%22%20cy%3D%2217%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20transform%3D%22rotate%2820%2035%2017%29%22/%3E%3Cpath%20d%3D%22M22%2018c6.5%200%2012%207.4%2012%2013.2%200%204.6-3.6%207.3-7.4%207.3-2%200-3-.9-4.6-.9s-2.6.9-4.6.9c-3.8%200-7.4-2.7-7.4-7.3C10%2025.4%2015.5%2018%2022%2018z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.ck[aria-pressed=true] i::after{content:"";position:absolute;left:13px;top:15px;width:5px;height:9px;border:solid #0F4D40;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .go{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .x{width:36px;height:36px;border-radius:50%;border:0;background:none;font-size:20px;color:var(--mut);flex:none}
 .empty{border:2px dashed #B9CBEA;border-radius:22px;padding:18px;text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
@@ -84,12 +85,22 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .pills.tl::before{content:'';position:absolute;left:24px;top:24px;bottom:24px;border-left:2.5px dashed #9DB6E6}
 .pills.tl .pill{position:relative}
 .sched{display:flex;flex-direction:column;gap:8px;position:relative}
-.sched::before{content:'';position:absolute;left:30px;top:30px;bottom:30px;border-left:2.5px dashed #9DB6E6}
+.sched::before{content:'';position:absolute;left:34px;top:30px;bottom:30px;border-left:2.5px dashed #9DB6E6}
 .srw{display:flex;align-items:flex-start;gap:12px;background:#fff;border-radius:20px;padding:14px 16px 14px 14px;position:relative}
 .srw.now{box-shadow:inset 0 0 0 2.5px var(--red)}
-.sleft{width:34px;flex:none;display:flex;flex-direction:column;align-items:center}
-.sleft .num{width:32px;height:32px;font-size:14px}
-.srw.now .sleft .num{background:var(--red)}
+.sleft{width:40px;flex:none;display:flex;flex-direction:column;align-items:center}
+.paw{width:40px;height:40px;border:0;background:none;padding:0;position:relative;flex:none;margin-top:-2px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.paw svg{width:100%;height:100%;fill:var(--pc);stroke:var(--ink);stroke-width:2.2;overflow:visible}
+.paw span{position:absolute;left:0;right:0;top:22px;text-align:center;font:400 14px/1 var(--bagel);color:var(--ink)}
+.paw.sm{width:34px;height:34px;margin:0}.paw.sm span{top:18px;font-size:12px}
+.pill.tdy{cursor:pointer}.pill.tdy .tx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill.tdy .stt{padding:3px 8px 3px 6px;font-size:12px}
+.pill.tdy.on .paw svg{fill:var(--red)}.pill.tdy.on .paw span{color:#fff}.pill.tdy.on .stt{background:#FFE3E8;color:var(--red)}
+.paw:active{transform:scale(.85) rotate(-8deg)}
+.srw.now .paw svg{fill:var(--red)}.srw.now .paw span{color:#fff}
+.paw[aria-pressed=true] svg{fill:var(--mint)}.paw[aria-pressed=true] span{color:#0F4D40;font-family:Nunito,sans-serif;font-weight:900}
+.srw.now .paw{animation:pawbob 1.6s ease-in-out infinite}
+@keyframes pawbob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-2px)}}
 .srw{cursor:pointer;transition:transform .16s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}.srw:active{transform:scale(.97)}
 .stop1{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .stt{display:inline-flex;align-items:center;gap:5px;background:#E8F0FF;color:#23408E;border-radius:99px;padding:4px 10px 4px 7px;font:800 13px/1 Nunito,sans-serif;white-space:nowrap}
@@ -625,12 +636,12 @@ function todayInfo(){
 function stopPills(id,d,withNote){
  const st=d.stops||[],nx=st.findIndex(x=>!x.done);
  if(withNote)return `<div class="sched">`+st.map((s,i)=>`<div class="srw${s.done?' done':''}${i===nx?' now':''}" data-stop="${esc(id)}" data-si="${i}" role="button" tabindex="0" aria-label="Open ${esc(nice(s.name))}">
-  <div class="sleft"><button class="num" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button></div>
+  <div class="sleft"><button class="paw" style="--pc:${PAWC[i%PAWC.length]}" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${PAW}<span>${s.done?'✓':i+1}</span></button></div>
   <div class="stx">${s.t||i===nx||s.done?`<div class="stop1">${s.t?`<span class="stt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(s.t)}</span>`:''}${i===nx?'<span class="sch">Next</span>':s.done?'<span class="sch ok">Done</span>':''}</div>`:''}<b>${esc(nice(s.name))}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div>
  </div>`).join('')+`</div>`;
- return st.map((s,i)=>`<div class="pill${s.done?' done':''}${!s.done&&i===nx?' on':''}">
-  <button class="ck" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"><i></i></button>
-  <div class="tx">${s.t?`<b class="tt">${esc(s.t)}</b> `:''}<b>${esc(nice(s.name))}</b></div>
+ return st.map((s,i)=>`<div class="pill tdy${s.done?' done':''}${!s.done&&i===nx?' on':''}" data-stop="${esc(id)}" data-si="${i}" role="button" tabindex="0">
+  <button class="paw sm" style="--pc:${PAWC[i%PAWC.length]}" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${PAW}<span>${s.done?'✓':i+1}</span></button>
+  <div class="tx">${s.t?`<span class="stt">${CLK}${esc(s.t)}</span>`:''}<b>${esc(nice(s.name))}</b></div>
  </div>`).join('');
 }
 function stopSheet(id,i){const d=S.days.get(id);if(!d)return;const s=(d.stops||[])[i];if(!s)return;
@@ -642,7 +653,7 @@ function stopSheet(id,i){const d=S.days.get(id);if(!d)return;const s=(d.stops||[
   <div class="row" style="justify-content:space-between;margin-top:4px"><a class="btn" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener">Open in Maps</a>
   <div class="row"><button value="cancel" class="btn">Close</button><button value="ok" class="btn dark">${s.done?'Mark not done':'Mark done'}</button></div></div></div>`,
  ()=>{const stops=(d.stops||[]).map((x,j)=>j===i?{...x,done:!x.done}:{...x});if(!db){d.stops=stops;renderAll();return}patch('days',id,{stops})})}
-document.addEventListener('click',e=>{if(e.target.closest('[data-sd]'))return;const r=e.target.closest('.srw[data-stop]');if(r)stopSheet(r.dataset.stop,Number(r.dataset.si))});
+document.addEventListener('click',e=>{if(e.target.closest('[data-sd]'))return;const r=e.target.closest('[data-stop]');if(r)stopSheet(r.dataset.stop,Number(r.dataset.si))});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const r=e.target.closest&&e.target.closest('.srw[data-stop]');if(r&&!e.target.closest('[data-sd]'))stopSheet(r.dataset.stop,Number(r.dataset.si))});
 const IC={plane:'<path d="M10.5 21l1.5-1.5V15l7 3v-2l-7-5V5.5a1.5 1.5 0 0 0-3 0V11l-7 5v2l7-3v4.5L10.5 21z" transform="translate(1.5 0)"/>',
 bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
@@ -661,6 +672,9 @@ function kindOf(n){n=String(n||'').toLowerCase();
  if(/bus|transfer|drive|train|station/.test(n))return[IC.bus,'#FFF3C2','#B08400'];
  if(/zoo|park|lake|mountain|village|snow|museum|canal|temple|shrine|tower|farm|hill|ski|view|garden|street|pond|falls|terrace|forest|field|hokkaido|biei|furano/.test(n))return[IC.mtn,'#D6F3EC','#1E8A70'];
  return[IC.pin,'#FFF3C2','#B08400']}
+const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const PAWC=['#FFB8CC','#FFE066','#9EE0D0','#C9C2FF','#A9C6FF'];
+const PAW='<svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="9" cy="17" rx="4.6" ry="5.6" transform="rotate(-20 9 17)"/><ellipse cx="17" cy="9" rx="4.6" ry="5.8" transform="rotate(-6 17 9)"/><ellipse cx="27" cy="9" rx="4.6" ry="5.8" transform="rotate(6 27 9)"/><ellipse cx="35" cy="17" rx="4.6" ry="5.6" transform="rotate(20 35 17)"/><path d="M22 18c6.5 0 12 7.4 12 13.2 0 4.6-3.6 7.3-7.4 7.3-2 0-3-.9-4.6-.9s-2.6.9-4.6.9c-3.8 0-7.4-2.7-7.4-7.3C10 25.4 15.5 18 22 18z"/></svg>';
 const nice=n=>String(n||'').replace(/^meet(?: the group)? at\s+/i,'');
 function goTitle(s){const n=String(s.name||'');
  let m=n.match(/^(?:meet(?: the group)?|lunch|dinner|breakfast|check[- ]in)\s+at\s+(.+)$/i);if(m)return "Let's go to "+m[1];
