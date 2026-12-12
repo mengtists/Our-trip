@@ -493,10 +493,11 @@ function stopPills(id,d,withNote){
  const nx=(d.stops||[]).findIndex(x=>!x.done);
  return (d.stops||[]).map((s,i)=>`<div class="pill${s.done?' done':''}${!s.done&&i===nx&&!withNote?' on':''}"${withNote?' style="background:#fff;padding-left:8px"':''}>
   ${withNote?`<button class="num" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button>`:`<button class="ck" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"><i></i></button>`}
-  <div class="tx">${s.t?`<span class="small">${esc(s.t)} · </span>`:''}<b>${esc(s.name)}</b>${withNote&&s.note?`<small>${esc(s.note)}</small>`:''}</div>
+  <div class="tx">${s.t?`<span class="small">${esc(s.t)} · </span>`:''}<b>${esc(nice(s.name))}</b>${withNote&&s.note?`<small>${esc(s.note)}</small>`:''}</div>
   ${withNote?`<span class="st ${s.done?'done':i===nx?'next':''}">${s.done?'DONE':i===nx?'NEXT':'LATER'}</span>`:''}${s.name?`<a class="go" href="${esc(gmap(s.place||s.name))}" target="_blank" rel="noopener" aria-label="Open ${esc(s.name)} in Google Maps">${ARROW}</a>`:''}
  </div>`).join('');
 }
+const nice=n=>String(n||'').replace(/^meet(?: the group)? at\s+/i,'');
 function goTitle(s){const n=String(s.name||'');
  let m=n.match(/^(?:meet(?: the group)?|lunch|dinner|breakfast|check[- ]in)\s+at\s+(.+)$/i);if(m)return "Let's go to "+m[1];
  if(/^flight\b/i.test(n))return 'Time to fly!';
