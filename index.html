@@ -83,26 +83,21 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .pills.tl{position:relative}
 .pills.tl::before{content:'';position:absolute;left:24px;top:24px;bottom:24px;border-left:2.5px dashed #9DB6E6}
 .pills.tl .pill{position:relative}
-.sched{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.srw{display:flex;align-items:flex-start;gap:10px}
-.stime{width:54px;flex:none;padding-top:14px}
-.stime b{display:block;font:800 17px/1.1 Nunito,sans-serif;color:var(--ink)}
-.stime span{display:block;font-size:12px;font-weight:700;color:#7D88A8;margin-top:2px}
-.stime i{display:block;width:16px;border-top:2.5px solid #C9D4EC;margin-top:9px}
-.srw.now .stime b{color:var(--red)}
-.scard{flex:1;min-width:0;background:#fff;border-radius:20px;padding:14px 14px 12px;box-shadow:0 2px 10px rgba(35,64,142,.06)}
-.srw.now .scard{box-shadow:0 0 0 2px var(--red),0 6px 16px rgba(232,68,90,.12)}
-.stx{cursor:pointer}
-.stx b{display:block;font-size:16px;font-weight:800;line-height:1.25;color:var(--ink)}
-.stx small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#7D88A8;margin-top:3px;line-height:1.4}
+.sched{display:flex;flex-direction:column;gap:8px;position:relative}
+.sched::before{content:'';position:absolute;left:30px;top:30px;bottom:30px;border-left:2.5px dashed #9DB6E6}
+.srw{display:flex;align-items:flex-start;gap:12px;background:#fff;border-radius:20px;padding:14px 16px 14px 14px;position:relative}
+.srw.now{box-shadow:inset 0 0 0 2.5px var(--red)}
+.sleft{width:34px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px}
+.sleft .num{width:32px;height:32px;font-size:14px}
+.srw.now .sleft .num{background:var(--red)}
+.stt{font:400 13px/1 var(--bagel);color:var(--red);white-space:nowrap}
+.stx{flex:1;min-width:0;cursor:pointer;padding-top:1px}
+.sch{float:right;margin:2px 0 4px 8px;background:var(--red);color:#fff;border-radius:99px;padding:3px 9px;font:800 10.5px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.stx b{display:block;font-size:16px;font-weight:800;line-height:1.28;color:var(--ink)}
+.stx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#5B6788;margin-top:4px;line-height:1.4}
 .srw.open .stx small{-webkit-line-clamp:unset;display:block}
-.sft{display:flex;justify-content:space-between;align-items:center;margin-top:11px}
-.sch{border:0;border-radius:99px;padding:6px 12px;font:800 12.5px Nunito,sans-serif;display:inline-flex;align-items:center;gap:6px;background:#EEF2FA;color:#56607E}
-.sch::before{content:'';width:7px;height:7px;border-radius:50%;background:#A7B2CC}
-.sch.next{background:var(--red);color:#fff}.sch.next::before{background:#fff}
-.sch.done{background:var(--mint);color:#0F4D40}.sch.done::before{width:5px;height:9px;border-radius:0;background:none;border:solid #0F4D40;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
-.sno{font-size:12px;font-weight:700;color:#A7B2CC}
-.srw.done .stx b{text-decoration:line-through;opacity:.45}.srw.done .stx small,.srw.done .stime{opacity:.45}
+.srw.done{background:rgba(255,255,255,.6)}
+.srw.done .stx b{text-decoration:line-through;opacity:.45}.srw.done .stx small,.srw.done .stt{opacity:.45}
 .shd{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
 .shd h3{font-size:20px;margin:0}.shd span{font-size:13px;font-weight:800;color:#7D88A8}
 .pill .tt{font:400 14px var(--bagel);color:var(--red)}
@@ -367,14 +362,15 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 </section>
 
 <style>
-.daypick{display:flex;justify-content:space-between;gap:4px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.daypick{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .daypick::-webkit-scrollbar{display:none}
-.daypick button{flex:1;min-width:46px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font:700 13px var(--sans,inherit);color:#7D88A8}
-.daypick button b{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 17px/1 Nunito,sans-serif;color:var(--ink);box-shadow:0 2px 8px rgba(35,64,142,.08);transition:background .2s,color .2s,transform .16s}
-.daypick .t{font-style:normal;font-size:11px;font-weight:800;color:#7D88A8}
-.daypick button.all b{box-shadow:inset 0 0 0 2.5px var(--mint)}
-.daypick [aria-pressed=true]{color:var(--ink)}
-.daypick [aria-pressed=true] b{background:var(--ink);color:#fff;box-shadow:0 6px 14px rgba(27,42,92,.28)}
+.daypick button{flex:1;min-width:50px;height:80px;border-radius:18px;border:0;position:relative;overflow:hidden;font-size:11px;line-height:1.1;font-weight:800;padding-top:10px;text-transform:uppercase}
+.daypick button::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%}
+.daypick button b{display:block;font:400 22px/1.15 var(--bagel)}
+.daypick .t{display:block;font-style:normal;font-size:11px;margin-top:3px;opacity:.8}
+.daypick [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.daypick [aria-pressed=true]{transform:translateY(-3px);box-shadow:inset 0 0 0 3px var(--ink),0 8px 16px rgba(27,42,92,.22)}
+.daypick button.all b::after{content:" ✓";font-size:14px}
 .up{border-radius:20px;padding:12px 14px;border:0;text-align:left;font:400 14px/1.2 var(--bagel);text-transform:uppercase;color:var(--ink)}
 .up small{display:block;font:800 11px Nunito,sans-serif;opacity:.8;margin-bottom:4px}
 </style>
@@ -622,11 +618,10 @@ function todayInfo(){
 }
 function stopPills(id,d,withNote){
  const st=d.stops||[],nx=st.findIndex(x=>!x.done);
- if(withNote)return `<div class="sched">`+st.map((s,i)=>{const m=String(s.t||'').match(/^(.*?)\s*(AM|PM)$/i);const st2=s.done?'done':i===nx?'next':'todo';return `<div class="srw${s.done?' done':''}${i===nx?' now':''}">
-  <div class="stime">${s.t?`<b>${esc(m?m[1]:s.t)}</b>${m?`<span>${esc(m[2].toUpperCase())}</span>`:''}`:'<i></i>'}</div>
-  <div class="scard"><div class="stx" data-open><b>${esc(nice(s.name))}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div>
-  <div class="sft"><button class="sch ${st2}" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'Done':i===nx?'Next up':'To do'}</button><span class="sno">Stop ${i+1} of ${st.length}</span></div></div>
- </div>`}).join('')+`</div>`;
+ if(withNote)return `<div class="sched">`+st.map((s,i)=>`<div class="srw${s.done?' done':''}${i===nx?' now':''}">
+  <div class="sleft"><button class="num" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button>${s.t?`<b class="stt">${esc(s.t)}</b>`:''}</div>
+  <div class="stx" data-open>${i===nx?'<span class="sch">Next</span>':''}<b>${esc(nice(s.name))}</b>${s.note?`<small>${esc(s.note)}</small>`:''}</div>
+ </div>`).join('')+`</div>`;
  return st.map((s,i)=>`<div class="pill${s.done?' done':''}${!s.done&&i===nx?' on':''}">
   <button class="ck" data-sd="${esc(id)}" data-si="${i}" aria-pressed="${!!s.done}" aria-label="Mark ${esc(s.name)} ${s.done?'not done':'done'}"><i></i></button>
   <div class="tx">${s.t?`<b class="tt">${esc(s.t)}</b> `:''}<b>${esc(nice(s.name))}</b></div>
@@ -762,19 +757,18 @@ function renderPlan(){
  const list=sortedDays();
  if(!list.length){$('#dayPick').innerHTML='';$('#dayCard').innerHTML='<div class="empty">No days yet. Import your trip in More, or tap Add a day.</div>';$('#comingUp').innerHTML='';return}
  if(!picked||!selDay||!S.days.has(selDay)){const T=todayInfo();selDay=T.id||list[0][0]}
- $('#dayPick').innerHTML=list.map(([id,d])=>{const all=(d.stops||[]).length&&(d.stops||[]).every(s=>s.done);const w=wxOf(d),pc=PAL[list.findIndex(x=>x[0]===id)%PAL.length];return `<button data-pick="${esc(id)}" class="${all?'all':''}" aria-pressed="${id===selDay}"><span>${esc(wk(d.date)||'Day')}</span><b>${esc(dnum(d.date)||d.n)}</b><i class="t">${w?deg(w.max):'·'}</i></button>`}).join('');
+ $('#dayPick').innerHTML=list.map(([id,d])=>{const all=(d.stops||[]).length&&(d.stops||[]).every(s=>s.done);const w=wxOf(d),pc=PAL[list.findIndex(x=>x[0]===id)%PAL.length];return `<button data-pick="${esc(id)}" class="${all?'all':''}" aria-pressed="${id===selDay}" style="background:${pc[0]};color:${pc[1]}"><b>${esc(dnum(d.date)||d.n)}</b>${esc(wk(d.date)||'Day')}<i class="t">${w?deg(w.max):'·'}</i></button>`}).join('');
  const d=S.days.get(selDay),stops=d.stops||[],dn=stops.filter(s=>s.done).length;
  const q=stops.filter(s=>s.name).map(s=>s.place||s.name);
  const dir=q.length>1?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q[q.length-1])+(q.length>2?'&waypoints='+encodeURIComponent(q.slice(1,-1).slice(0,8).join('|')):''):'';
  $('#dayCard').innerHTML=`<div class="card ice" style="padding:18px 14px 14px">
-  <div style="padding:0 6px 6px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="small" style="color:#2452B8;font-weight:800">${d.date===today?'TODAY · ':''}DAY ${esc(d.n)} · ${esc(fmt(d.date)).toUpperCase()}</span><span class="small" style="color:#1B2A5C;font-weight:800;white-space:nowrap">${dn}/${stops.length} done</span></div>
+  <div style="padding:0 6px 14px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="small" style="color:#2452B8;font-weight:800">${d.date===today?'TODAY · ':''}DAY ${esc(d.n)} · ${esc(fmt(d.date)).toUpperCase()}</span><span class="small" style="color:#1B2A5C;font-weight:800;white-space:nowrap">${dn}/${stops.length} done</span></div>
   <div class="bar" style="margin:8px 0 10px;background:rgba(255,255,255,.7)"><i style="width:${stops.length?dn/stops.length*100:0}%;background:var(--red)"></i></div>
   <h2 style="font-size:24px">${esc(d.title||'Day '+d.n)}</h2>${d.hotel?`<div class="small" style="color:#2452B8;font-weight:700">Sleep: ${esc(d.hotel)}</div>`:''}${wxPill(d,true)}</div>
   ${d.meals?`<div class="small" style="color:#2452B8;padding:0 6px">${esc(d.meals)}</div>`:''}
- </div>
- <div class="shd"><h3>Schedule</h3><span>${stops.length} stops</span></div>
- ${stops.length?stopPills(selDay,d,true):'<div class="empty">No stops yet</div>'}
- <div class="row" style="margin-top:14px"><button class="btn" id="editDay">Edit day</button></div>`;
+  ${stops.length?stopPills(selDay,d,true):'<div class="small" style="padding:0 6px">No stops yet</div>'}
+  <div class="row" style="margin-top:12px;padding:0 2px"><button class="btn" id="editDay">Edit day</button></div>
+ </div>`;
  $('#editDay').onclick=()=>editDay(selDay);
  const idx=list.findIndex(([id])=>id===selDay),next=list.slice(idx+1,idx+4);
  const cs=['yellow','peri','mint'];
