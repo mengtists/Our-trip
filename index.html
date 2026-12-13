@@ -45,13 +45,27 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .three.snowy{margin:0 0 12px}
 .three.snowy .mini{position:relative;overflow:hidden;padding-top:16px}
 .three.snowy .mini::before,.gcard::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%}
-.gcard{position:relative;overflow:hidden;padding-top:26px}
+.gcard{position:relative;overflow:hidden;padding-top:24px}
 .gcard::before{height:18px;background-size:33.4% 100%;background-repeat:repeat-x}
 .ghello{display:flex;align-items:flex-end;gap:6px}
-.gpup{flex:none;margin-bottom:-4px}.gpup *{animation:none!important}
-.bubble{flex:1;position:relative;background:#fff;border-radius:20px 20px 20px 6px;padding:12px 16px;font:400 20px/1.2 var(--bagel);color:#C42640;box-shadow:0 3px 0 rgba(27,42,92,.08)}
+.gpup{flex:none;margin-bottom:-4px;width:46px;height:auto}
+.gcard h2{font-size:24px;margin-top:2px}.gcard{padding-bottom:18px}.gpup *{animation:none!important}
+.bubble{flex:1;position:relative;background:#fff;border-radius:20px 20px 20px 6px;padding:9px 14px;font:400 16px/1.2 var(--bagel);color:#C42640;box-shadow:0 3px 0 rgba(27,42,92,.08)}
 .bubble::before{content:'';position:absolute;left:-7px;bottom:8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
-.bubble span{display:inline-block;margin-right:6px;color:#F0A500;font-family:system-ui,sans-serif;font-size:17px}
+.bubble span{display:inline-block;margin-right:5px;color:#F0A500;font-family:system-ui,sans-serif;font-size:14px}
+.stat{background:#FFD6E1;border-radius:24px;padding:14px 16px 12px;margin-bottom:12px;color:var(--ink)}
+.sh{display:flex;align-items:center;gap:10px}
+.sico{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;flex:none}
+.sico svg,.sbtn svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stt2{flex:1;min-width:0}.stt2 b{display:block;font-size:16px;font-weight:900;line-height:1.2}.stt2 small{display:block;font-size:12.5px;color:#8A4A5E;font-weight:700}
+.sbtn{width:34px;height:34px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;padding:0;flex:none;transition:transform .15s ease}.sbtn:active{transform:scale(.9)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 10px}
+.sg>*{display:block;border:0;background:none;padding:0;text-align:left;color:inherit;text-decoration:none;font:inherit;min-width:0}
+.sg small{display:block;font-size:12px;font-weight:700;color:#8A4A5E}
+.sg b{display:block;font:900 20px/1.25 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.sf{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1.5px solid rgba(138,74,94,.15);padding-top:10px;font-size:12.5px;font-weight:800}
+.sf a{color:var(--ink);text-decoration:none}
+.sgoal{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.sgoal .sbar{width:70px;margin:0;flex:none;background:rgba(255,255,255,.7)}
 .three.snowy.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mini.sky{background:#A9C6FF;border:0;text-align:left;font:inherit;cursor:pointer;transition:transform .15s ease}.mini.sky:active{transform:scale(.97)}
 .sbar{height:6px;border-radius:9px;background:rgba(255,255,255,.6);margin-top:6px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--navy);border-radius:9px;transition:width .4s}
@@ -337,11 +351,11 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 <div id="banner" hidden></div>
 
 <section id="v-today">
- <div class="three snowy">
-  <div class="mini mint" style="color:#0F4D40"><div class="l">Japan</div><div class="v" id="tJP">--:--</div></div>
-  <div class="mini pink" style="color:#7A1530"><div class="l">Thailand</div><div class="v" id="tTH">--:--</div></div>
-  <div class="mini peri" style="color:#2E2380"><div class="l" id="tSpentL">Spent today</div><div class="v" id="tSpent">¥0</div></div>
-  <button class="mini sky" id="tSteps" style="color:#16306E" hidden><div class="l">Steps today</div><div class="v" id="tStepsV">0</div><div class="sbar"><i id="tStepsB"></i></div></button>
+ <div class="stat">
+  <div class="sh"><span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div class="stt2"><b>Today at a glance</b><small id="tGlance">Your trip</small></div>
+   <button class="sbtn" id="tAddExp" aria-label="Add expense"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="sbtn" id="tEditSteps" aria-label="Add steps"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
+  <div class="sg"><div><small>Japan</small><b id="tJP">--:--</b></div><div><small>Thailand</small><b id="tTH">--:--</b></div><a href="#budget"><small id="tSpentL">Spent</small><b id="tSpent">¥0</b></a><button id="tSteps"><small>Steps</small><b id="tStepsV">0</b></button></div>
+  <div class="sf"><span class="sgoal"><span class="sbar"><i id="tStepsB"></i></span><span id="tStepsP">Step goal 0%</span></span><a href="#budget">See budget ›</a></div>
  </div>
  <div id="tdNext"></div>
  <div class="moods" id="moods" aria-label="Today's mood"><button data-mood="list" aria-pressed="false"><svg role="img" aria-label="Puppy with a checklist" width="48" height="46" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
@@ -704,7 +718,7 @@ function stepsSheet(id){const d=S.days.get(id);if(!d)return;const st=d.steps||{}
   <input class="in" name="s_${esc(p)}" inputmode="numeric" placeholder="0" value="${v||''}" aria-label="${esc(p)} steps"><div class="sbar"><i style="width:${Math.min(100,v/GOAL*100)}%"></i></div></div>`}).join('')}
   ${okBar('Save')}`,
  f=>{const steps={};P.forEach(p=>{const n=parseInt(String(f.get('s_'+p)||'').replace(/\D/g,''),10);if(n>0)steps[p]=n});patch('days',id,{steps})})}
-document.addEventListener('click',e=>{const b=e.target.closest('#tSteps');if(b&&b.dataset.day)stepsSheet(b.dataset.day)});
+document.addEventListener('click',e=>{const b=e.target.closest('#tSteps,#tEditSteps');if(b&&b.dataset.day)stepsSheet(b.dataset.day);if(e.target.closest('#tAddExp'))expSheet(null)});
 const nice=n=>String(n||'').replace(/^meet(?: the group)? at\s+/i,'');
 function goTitle(s){const n=String(s.name||'');
  let m=n.match(/^(?:meet(?: the group)?|lunch|dinner|breakfast|check[- ]in)\s+at\s+(.+)$/i);if(m)return "Let's go to "+m[1];
@@ -714,9 +728,10 @@ function goTitle(s){const n=String(s.name||'');
 function renderToday(){
  const T=todayInfo();
  const spentToday=T.id?daySpent(T.id):0,spentAll=[...S.expenses.values()].reduce((a,e)=>a+thb(e),0);
- {const sd=T.id&&T.mode!=='after'?S.days.get(T.id):null,st=(sd&&sd.steps)||{};$('#tSteps').hidden=!sd;$('.three.snowy').classList.toggle('four',!!sd);
-  if(sd){const tot=people().reduce((a,p)=>a+(Number(st[p])||0),0);$('#tStepsV').textContent=tot?tot.toLocaleString('en-US'):'Add';$('#tStepsB').style.width=Math.min(100,tot/(GOAL*people().length)*100)+'%';$('#tSteps').dataset.day=T.id}}
- $('#tSpentL').textContent=T.mode==='during'?'Spent today':'Spent so far';
+ {const sd=T.id&&T.mode!=='after'?S.days.get(T.id):null,st=(sd&&sd.steps)||{};const tot=people().reduce((a,p)=>a+(Number(st[p])||0),0),pc=Math.min(100,Math.round(tot/(GOAL*people().length)*100));
+  $('#tStepsV').textContent=sd?(tot?(tot>=10000?(tot/1000).toFixed(1)+'k':tot.toLocaleString('en-US')):'+ Add'):'–';$('#tStepsB').style.width=pc+'%';$('#tStepsP').textContent='Step goal '+pc+'%';
+  $('#tSteps').dataset.day=sd?T.id:'';$('#tEditSteps').dataset.day=sd?T.id:'';$('#tGlance').textContent=sd?'Day '+sd.n+' · '+fmt(sd.date):'Your trip'}
+ $('#tSpentL').textContent=T.mode==='during'?'Spent':'Spent all';
  $('#tSpent').textContent=yen((T.mode==='during'?spentToday:spentAll)/rate());
  $('#tdWx').innerHTML='';
  $('#moods').hidden=!(T.id&&T.mode!=='after');if(T.id){const md=(S.days.get(T.id)||{}).mood;document.querySelectorAll('#moods [data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===md)))}
