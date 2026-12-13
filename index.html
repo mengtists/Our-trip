@@ -31,7 +31,7 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .small{font-size:13px;color:var(--mut)}
 .card{border-radius:26px;padding:18px;margin-top:12px}
 .card.yellow,.card.peri,.card.mint,.card.pink,.card.ice,.card.sage{position:relative;overflow:hidden;padding-top:26px!important}
-.card.yellow::before,.card.peri::before,.card.mint::before,.card.pink::before,.card.ice::before,.card.sage::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/33.4% 100% repeat-x;pointer-events:none}
+.card.yellow::before,.card.peri::before,.card.mint::before,.card.pink::before,.card.ice::before,.card.sage::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 162 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H162V6Q155 3 148 6Q140 12 132 7Q125 1 116 6Q109 11 102 6Q95 1 88 7Q80 12 72 6Q65 2 58 6Q51 11 44 6Q36 1 28 7Q20 12 12 6Q6 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
 .yellow{background:var(--yellow)}.sage{background:var(--ink);color:#fff}.pink{background:var(--pink)}.peri{background:var(--peri)}.mint{background:var(--mint)}.ice{background:var(--ice)}.white{background:#fff}
 .sage .pill{background:#fff;color:var(--ink)}.sage .pill.on{background:var(--yellow)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -441,14 +441,15 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 
 <style>
 .big{font:400 40px/1.1 var(--bagel);letter-spacing:-.01em;margin:2px 0}
-.cr{display:grid;grid-template-columns:96px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:13px;margin-top:8px}
-.cr span:last-child{text-align:right;font-weight:500}
+.cr{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:13.5px;font-weight:700;margin-top:10px}
+.cr span:last-child{text-align:right;font:400 15px var(--bagel);min-width:64px}
 .cr .bar{background:rgba(255,255,255,.6)}
-.exp{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 6px 8px 16px;margin-top:6px;border:0;width:100%;text-align:left}
-.exp .tx{flex:1;font-size:14px;line-height:1.3}
-.exp .tx small{display:block;font-size:12px;color:var(--mut)}
-.exp .am{text-align:right;font-size:15px;font-weight:500;white-space:nowrap}
-.exp .am small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.exp{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 16px;margin-top:8px;border:0;width:100%;text-align:left;font:inherit;color:var(--ink)}
+.exp .tx{flex:1;min-width:0;font-size:14.5px;line-height:1.3}
+.exp .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp .tx small{display:block;font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp .am{flex:none;text-align:right;font:400 16px/1.2 var(--bagel);white-space:nowrap}
+.exp .am small{display:block;font:700 12px Nunito,sans-serif;color:var(--mut);margin-top:3px}
 </style>
 <section id="v-budget" hidden>
  <div class="card yellow" id="bSum"></div>
@@ -912,7 +913,7 @@ function renderBudget(){
  const cats={};ex.forEach(([,e])=>cats[e.cat||'Other']=(cats[e.cat||'Other']||0)+thb(e));
  const cl=Object.entries(cats).sort((a,b)=>b[1]-a[1]),mx=cl[0]?cl[0][1]:1;
  $('#bCats').innerHTML=`<h3>By category</h3>`+(cl.length?cl.map(([c,v])=>`<div class="cr"><span>${esc(c)}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span>${baht(v)}</span></div>`).join(''):'<div class="small" style="margin-top:6px;color:#2F4F44">Nothing yet</div>');
- $('#eList').innerHTML=ex.length?ex.map(([id,e])=>{const d=S.days.get(e.day);return `<button class="exp" data-ee="${esc(id)}"><span class="tx"><b style="font-weight:500">${esc(e.note||e.cat)}</b><small>${esc(e.cat||'')} · ${esc(e.by||'')}${e.split==='personal'?' · personal':''}${d?' · Day '+esc(d.n):''}</small></span><span class="am">${e.cur==='THB'?baht(e.amt):yen(e.amt)}<small>${e.cur==='THB'?yen(thb(e)/rate()):baht(thb(e))}</small></span></button>`}).join(''):'<div class="empty">No spending yet.</div>';
+ $('#eList').innerHTML=ex.length?ex.map(([id,e])=>{const d=S.days.get(e.day);return `<button class="exp" data-ee="${esc(id)}"><span class="tx"><b style="font-weight:800">${esc(e.note||e.cat)}</b><small>${esc(e.cat||'')} · ${esc(e.by||'')}${e.split==='personal'?' · personal':''}${d?' · Day '+esc(d.n):''}</small></span><span class="am">${e.cur==='THB'?baht(e.amt):yen(e.amt)}<small>${e.cur==='THB'?yen(thb(e)/rate()):baht(thb(e))}</small></span></button>`}).join(''):'<div class="empty">No spending yet.</div>';
 }
 $('#eList').onclick=e=>{const b=e.target.closest('[data-ee]');if(b)expSheet(b.dataset.ee)};
 $('#addExp').onclick=()=>expSheet(null);
