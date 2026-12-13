@@ -30,6 +30,8 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .sub{color:var(--mut);font-size:15px;margin:4px 0 0}
 .small{font-size:13px;color:var(--mut)}
 .card{border-radius:26px;padding:18px;margin-top:12px}
+.card.yellow,.card.peri,.card.mint,.card.pink,.card.ice,.card.sage{position:relative;overflow:hidden;padding-top:26px!important}
+.card.yellow::before,.card.peri::before,.card.mint::before,.card.pink::before,.card.ice::before,.card.sage::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/33.4% 100% repeat-x;pointer-events:none}
 .yellow{background:var(--yellow)}.sage{background:var(--ink);color:#fff}.pink{background:var(--pink)}.peri{background:var(--peri)}.mint{background:var(--mint)}.ice{background:var(--ice)}.white{background:#fff}
 .sage .pill{background:#fff;color:var(--ink)}.sage .pill.on{background:var(--yellow)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -59,17 +61,16 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .sf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 0;font-size:12.5px;font-weight:800}
 .sf a{color:var(--ink);text-decoration:none}
 .sgoal{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.sgoal .sbar{width:70px;margin:0;flex:none;background:#fff}.sgoal .sbar i{background:var(--red)}
-.gcard{position:relative;overflow:hidden;background:#FFE066;padding:24px 18px 18px;min-height:190px}
-.gcard::after{content:'';position:absolute;right:-50px;top:30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 0 60%,transparent 61%);pointer-events:none}
-.gcard>*:not(.gbig){position:relative;z-index:1}
-.ghi{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);border-radius:99px;padding:5px 12px 5px 9px;font-size:13px;font-weight:900;color:#B4233B;margin-top:4px}
+.gcard{position:relative;overflow:hidden;background:#FFE066;padding:22px 18px 16px}
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:end;gap:4px}
+.ghi{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.75);border-radius:99px;padding:5px 12px 5px 9px;font-size:13px;font-weight:900;color:#B4233B;margin-top:2px;max-width:100%}
 .ghi span{color:#E09A00;font-family:system-ui,sans-serif}
-.gcard h2{font-size:30px;line-height:1.02;margin:12px 0 0;max-width:68%;color:var(--ink)}
+.gcard h2{font-size:30px;line-height:1.02;margin:4px 0 0;color:var(--ink)}
 .gwhen{font-size:13px;font-weight:900;color:var(--ink);margin-top:10px}
-.gnote{font-size:13px;color:#5A5320;margin-top:2px;max-width:62%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gbtns{margin-top:14px;gap:8px}.gbtns .btn{height:40px;padding:0 16px}
-.btn.ol{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
-.gbig{position:absolute;right:-12px;bottom:-10px;width:108px;height:auto;z-index:1;pointer-events:none}.gbig.rest{right:-14px;bottom:-14px;width:140px}
+.gnote{font-size:13px;color:#5A5320;margin:2px 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gbig{width:150px;height:auto;margin:0 -18px -2px -4px;justify-self:end;display:block}.gbig.rest{margin-bottom:6px}
+.gbtns{gap:8px;flex-wrap:nowrap;position:relative;z-index:1}.gbtns .btn{flex:1;height:44px;justify-content:center;padding:0 12px}
+.btn.ol{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
 .three.snowy.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mini.sky{background:#A9C6FF;border:0;text-align:left;font:inherit;cursor:pointer;transition:transform .15s ease}.mini.sky:active{transform:scale(.97)}
 .sbar{height:6px;border-radius:9px;background:rgba(255,255,255,.6);margin-top:6px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--navy);border-radius:9px;transition:width .4s}
@@ -166,7 +167,7 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 #hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 58px;min-height:calc(232px + env(safe-area-inset-top))}
 #hero .hin{max-width:480px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.top .l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.top .l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #hero h1{color:#fff;text-shadow:0 4px 0 var(--ink);transform:rotate(-3deg);transform-origin:left;max-width:62%}
 #hero .hs{font-size:14px;font-weight:800;color:var(--yellow);margin-top:10px;text-transform:uppercase;max-width:60%}
 #hero .wx{transform:rotate(2deg)}
@@ -433,7 +434,7 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 </section>
 
 <style>
-.big{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.big{font:400 40px/1.1 var(--bagel);letter-spacing:-.01em;margin:2px 0}
 .cr{display:grid;grid-template-columns:96px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:13px;margin-top:8px}
 .cr span:last-child{text-align:right;font-weight:500}
 .cr .bar{background:rgba(255,255,255,.6)}
@@ -716,7 +717,7 @@ const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r
 const PAWC=['#FFB8CC','#FFE066','#9EE0D0','#C9C2FF','#A9C6FF'];
 const PAW='';
 const GOAL=10000;
-const GPUP_GO="<svg class=\"gbig\" role=\"img\" aria-label=\"Puppy holding a trail map\" width=\"124\" height=\"119\" viewBox=\"0 -12 200 192\" style=\"\" fill=\"none\" stroke=\"#161616\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"tail\" d=\"M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z\" fill=\"#F3D06E\"/>\n<path d=\"M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z\" fill=\"#F3D06E\"/>\n<path d=\"M88 122 V164 M112 122 V164\" stroke-width=\"4\"/>\n<ellipse cx=\"78\" cy=\"168\" rx=\"14\" ry=\"8\" fill=\"#F3D06E\"/><ellipse cx=\"122\" cy=\"168\" rx=\"14\" ry=\"8\" fill=\"#F3D06E\"/>\n<path d=\"M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162\" stroke-width=\"3\"/><path d=\"M90 106 L95 116 L100 108 L105 116 L110 106\" stroke-width=\"4\"/><g class=\"head\"><path d=\"M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z\" fill=\"#F3D06E\"/>\n<path d=\"M90 23 Q96 13 102 22 Q108 13 114 25\" stroke-width=\"4\"/>\n<path d=\"M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z\" fill=\"#F3D06E\"/>\n<path d=\"M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z\" fill=\"#F3D06E\"/>\n<g class=\"eyes\"><circle cx=\"84\" cy=\"58\" r=\"5.5\" fill=\"#161616\" stroke=\"none\"/><circle cx=\"116\" cy=\"58\" r=\"5.5\" fill=\"#161616\" stroke=\"none\"/></g>\n<ellipse cx=\"100\" cy=\"72\" rx=\"9\" ry=\"7\" fill=\"#161616\"/>\n<path d=\"M84 80 Q100 92 116 80\" stroke-width=\"4\"/>\n<path d=\"M95 86 Q100 100 105 86 Z\" fill=\"#FF8FA8\" stroke-width=\"3.5\"/></g><path d=\"M70 100 L82 132 M130 100 L118 132\" stroke=\"#E8445A\" stroke-width=\"7\"/>\n<g class=\"mapw\"><path d=\"M58 110 L84 104 L108 112 L142 104 L142 160 L108 168 L84 160 L58 166 Z\" fill=\"#FFFFFF\"/>\n<path d=\"M84 104 V160 M108 112 V168\" stroke-width=\"2.5\"/>\n<path d=\"M66 150 Q76 130 92 140 T124 126\" stroke=\"#3D6FE0\" stroke-width=\"3\" stroke-dasharray=\"4 5\"/>\n<path d=\"M126 112 C126 104 138 104 138 112 C138 120 132 126 132 126 C132 126 126 120 126 112 Z\" fill=\"#E8445A\" stroke-width=\"3\"/>\n<circle cx=\"132\" cy=\"112\" r=\"2.2\" fill=\"#FFFFFF\" stroke=\"none\"/>\n<circle cx=\"66\" cy=\"150\" r=\"3.5\" fill=\"#161616\" stroke=\"none\"/></g>\n<g class=\"pawsF\"><ellipse cx=\"62\" cy=\"134\" rx=\"10\" ry=\"8\" fill=\"#F3D06E\"/><ellipse cx=\"140\" cy=\"134\" rx=\"10\" ry=\"8\" fill=\"#F3D06E\"/></g></svg>";
+const GPUP_GO="<svg class=\"gbig\" role=\"img\" aria-label=\"Golden retriever puppy in pink earmuffs peeking up and waving\" width=\"150\" height=\"147\" viewBox=\"20 0 186 182\" style=\"\" fill=\"none\" stroke=\"#161616\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M36 182 C40 138 68 116 100 116 C132 116 160 138 164 182 Z\" fill=\"#F3D06E\"/>\n<path d=\"M60 116 Q100 138 140 116 L143 130 Q100 154 57 130 Z\" fill=\"#E8445A\"/>\n<path d=\"M72 136 L66 162 L80 165 L84 140 Z\" fill=\"#E8445A\"/><path d=\"M69 150 L81 152\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>\n<g class=\"wave\"><path d=\"M134 150 C146 126 156 106 162 90 L182 98 C176 116 164 140 156 160 Z\" fill=\"#F3D06E\"/>\n<ellipse cx=\"173\" cy=\"86\" rx=\"16\" ry=\"14\" fill=\"#F3D06E\" transform=\"rotate(20 173 86)\"/>\n<path d=\"M166 76 L163 70 M175 74 L175 67 M184 79 L188 73\" stroke-width=\"3.2\"/>\n<path d=\"M188 52 Q196 58 194 68 M178 46 Q188 48 192 56\" stroke-width=\"3.5\"/></g>\n<ellipse cx=\"78\" cy=\"176\" rx=\"22\" ry=\"12\" fill=\"#F3D06E\"/><path d=\"M68 176 V170 M78 176 V169 M88 176 V170\" stroke-width=\"3\"/>\n<g class=\"head\" transform=\"rotate(-7 100 70)\"><path d=\"M100 22 C132 22 148 42 148 68 C148 94 126 110 100 110 C74 110 52 94 52 68 C52 42 68 22 100 22 Z\" fill=\"#F3D06E\"/>\n<path d=\"M90 25 Q96 15 102 24 Q108 15 114 27\" stroke-width=\"4\"/>\n<path d=\"M60 46 C42 50 38 84 48 96 C56 104 64 88 66 66 Z\" fill=\"#F3D06E\"/>\n<path d=\"M140 46 C158 50 162 84 152 96 C144 104 136 88 134 66 Z\" fill=\"#F3D06E\"/>\n<path d=\"M54 52 Q100 -8 146 52\" stroke=\"#E8445A\" stroke-width=\"8\"/>\n<circle cx=\"54\" cy=\"56\" r=\"15\" fill=\"#FFB8CC\"/><circle cx=\"146\" cy=\"56\" r=\"15\" fill=\"#FFB8CC\"/>\n<path d=\"M48 52 q4 -6 10 -2 M140 52 q4 -6 10 -2\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>\n<path d=\"M76 62 Q84 52 92 62 M108 62 Q116 52 124 62\" stroke-width=\"4.5\"/>\n<ellipse cx=\"72\" cy=\"78\" rx=\"8\" ry=\"5\" fill=\"#FFB8CC\" stroke=\"none\"/><ellipse cx=\"128\" cy=\"78\" rx=\"8\" ry=\"5\" fill=\"#FFB8CC\" stroke=\"none\"/>\n<ellipse cx=\"100\" cy=\"76\" rx=\"9\" ry=\"7\" fill=\"#161616\"/>\n<path d=\"M84 84 Q100 98 116 84\" stroke-width=\"4\"/>\n<path d=\"M94 90 Q100 108 106 90 Z\" fill=\"#FF8FA8\" stroke-width=\"3.5\"/></g></svg>";
 const GPUP_REST="<svg class=\"gbig rest\" role=\"img\" aria-label=\"Puppy napping\" width=\"150\" height=\"80\" viewBox=\"0 -6 244 130\" style=\"\" fill=\"none\" stroke=\"#161616\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"tail3\" d=\"M214 84 C234 74 240 54 232 40 C226 56 218 64 206 68 Z\" fill=\"#F3D06E\"/>\n<g class=\"breath\"><path d=\"M66 72 C64 46 104 36 150 40 C196 44 220 62 220 88 C220 108 200 118 160 118 H72 Z\" fill=\"#F3D06E\"/>\n<path d=\"M176 118 C174 98 192 90 206 104\" stroke-width=\"4\"/>\n<path d=\"M108 44 Q126 30 146 40 Q166 32 182 46 Q150 52 108 48 Z\" fill=\"#FFFFFF\" stroke-width=\"3\"/></g>\n<path d=\"M30 102 H96 Q104 102 104 111 Q104 120 96 120 H30 Q20 120 20 111 Q20 102 30 102 Z\" fill=\"#F3D06E\"/>\n<path d=\"M34 106 V116 M44 106 V116\" stroke-width=\"3\"/>\n<path d=\"M28 60 C28 36 48 24 70 24 C94 24 112 40 112 62 C112 86 94 102 70 102 C46 102 28 86 28 60 Z\" fill=\"#F3D06E\"/>\n<path d=\"M62 26 Q68 18 74 26 Q80 18 86 28\" stroke-width=\"4\"/>\n<path d=\"M40 38 C24 42 20 70 30 80 C38 86 44 70 46 54 Z\" fill=\"#F3D06E\"/>\n<path d=\"M100 38 C116 42 120 70 110 80 C102 86 96 70 94 54 Z\" fill=\"#F3D06E\"/>\n<path d=\"M52 58 Q58 64 64 58 M76 58 Q82 64 88 58\" stroke-width=\"4\"/>\n<ellipse cx=\"70\" cy=\"74\" rx=\"8\" ry=\"6\" fill=\"#161616\"/>\n<path d=\"M62 84 Q70 90 78 84\" stroke-width=\"3.5\"/>\n<path class=\"zzz\" d=\"M118 14 H130 L118 28 H130 M140 0 H148 L140 10 H148\" stroke-width=\"3.5\"/></svg>";
 function stepsSheet(id){const d=S.days.get(id);if(!d)return;const st=d.steps||{},P=[...people()].sort((a,b)=>(b==='Anne')-(a==='Anne'));
  sheet(`<h3>Steps today</h3><div class="small" style="color:#5B6788;margin-top:-4px">Open the Health app on iPhone → Steps, then type today's number.</div>
@@ -752,12 +753,12 @@ function renderToday(){
  const hr=new Date().getHours(),greet=hr<5?'Still awake':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
  const hi=`<div class="ghi"><span>${hr<5||hr>=18?'☾':'☀'}</span>${esc(greet)}, ${esc(who)}!</div>`;
  const when=T.mode=='before'?(T.left===1?'Tomorrow':'In '+T.left+' days')+(nx&&nx.t?' at '+nx.t:''):(nx&&nx.t?'Next at '+nx.t:'Next stop');
- $('#tdNext').innerHTML=nx?`<div class="card gcard">${hi}
+ $('#tdNext').innerHTML=nx?`<div class="card gcard">${hi}<div class="gtop"><div>
   <h2>${esc(goTitle(nx))}</h2>
   <div class="gwhen">${esc(when)}</div>
-  ${nx.note?`<div class="gnote">${esc(nx.note)}</div>`:''}
+  ${nx.note?`<div class="gnote">${esc(nx.note)}</div>`:''}</div>${GPUP_GO}</div>
   <div class="row gbtns"><a class="btn dark" href="${esc(gmap(nx.place||nx.name))}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Let's go</a>${T.mode==='during'?`<button class="btn ol" data-sd="${esc(T.id)}" data-si="${ni}">We're here</button>`:''}</div>
- ${GPUP_GO}</div>`:`<div class="card gcard">${hi}<h2>All done today</h2><div class="gnote">${esc(!d.hotel?'Rest well':/flight/i.test(d.hotel)?'Sleep well on the overnight flight':'Rest well at '+d.hotel)}</div>${GPUP_REST}</div>`;
+ </div>`:`<div class="card gcard">${hi}<div class="gtop"><div><h2>All done today</h2><div class="gnote">${esc(!d.hotel?'Rest well':/flight/i.test(d.hotel)?'Sleep well on the overnight flight':'Rest well at '+d.hotel)}</div></div>${GPUP_REST}</div></div>`;
  const dn=stops.filter(s=>s.done).length;
  $('#tdStops').innerHTML=stops.length?`<div class="card sage" style="padding:18px 14px 14px">
   <div class="row" style="justify-content:space-between;padding:0 6px 12px"><h3 style="color:#fff">${T.mode==='before'?'Day 1 sniffs':'Snowy sniffs'}</h3><span class="small" style="color:#FFE066;font-weight:800">${dn} OF ${stops.length}</span></div>
