@@ -123,6 +123,9 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .pills.tl{position:relative}
 .pills.tl::before{content:'';position:absolute;left:24px;top:24px;bottom:24px;border-left:2.5px dashed #9DB6E6}
 .pills.tl .pill{position:relative}
+.todaytag{background:var(--red);color:#fff;border-radius:99px;padding:4px 10px 4px 8px;font:400 13px/1 var(--bagel);text-transform:uppercase;letter-spacing:.02em;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 0 rgba(150,20,40,.25)}
+.todaytag::before{content:'';width:7px;height:7px;border-radius:50%;background:#fff;animation:blink2 1.6s ease-in-out infinite}
+@keyframes blink2{50%{opacity:.35}}
 .editday{width:100%;margin-top:10px;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:20px;border:2.5px dashed #9DB6E6;background:rgba(255,255,255,.45);color:var(--navy);font:800 16px Nunito,sans-serif;text-align:left;transition:transform .15s ease,background-color .2s}
 .editday svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#fff;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .editday small{margin-left:auto;font-size:12.5px;font-weight:700;color:#5B78B8}
@@ -420,7 +423,7 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 </section>
 
 <style>
-.daypick{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.daypick{display:flex;gap:6px;margin:4px -4px -10px;overflow-x:auto;scrollbar-width:none;padding:8px 4px 14px}
 .daypick::-webkit-scrollbar{display:none}
 .daypick button{flex:1;min-width:50px;height:80px;border-radius:18px;border:0;position:relative;overflow:hidden;font-size:11px;line-height:1.1;font-weight:800;padding-top:10px;text-transform:uppercase}
 .daypick button::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%}
@@ -861,7 +864,7 @@ function renderPlan(){
  const q=stops.filter(s=>s.name).map(s=>s.place||s.name);
  const dir=q.length>1?'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q[q.length-1])+(q.length>2?'&waypoints='+encodeURIComponent(q.slice(1,-1).slice(0,8).join('|')):''):'';
  $('#dayCard').innerHTML=`<div class="card ice" style="padding:18px 14px 14px">
-  <div style="padding:0 6px 14px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="small" style="color:#2452B8;font-weight:800">${d.date===today?'TODAY · ':''}DAY ${esc(d.n)} · ${esc(fmt(d.date)).toUpperCase()}</span><span class="small" style="color:#1B2A5C;font-weight:800;white-space:nowrap">${dn}/${stops.length} done</span></div>
+  <div style="padding:0 6px 14px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="small" style="color:#2452B8;font-weight:800;display:flex;align-items:center;gap:8px">${d.date===today?'<b class="todaytag">Today</b>':''}<span>DAY ${esc(d.n)} · ${esc(fmt(d.date)).toUpperCase()}</span></span><span class="small" style="color:#1B2A5C;font-weight:800;white-space:nowrap">${dn}/${stops.length} done</span></div>
   <div class="bar" style="margin:8px 0 10px;background:rgba(255,255,255,.7)"><i style="width:${stops.length?dn/stops.length*100:0}%;background:var(--red)"></i></div>
   <h2 style="font-size:24px">${esc(d.title||'Day '+d.n)}</h2>${d.hotel?`<div class="small" style="color:#2452B8;font-weight:700">Sleep: ${esc(d.hotel)}</div>`:''}${wxPill(d,true)}</div>
   ${d.meals?`<div class="small" style="color:#2452B8;padding:0 6px">${esc(d.meals)}</div>`:''}
@@ -1032,7 +1035,7 @@ $('#fxBtn').onclick=()=>{
 const V=[['today','Today','yellow','M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z'],['plan','Plan','pink','M8 3v3M16 3v3M4 8h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],['budget','Budget','peach','M4 7h16v12H4zM4 7l2-3h12l2 3M16 13h.01'],['lists','Lists','sage','M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'],['more','More','peri','M5 12h.01M12 12h.01M19 12h.01']];
 $('#nav').innerHTML=V.map(([k,l,c,p])=>`<a href="#${k}" aria-label="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg><span>${l}</span></a>`).join('');
 let VIEW='today';
-const HERO={plan:['The plan','#23408E'],budget:['Budget','#3D6FE0'],lists:['Lists','#3D6FE0'],more:['More','#23408E'],today:['','#3D6FE0']};
+const HERO={plan:['Route','#23408E'],budget:['Budget','#3D6FE0'],lists:['Lists','#3D6FE0'],more:['More','#23408E'],today:['','#3D6FE0']};
 function renderHero(){
  $('#hero').style.background=HERO[VIEW][1];$('#hToday').hidden=VIEW!=='today';$('#hOther').hidden=VIEW==='today';$('#mtn').hidden=VIEW!=='plan';
  document.querySelectorAll('[data-dog]').forEach(x=>x.hidden=x.dataset.dog!==VIEW);
