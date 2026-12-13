@@ -84,6 +84,10 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .pills.tl{position:relative}
 .pills.tl::before{content:'';position:absolute;left:24px;top:24px;bottom:24px;border-left:2.5px dashed #9DB6E6}
 .pills.tl .pill{position:relative}
+.editday{width:100%;margin-top:10px;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:20px;border:2.5px dashed #9DB6E6;background:rgba(255,255,255,.45);color:var(--navy);font:800 16px Nunito,sans-serif;text-align:left;transition:transform .15s ease,background-color .2s}
+.editday svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#fff;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.editday small{margin-left:auto;font-size:12.5px;font-weight:700;color:#5B78B8}
+.editday:active{transform:scale(.98);background:#fff}
 .sched{display:flex;flex-direction:column;gap:8px;position:relative}
 .sched::before{content:'';position:absolute;left:33px;top:30px;bottom:30px;border-left:2.5px dashed #9DB6E6}
 .srw{display:flex;align-items:flex-start;gap:12px;background:#fff;border-radius:20px;padding:14px 16px 14px 14px;position:relative}
@@ -601,7 +605,7 @@ function wxOf(d){const c=d&&d.date&&dayCity(d);return c?WXD[wxKey(d.date,c)]:nul
 const WXI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cloud:'<path d="M7 18h10a4 4 0 00.5-8A6 6 0 006 9.5 4.3 4.3 0 007 18z"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',rain:'<path d="M7 14h10a4 4 0 00.5-8A6 6 0 006 5.5 4.3 4.3 0 007 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',storm:'<path d="M7 14h10a4 4 0 00.5-8A6 6 0 006 5.5 4.3 4.3 0 007 14zM12 14l-2 4h4l-2 4"/>',fog:'<path d="M4 9h16M4 13h16M6 17h12"/>'};
 function wxLabel(c){if(c==null)return['cloud',''];if(c===0)return['sun','Clear'];if(c<=2)return['sun','Partly cloudy'];if(c===3)return['cloud','Cloudy'];if(c<=48)return['fog','Fog'];if(c<=57)return['rain','Drizzle'];if(c<=67)return['rain','Rain'];if(c<=77)return['snow','Snow'];if(c<=82)return['rain','Showers'];if(c<=86)return['snow','Snow showers'];return['storm','Thunderstorm']}
 const wxIcon=(c,s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WXI[wxLabel(c)[0]]}</svg>`;
-const deg=n=>(n<0?'−':'')+Math.abs(Math.round(n))+'°';
+const deg=n=>{const r=Math.round(n)||0;return (r<0?'−':'')+Math.abs(r)+'°'};
 function wxPill(d,showCity){const w=wxOf(d);if(!w)return'';return `<span class="wx">${wxIcon(w.code)}<b>${deg(w.min)} / ${deg(w.max)}</b> ${esc(wxLabel(w.code)[1])}${showCity?' · '+esc(w.city):''}</span>`}
 let wxBusy=false;
 async function fetchWeather(force){
@@ -800,7 +804,7 @@ function renderPlan(){
   <h2 style="font-size:24px">${esc(d.title||'Day '+d.n)}</h2>${d.hotel?`<div class="small" style="color:#2452B8;font-weight:700">Sleep: ${esc(d.hotel)}</div>`:''}${wxPill(d,true)}</div>
   ${d.meals?`<div class="small" style="color:#2452B8;padding:0 6px">${esc(d.meals)}</div>`:''}
   ${stops.length?stopPills(selDay,d,true):'<div class="small" style="padding:0 6px">No stops yet</div>'}
-  <div class="row" style="margin-top:12px;padding:0 2px"><button class="btn" id="editDay">Edit day</button></div>
+  <button class="editday" id="editDay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>Edit day<small>Times, order &amp; stops</small></button>
  </div>`;
  $('#editDay').onclick=()=>editDay(selDay);
  const idx=list.findIndex(([id])=>id===selDay),next=list.slice(idx+1,idx+4);
