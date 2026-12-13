@@ -49,6 +49,8 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .three.snowy .mini::before,.gcard::before,.stat::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%}
 .stat{background:#CFE3FF;border-radius:24px;padding:20px 16px 12px;margin-bottom:12px;color:var(--ink);position:relative;overflow:hidden}
 .sh{display:flex;align-items:center;gap:10px}
+.gwx{display:inline-flex;align-items:center;gap:4px;margin-left:4px;white-space:nowrap}.gwx svg{width:14px;height:14px}.gwx b{font-weight:900;color:var(--ink)}
+.stt2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sico{width:34px;height:34px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
 .sico svg{stroke:#fff!important}
 .sico svg,.sbtn svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -190,7 +192,7 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .avatar{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);color:var(--yellow);font:400 17px var(--bagel);position:relative}
 #hero .chip{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);font-weight:800;gap:6px;display:inline-flex;align-items:center}
 #hero .chip b{color:var(--yellow);font-weight:900}
-#hero #fxBtn{padding:0 12px;gap:4px;font-size:13px;height:38px}#hero #fxBtn .eq{opacity:.6}
+#hero #fxBtn{padding:0 14px;gap:5px;font-size:15px;height:38px}#hero #fxBtn .eq{opacity:.6}
 .avatar{width:38px;height:38px}
 #off{background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 #banner{background:var(--ink);color:#fff;border-radius:18px;padding:10px 14px;font-size:13px;margin-top:10px}
@@ -283,7 +285,7 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
     <button class="avatar" id="meBtn" aria-label="Switch who is using the app"></button>
    </div>
   </div>
-  <div id="hToday"><h1 id="tdTitle">Today</h1><div class="hs" id="tdSub"></div><div id="tdWx"></div></div>
+  <div id="hToday"><h1 id="tdTitle">Today</h1><div class="hs" id="tdSub"></div></div>
   <div id="hOther" hidden><h1 id="hT"></h1><div class="hs" id="hS"></div></div>
  </div>
  <div class="dog" data-dog="today" hidden><svg role="img" aria-label="Golden retriever puppy sitting in the snow in a red scarf" width="150" height="144" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
@@ -628,7 +630,7 @@ function renderTop(){
  const m=S.meta,ds=sortedDays().map(([,d])=>d.date).filter(Boolean);
  const st=m.start||ds[0],en=m.end||ds[ds.length-1];
  const a=pd(st),z=pd(en),mo=x=>x.toLocaleDateString('en-GB',{month:'short'});const dts=a?(z&&z-a?(mo(a)===mo(z)?a.getDate()+'–'+z.getDate()+' '+mo(z):a.getDate()+' '+mo(a)+' – '+z.getDate()+' '+mo(z)):a.getDate()+' '+mo(a)):'';$('#topL').innerHTML=esc(m.title||'Our trip')+(dts?'<small>'+esc(dts)+'</small>':'');
- $('#meBtn').textContent=me().slice(0,1).toUpperCase();$('#fxBtn').innerHTML='¥100<span class="eq">=</span><b>฿'+(100*rate()).toFixed(0)+'</b>';
+ $('#meBtn').textContent=me().slice(0,1).toUpperCase();$('#fxBtn').innerHTML='¥<span class="eq">=</span><b>฿</b>';
  $('#meBtn').setAttribute('aria-label','Writing as '+me()+'. Tap to switch');
 }
 $('#meBtn').onclick=()=>{const p=people(),i=p.indexOf(me());ls.set('trip-me',p[(i+1)%p.length]);renderAll();snackMsg('Writing as '+me())};
@@ -759,10 +761,9 @@ function renderToday(){
  const spentToday=T.id?daySpent(T.id):0,spentAll=[...S.expenses.values()].reduce((a,e)=>a+thb(e),0);
  {const sd=T.id&&T.mode!=='after'?S.days.get(T.id):null,st=(sd&&sd.steps)||{};const tot=people().reduce((a,p)=>a+(Number(st[p])||0),0),pc=Math.min(100,Math.round(tot/(GOAL*people().length)*100));
   $('#tStepsV').textContent=sd?(tot?(tot>=10000?(tot/1000).toFixed(1)+'k':tot.toLocaleString('en-US')):'+ Add'):'–';$('#tStepsB').style.width=pc+'%';$('#tStepsP').textContent='Step goal '+pc+'%';
-  $('#tSteps').dataset.day=sd?T.id:'';$('#tEditSteps').dataset.day=sd?T.id:'';$('#tGlance').textContent=sd?'Day '+sd.n+' · '+fmt(sd.date):'Your trip'}
+  $('#tSteps').dataset.day=sd?T.id:'';$('#tEditSteps').dataset.day=sd?T.id:'';{const w=sd&&wxOf(sd);$('#tGlance').innerHTML=sd?esc('Day '+sd.n+' · '+fmt(sd.date))+(w?' <span class="gwx">'+wxIcon(w.code)+'<b>'+deg(w.min)+' / '+deg(w.max)+'</b> '+esc(w.city)+'</span>':''):'Your trip'}}
  $('#tSpentL').textContent=T.mode==='during'?'Spent':'Spent all';
  $('#tSpent').textContent=yen((T.mode==='during'?spentToday:spentAll)/rate());
- $('#tdWx').innerHTML='';
  $('#moods').hidden=!(T.id&&T.mode!=='after');if(T.id){const md=(S.days.get(T.id)||{}).mood;document.querySelectorAll('#moods [data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===md)))}
  if(T.mode==='none'){$('#tdTitle').textContent='Hello';$('#tdSub').textContent='Your trip will appear here.';$('#tdNext').innerHTML='<div class="empty">No itinerary yet. Go to More → Sync, share &amp; backup → Import a trip file.</div>';$('#tdStops').innerHTML='';return}
  if(T.mode==='after'){$('#tdTitle').textContent='Welcome home';$('#tdSub').textContent='Trip finished · '+baht(spentAll)+' spent in total';$('#tdNext').innerHTML='';$('#tdStops').innerHTML='';return}
@@ -770,7 +771,6 @@ function renderToday(){
  if(T.mode==='before'){$('#tdTitle').textContent=T.left===1?'Tomorrow':T.left+' days to go';$('#tdSub').textContent='Day 1 · '+(d.title||'')}
  else{$('#tdTitle').textContent='Day '+d.n;$('#tdSub').textContent=d.title||''}
  $('#tdTitle').classList.toggle('long',$('#tdTitle').textContent.length>7);
- $('#tdWx').innerHTML=wxPill(d,true);
  const who=[...people()].sort((a,b)=>(b==='Anne')-(a==='Anne')).join(' & ');
  const hr=new Date().getHours(),greet=hr<5?'Still awake':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
  const hi=`<div class="ghi"><span>${hr<5||hr>=18?'☾':'☀'}</span><div><b>${esc(greet)}, ${esc(who)}${hr<5?'?':'!'}</b><small>${esc(careLine(hr,d))}</small></div></div>`;
