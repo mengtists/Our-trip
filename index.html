@@ -49,9 +49,13 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .gcard::before{height:18px;background-size:33.4% 100%;background-repeat:repeat-x}
 .ghello{display:flex;align-items:flex-end;gap:6px}
 .gpup{flex:none;margin-bottom:-4px}.gpup *{animation:none!important}
-.bubble{position:relative;background:#fff;border-radius:20px 20px 20px 6px;padding:10px 14px;font:400 19px/1.15 var(--bagel);color:#C42640;box-shadow:0 3px 0 rgba(27,42,92,.08)}
+.bubble{flex:1;position:relative;background:#fff;border-radius:20px 20px 20px 6px;padding:12px 16px;font:400 20px/1.2 var(--bagel);color:#C42640;box-shadow:0 3px 0 rgba(27,42,92,.08)}
 .bubble::before{content:'';position:absolute;left:-7px;bottom:8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
 .bubble span{display:inline-block;margin-right:6px;color:#F0A500;font-family:system-ui,sans-serif;font-size:17px}
+.three.snowy.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini.sky{background:#A9C6FF;border:0;text-align:left;font:inherit;cursor:pointer;transition:transform .15s ease}.mini.sky:active{transform:scale(.97)}
+.sbar{height:6px;border-radius:9px;background:rgba(255,255,255,.6);margin-top:6px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--navy);border-radius:9px;transition:width .4s}
+.stepr{display:grid;gap:6px;background:#fff;border-radius:18px;padding:12px}.stepr .sbar{background:var(--ice)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .mini{border-radius:18px;padding:10px 12px}
 .mini .l{font-size:11px;font-weight:800;text-transform:uppercase;opacity:.85}
@@ -337,6 +341,7 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
   <div class="mini mint" style="color:#0F4D40"><div class="l">Japan</div><div class="v" id="tJP">--:--</div></div>
   <div class="mini pink" style="color:#7A1530"><div class="l">Thailand</div><div class="v" id="tTH">--:--</div></div>
   <div class="mini peri" style="color:#2E2380"><div class="l" id="tSpentL">Spent today</div><div class="v" id="tSpent">¥0</div></div>
+  <button class="mini sky" id="tSteps" style="color:#16306E" hidden><div class="l">Steps today</div><div class="v" id="tStepsV">0</div><div class="sbar"><i id="tStepsB"></i></div></button>
  </div>
  <div id="tdNext"></div>
  <div class="moods" id="moods" aria-label="Today's mood"><button data-mood="list" aria-pressed="false"><svg role="img" aria-label="Puppy with a checklist" width="48" height="46" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
@@ -692,6 +697,14 @@ function kindOf(n){n=String(n||'').toLowerCase();
 const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const PAWC=['#FFB8CC','#FFE066','#9EE0D0','#C9C2FF','#A9C6FF'];
 const PAW='';
+const GOAL=10000;
+function stepsSheet(id){const d=S.days.get(id);if(!d)return;const st=d.steps||{},P=[...people()].sort((a,b)=>(b==='Anne')-(a==='Anne'));
+ sheet(`<h3>Steps today</h3><div class="small" style="color:#5B6788;margin-top:-4px">Open the Health app on iPhone → Steps, then type today's number.</div>
+  ${P.map(p=>{const v=Number(st[p])||0;return `<div class="stepr"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(p)}</b><span class="small">${Math.round(v/GOAL*100)}% of ${GOAL.toLocaleString('en-US')}</span></div>
+  <input class="in" name="s_${esc(p)}" inputmode="numeric" placeholder="0" value="${v||''}" aria-label="${esc(p)} steps"><div class="sbar"><i style="width:${Math.min(100,v/GOAL*100)}%"></i></div></div>`}).join('')}
+  ${okBar('Save')}`,
+ f=>{const steps={};P.forEach(p=>{const n=parseInt(String(f.get('s_'+p)||'').replace(/\D/g,''),10);if(n>0)steps[p]=n});patch('days',id,{steps})})}
+document.addEventListener('click',e=>{const b=e.target.closest('#tSteps');if(b&&b.dataset.day)stepsSheet(b.dataset.day)});
 const nice=n=>String(n||'').replace(/^meet(?: the group)? at\s+/i,'');
 function goTitle(s){const n=String(s.name||'');
  let m=n.match(/^(?:meet(?: the group)?|lunch|dinner|breakfast|check[- ]in)\s+at\s+(.+)$/i);if(m)return "Let's go to "+m[1];
@@ -701,6 +714,8 @@ function goTitle(s){const n=String(s.name||'');
 function renderToday(){
  const T=todayInfo();
  const spentToday=T.id?daySpent(T.id):0,spentAll=[...S.expenses.values()].reduce((a,e)=>a+thb(e),0);
+ {const sd=T.id&&T.mode!=='after'?S.days.get(T.id):null,st=(sd&&sd.steps)||{};$('#tSteps').hidden=!sd;$('.three.snowy').classList.toggle('four',!!sd);
+  if(sd){const tot=people().reduce((a,p)=>a+(Number(st[p])||0),0);$('#tStepsV').textContent=tot?tot.toLocaleString('en-US'):'Add';$('#tStepsB').style.width=Math.min(100,tot/(GOAL*people().length)*100)+'%';$('#tSteps').dataset.day=T.id}}
  $('#tSpentL').textContent=T.mode==='during'?'Spent today':'Spent so far';
  $('#tSpent').textContent=yen((T.mode==='during'?spentToday:spentAll)/rate());
  $('#tdWx').innerHTML='';
@@ -712,7 +727,7 @@ function renderToday(){
  else{$('#tdTitle').textContent='Day '+d.n;$('#tdSub').textContent=d.title||''}
  $('#tdTitle').classList.toggle('long',$('#tdTitle').textContent.length>7);
  $('#tdWx').innerHTML=wxPill(d,true);
- const who=[me(),...people().filter(p=>p!==me())].join(' & ');
+ const who=[...people()].sort((a,b)=>(b==='Anne')-(a==='Anne')).join(' & ');
  const hr=new Date().getHours(),greet=hr<5?'Still awake':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
  const hello=`<div class="ghello"><svg class="gpup" role="img" aria-label="Puppy saying hello" width="58" height="56" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
 <path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
@@ -725,7 +740,7 @@ function renderToday(){
 <g class="eyes"><circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/></g>
 <ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
 <path d="M84 80 Q100 92 116 80" stroke-width="4"/>
-<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></g></svg><div class="bubble"><span>${hr<5||hr>=18?'☾':'☀'}</span>${esc(greet)},<br>${esc(who)}!</div></div>`;
+<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></g></svg><div class="bubble"><span>${hr<5||hr>=18?'☾':'☀'}</span>${esc(greet)}, ${esc(who)}!</div></div>`;
  const when=T.mode=='before'?(T.left===1?'Tomorrow':'In '+T.left+' days')+(nx&&nx.t?' at '+nx.t:''):(nx&&nx.t?'Next at '+nx.t:'Next stop');
  $('#tdNext').innerHTML=nx?`<div class="card yellow gcard">${hello}
   <div class="small" style="color:#1B2A5C;font-weight:800;margin-top:14px">${esc(when)}</div>
