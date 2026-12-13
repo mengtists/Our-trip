@@ -44,28 +44,32 @@ h3{font:400 20px/1.2 var(--bagel);margin:0;text-transform:uppercase}
 .chips .chip{flex:none}
 .three.snowy{margin:0 0 12px}
 .three.snowy .mini{position:relative;overflow:hidden;padding-top:16px}
-.three.snowy .mini::before,.gcard::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%}
-.gcard{position:relative;overflow:hidden;padding-top:24px}
-.gcard::before{height:18px;background-size:33.4% 100%;background-repeat:repeat-x}
-.ghello{display:flex;align-items:flex-end;gap:6px}
-.gpup{flex:none;margin-bottom:-4px;width:46px;height:auto}
-.gcard h2{font-size:24px;margin-top:2px}.gcard{padding-bottom:18px}.gpup *{animation:none!important}
-.bubble{flex:1;position:relative;background:#fff;border-radius:20px 20px 20px 6px;padding:9px 14px;font:400 16px/1.2 var(--bagel);color:#C42640;box-shadow:0 3px 0 rgba(27,42,92,.08)}
-.bubble::before{content:'';position:absolute;left:-7px;bottom:8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
-.bubble span{display:inline-block;margin-right:5px;color:#F0A500;font-family:system-ui,sans-serif;font-size:14px}
-.stat{background:#FFD6E1;border-radius:24px;padding:14px 16px 12px;margin-bottom:12px;color:var(--ink)}
+.three.snowy .mini::before,.gcard::before,.stat::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H54V5Q47 11 40 6Q33 1 26 7Q18 12 10 6Q5 3 0 6Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%}
+.stat{background:#CFE3FF;border-radius:24px;padding:20px 16px 12px;margin-bottom:12px;color:var(--ink);position:relative;overflow:hidden}
 .sh{display:flex;align-items:center;gap:10px}
-.sico{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;flex:none}
+.sico{width:34px;height:34px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
+.sico svg{stroke:#fff!important}
 .sico svg,.sbtn svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.stt2{flex:1;min-width:0}.stt2 b{display:block;font-size:16px;font-weight:900;line-height:1.2}.stt2 small{display:block;font-size:12.5px;color:#8A4A5E;font-weight:700}
+.stt2{flex:1;min-width:0}.stt2 b{display:block;font:400 17px/1.1 var(--bagel);text-transform:uppercase}.stt2 small{display:block;font-size:12.5px;color:#2452B8;font-weight:800;margin-top:2px}
 .sbtn{width:34px;height:34px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;padding:0;flex:none;transition:transform .15s ease}.sbtn:active{transform:scale(.9)}
-.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 10px}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 10px;background:#fff;border-radius:18px;padding:10px 12px}
 .sg>*{display:block;border:0;background:none;padding:0;text-align:left;color:inherit;text-decoration:none;font:inherit;min-width:0}
-.sg small{display:block;font-size:12px;font-weight:700;color:#8A4A5E}
-.sg b{display:block;font:900 20px/1.25 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
-.sf{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1.5px solid rgba(138,74,94,.15);padding-top:10px;font-size:12.5px;font-weight:800}
+.sg small{display:block;font-size:11px;font-weight:900;color:#2452B8;text-transform:uppercase;letter-spacing:.03em}
+.sg b{display:block;font:400 19px/1.3 var(--bagel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.sf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 0;font-size:12.5px;font-weight:800}
 .sf a{color:var(--ink);text-decoration:none}
-.sgoal{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.sgoal .sbar{width:70px;margin:0;flex:none;background:rgba(255,255,255,.7)}
+.sgoal{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.sgoal .sbar{width:70px;margin:0;flex:none;background:#fff}.sgoal .sbar i{background:var(--red)}
+.gcard{position:relative;overflow:hidden;background:#FFE066;padding:24px 18px 18px;min-height:190px}
+.gcard::after{content:'';position:absolute;right:-50px;top:30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 0 60%,transparent 61%);pointer-events:none}
+.gcard>*:not(.gbig){position:relative;z-index:1}
+.ghi{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);border-radius:99px;padding:5px 12px 5px 9px;font-size:13px;font-weight:900;color:#B4233B;margin-top:4px}
+.ghi span{color:#E09A00;font-family:system-ui,sans-serif}
+.gcard h2{font-size:30px;line-height:1.02;margin:12px 0 0;max-width:68%;color:var(--ink)}
+.gwhen{font-size:13px;font-weight:900;color:var(--ink);margin-top:10px}
+.gnote{font-size:13px;color:#5A5320;margin-top:2px;max-width:62%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gbtns{margin-top:14px;gap:8px}.gbtns .btn{height:40px;padding:0 16px}
+.btn.ol{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.gbig{position:absolute;right:-12px;bottom:-10px;width:108px;height:auto;z-index:1;pointer-events:none}.gbig.rest{right:-14px;bottom:-14px;width:140px}
 .three.snowy.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mini.sky{background:#A9C6FF;border:0;text-align:left;font:inherit;cursor:pointer;transition:transform .15s ease}.mini.sky:active{transform:scale(.97)}
 .sbar{height:6px;border-radius:9px;background:rgba(255,255,255,.6);margin-top:6px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--navy);border-radius:9px;transition:width .4s}
@@ -712,6 +716,8 @@ const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r
 const PAWC=['#FFB8CC','#FFE066','#9EE0D0','#C9C2FF','#A9C6FF'];
 const PAW='';
 const GOAL=10000;
+const GPUP_GO="<svg class=\"gbig\" role=\"img\" aria-label=\"Puppy holding a trail map\" width=\"124\" height=\"119\" viewBox=\"0 -12 200 192\" style=\"\" fill=\"none\" stroke=\"#161616\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"tail\" d=\"M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z\" fill=\"#F3D06E\"/>\n<path d=\"M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z\" fill=\"#F3D06E\"/>\n<path d=\"M88 122 V164 M112 122 V164\" stroke-width=\"4\"/>\n<ellipse cx=\"78\" cy=\"168\" rx=\"14\" ry=\"8\" fill=\"#F3D06E\"/><ellipse cx=\"122\" cy=\"168\" rx=\"14\" ry=\"8\" fill=\"#F3D06E\"/>\n<path d=\"M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162\" stroke-width=\"3\"/><path d=\"M90 106 L95 116 L100 108 L105 116 L110 106\" stroke-width=\"4\"/><g class=\"head\"><path d=\"M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z\" fill=\"#F3D06E\"/>\n<path d=\"M90 23 Q96 13 102 22 Q108 13 114 25\" stroke-width=\"4\"/>\n<path d=\"M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z\" fill=\"#F3D06E\"/>\n<path d=\"M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z\" fill=\"#F3D06E\"/>\n<g class=\"eyes\"><circle cx=\"84\" cy=\"58\" r=\"5.5\" fill=\"#161616\" stroke=\"none\"/><circle cx=\"116\" cy=\"58\" r=\"5.5\" fill=\"#161616\" stroke=\"none\"/></g>\n<ellipse cx=\"100\" cy=\"72\" rx=\"9\" ry=\"7\" fill=\"#161616\"/>\n<path d=\"M84 80 Q100 92 116 80\" stroke-width=\"4\"/>\n<path d=\"M95 86 Q100 100 105 86 Z\" fill=\"#FF8FA8\" stroke-width=\"3.5\"/></g><path d=\"M70 100 L82 132 M130 100 L118 132\" stroke=\"#E8445A\" stroke-width=\"7\"/>\n<g class=\"mapw\"><path d=\"M58 110 L84 104 L108 112 L142 104 L142 160 L108 168 L84 160 L58 166 Z\" fill=\"#FFFFFF\"/>\n<path d=\"M84 104 V160 M108 112 V168\" stroke-width=\"2.5\"/>\n<path d=\"M66 150 Q76 130 92 140 T124 126\" stroke=\"#3D6FE0\" stroke-width=\"3\" stroke-dasharray=\"4 5\"/>\n<path d=\"M126 112 C126 104 138 104 138 112 C138 120 132 126 132 126 C132 126 126 120 126 112 Z\" fill=\"#E8445A\" stroke-width=\"3\"/>\n<circle cx=\"132\" cy=\"112\" r=\"2.2\" fill=\"#FFFFFF\" stroke=\"none\"/>\n<circle cx=\"66\" cy=\"150\" r=\"3.5\" fill=\"#161616\" stroke=\"none\"/></g>\n<g class=\"pawsF\"><ellipse cx=\"62\" cy=\"134\" rx=\"10\" ry=\"8\" fill=\"#F3D06E\"/><ellipse cx=\"140\" cy=\"134\" rx=\"10\" ry=\"8\" fill=\"#F3D06E\"/></g></svg>";
+const GPUP_REST="<svg class=\"gbig rest\" role=\"img\" aria-label=\"Puppy napping\" width=\"150\" height=\"80\" viewBox=\"0 -6 244 130\" style=\"\" fill=\"none\" stroke=\"#161616\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path class=\"tail3\" d=\"M214 84 C234 74 240 54 232 40 C226 56 218 64 206 68 Z\" fill=\"#F3D06E\"/>\n<g class=\"breath\"><path d=\"M66 72 C64 46 104 36 150 40 C196 44 220 62 220 88 C220 108 200 118 160 118 H72 Z\" fill=\"#F3D06E\"/>\n<path d=\"M176 118 C174 98 192 90 206 104\" stroke-width=\"4\"/>\n<path d=\"M108 44 Q126 30 146 40 Q166 32 182 46 Q150 52 108 48 Z\" fill=\"#FFFFFF\" stroke-width=\"3\"/></g>\n<path d=\"M30 102 H96 Q104 102 104 111 Q104 120 96 120 H30 Q20 120 20 111 Q20 102 30 102 Z\" fill=\"#F3D06E\"/>\n<path d=\"M34 106 V116 M44 106 V116\" stroke-width=\"3\"/>\n<path d=\"M28 60 C28 36 48 24 70 24 C94 24 112 40 112 62 C112 86 94 102 70 102 C46 102 28 86 28 60 Z\" fill=\"#F3D06E\"/>\n<path d=\"M62 26 Q68 18 74 26 Q80 18 86 28\" stroke-width=\"4\"/>\n<path d=\"M40 38 C24 42 20 70 30 80 C38 86 44 70 46 54 Z\" fill=\"#F3D06E\"/>\n<path d=\"M100 38 C116 42 120 70 110 80 C102 86 96 70 94 54 Z\" fill=\"#F3D06E\"/>\n<path d=\"M52 58 Q58 64 64 58 M76 58 Q82 64 88 58\" stroke-width=\"4\"/>\n<ellipse cx=\"70\" cy=\"74\" rx=\"8\" ry=\"6\" fill=\"#161616\"/>\n<path d=\"M62 84 Q70 90 78 84\" stroke-width=\"3.5\"/>\n<path class=\"zzz\" d=\"M118 14 H130 L118 28 H130 M140 0 H148 L140 10 H148\" stroke-width=\"3.5\"/></svg>";
 function stepsSheet(id){const d=S.days.get(id);if(!d)return;const st=d.steps||{},P=[...people()].sort((a,b)=>(b==='Anne')-(a==='Anne'));
  sheet(`<h3>Steps today</h3><div class="small" style="color:#5B6788;margin-top:-4px">Open the Health app on iPhone → Steps, then type today's number.</div>
   ${P.map(p=>{const v=Number(st[p])||0;return `<div class="stepr"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(p)}</b><span class="small">${Math.round(v/GOAL*100)}% of ${GOAL.toLocaleString('en-US')}</span></div>
@@ -744,25 +750,14 @@ function renderToday(){
  $('#tdWx').innerHTML=wxPill(d,true);
  const who=[...people()].sort((a,b)=>(b==='Anne')-(a==='Anne')).join(' & ');
  const hr=new Date().getHours(),greet=hr<5?'Still awake':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
- const hello=`<div class="ghello"><svg class="gpup" role="img" aria-label="Puppy saying hello" width="58" height="56" viewBox="0 -12 200 192" style="" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M136 160 C162 156 178 132 172 108 C166 126 156 140 136 146 Z" fill="#F3D06E"/>
-<path d="M70 92 C56 120 52 150 58 168 H142 C148 150 144 120 130 92 Z" fill="#F3D06E"/>
-<path d="M88 122 V164 M112 122 V164" stroke-width="4"/>
-<ellipse cx="78" cy="168" rx="14" ry="8" fill="#F3D06E"/><ellipse cx="122" cy="168" rx="14" ry="8" fill="#F3D06E"/>
-<path d="M72 168 V162 M84 168 V162 M116 168 V162 M128 168 V162" stroke-width="3"/><path d="M64 94 Q100 116 136 94 L138 108 Q100 130 62 108 Z" fill="#E8445A"/><path d="M114 112 L120 140 L134 136 L126 108 Z" fill="#E8445A"/><path d="M118 124 L130 122" stroke="#FFFFFF" stroke-width="3"/><g class="head"><path d="M100 20 C130 20 146 40 146 64 C146 88 126 104 100 104 C74 104 54 88 54 64 C54 40 70 20 100 20 Z" fill="#F3D06E"/>
-<path d="M90 23 Q96 13 102 22 Q108 13 114 25" stroke-width="4"/>
-<path d="M62 42 C44 46 40 80 50 92 C58 100 66 84 68 62 Z" fill="#F3D06E"/>
-<path d="M138 42 C156 46 160 80 150 92 C142 100 134 84 132 62 Z" fill="#F3D06E"/>
-<g class="eyes"><circle cx="84" cy="58" r="5.5" fill="#161616" stroke="none"/><circle cx="116" cy="58" r="5.5" fill="#161616" stroke="none"/></g>
-<ellipse cx="100" cy="72" rx="9" ry="7" fill="#161616"/>
-<path d="M84 80 Q100 92 116 80" stroke-width="4"/>
-<path d="M95 86 Q100 100 105 86 Z" fill="#FF8FA8" stroke-width="3.5"/></g></svg><div class="bubble"><span>${hr<5||hr>=18?'☾':'☀'}</span>${esc(greet)}, ${esc(who)}!</div></div>`;
+ const hi=`<div class="ghi"><span>${hr<5||hr>=18?'☾':'☀'}</span>${esc(greet)}, ${esc(who)}!</div>`;
  const when=T.mode=='before'?(T.left===1?'Tomorrow':'In '+T.left+' days')+(nx&&nx.t?' at '+nx.t:''):(nx&&nx.t?'Next at '+nx.t:'Next stop');
- $('#tdNext').innerHTML=nx?`<div class="card yellow gcard">${hello}
-  <div class="small" style="color:#1B2A5C;font-weight:800;margin-top:14px">${esc(when)}</div>
+ $('#tdNext').innerHTML=nx?`<div class="card gcard">${hi}
   <h2>${esc(goTitle(nx))}</h2>
-  ${nx.note?`<div class="clamp" style="font-size:14px;color:#3A4670;margin-top:4px">${esc(nx.note)}</div>`:''}
-  <div class="row" style="margin-top:14px"><a class="btn dark" href="${esc(gmap(nx.place||nx.name))}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Let's go</a>${T.mode==='during'?`<button class="btn" data-sd="${esc(T.id)}" data-si="${ni}">We're here</button>`:''}</div>
- </div>`:`<div class="card yellow gcard">${hello}<h2 style="margin-top:14px">All done today</h2><div style="font-size:14px;color:#3A4670">${esc(!d.hotel?'Rest well':/flight/i.test(d.hotel)?'Sleep well on the overnight flight':'Rest well at '+d.hotel)}</div></div>`;
+  <div class="gwhen">${esc(when)}</div>
+  ${nx.note?`<div class="gnote">${esc(nx.note)}</div>`:''}
+  <div class="row gbtns"><a class="btn dark" href="${esc(gmap(nx.place||nx.name))}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Let's go</a>${T.mode==='during'?`<button class="btn ol" data-sd="${esc(T.id)}" data-si="${ni}">We're here</button>`:''}</div>
+ ${GPUP_GO}</div>`:`<div class="card gcard">${hi}<h2>All done today</h2><div class="gnote">${esc(!d.hotel?'Rest well':/flight/i.test(d.hotel)?'Sleep well on the overnight flight':'Rest well at '+d.hotel)}</div>${GPUP_REST}</div>`;
  const dn=stops.filter(s=>s.done).length;
  $('#tdStops').innerHTML=stops.length?`<div class="card sage" style="padding:18px 14px 14px">
   <div class="row" style="justify-content:space-between;padding:0 6px 12px"><h3 style="color:#fff">${T.mode==='before'?'Day 1 sniffs':'Snowy sniffs'}</h3><span class="small" style="color:#FFE066;font-weight:800">${dn} OF ${stops.length}</span></div>
