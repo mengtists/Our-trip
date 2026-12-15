@@ -1,8 +1,8 @@
 // Our trip: keeps the app working without signal.
 // Trip data itself is cached by Firebase (offline persistence); this caches the app files.
-const CACHE = 'our-trip-v45';
+const CACHE = 'our-trip-v46';
 const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-const CDN = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const CDN = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
