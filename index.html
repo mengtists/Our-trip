@@ -511,13 +511,14 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 .phead h3{font-size:22px;font-family:var(--bagel);font-weight:400;letter-spacing:.01em}
 .phead .chip{display:inline-flex;align-items:center;gap:6px;background:var(--ice);color:var(--navy)}
 .pmap{height:400px;border-radius:28px;overflow:hidden;margin-top:10px;background:#E4EDFA;position:relative;z-index:0;box-shadow:inset 0 0 0 1.5px rgba(27,42,92,.08)}
-.pmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75);border-radius:8px 0 0 0}
-.pmap .leaflet-control-zoom{border:0!important;box-shadow:0 2px 10px rgba(27,42,92,.18);border-radius:14px;overflow:hidden}
-.pmap .leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;color:var(--ink);font-size:20px!important}
+.pmap .maplibregl-ctrl-attrib{font-size:9px;background:rgba(255,255,255,.75)}
+.pmap .maplibregl-ctrl-group{border-radius:14px!important;box-shadow:0 2px 10px rgba(27,42,92,.18)!important;overflow:hidden}
+.pmap .maplibregl-ctrl-group button{width:40px!important;height:40px!important}
+.pin{cursor:pointer}
 .pin{width:28px!important;height:28px!important}
 .pin b{display:grid;place-items:center;width:28px;height:28px;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);color:#fff;font:800 12px Nunito,sans-serif;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(27,42,92,.35)}
 .pin b i{transform:rotate(45deg);font-style:normal}
-.pin.on{z-index:900!important}.pin.on b{transform:rotate(-45deg) scale(1.3);box-shadow:0 0 0 4px var(--yellow),0 3px 8px rgba(27,42,92,.4)}
+.pin.on{z-index:5!important}.pin.on b{transform:rotate(-45deg) scale(1.3);box-shadow:0 0 0 4px var(--yellow),0 3px 8px rgba(27,42,92,.4)}
 .pin.shut b{filter:saturate(.3) brightness(1.08)}
 .meDot{width:18px!important;height:18px!important;border-radius:50%;background:#3D6FE0;border:3px solid #fff;box-shadow:0 0 0 7px rgba(61,111,224,.25)}
 .psel{background:#fff;border-radius:24px;padding:14px 16px;margin-top:10px;position:relative}
@@ -1021,7 +1022,7 @@ $('#segT').onclick=()=>seg('T');$('#segN').onclick=()=>seg('N');$('#segP').oncli
 /* ---------- places map ---------- */
 const PCOL={Malls:'#23408E',Fashion:'#E8457A',Shoes:'#3D6FE0',Lifestyle:'#8A5CF0',Drugstore:'#17A386',Discount:'#E89A00',Food:'#C2551F',Sights:'#5B6B8C'};
 const pcol=c=>PCOL[c]||'#23408E';
-let PF='All',PSEL=null,ME=null,MEW=null,LMAP=null,LLAY=null,LMK={},LMEM=null,LLINE=null,PLOAD=false;
+let PF='All',PSEL=null,ME=null,MEW=null,LMAP=null,LMK={},LMEM=null,PLOAD=false;
 const spots=()=>(Array.isArray(S.meta.spots)?S.meta.spots:[]).filter(x=>x&&isFinite(x.lat)&&isFinite(x.lng));
 function jst(){const d=new Date(Date.now()+9*36e5);return{m:d.getUTCHours()*60+d.getUTCMinutes(),w:d.getUTCDay()}}
 const hm=t=>{const[a,b]=String(t).split(':');return(+a)*60+(+b||0)};
@@ -1034,44 +1035,57 @@ function pstat(x){
 }
 function dist(x){if(!ME)return null;const R=6371e3,r=Math.PI/180,dl=(x.lat-ME[0])*r,dn=(x.lng-ME[1])*r,a=Math.sin(dl/2)**2+Math.cos(ME[0]*r)*Math.cos(x.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
 function dtxt(m){if(m==null)return'';const walk=Math.max(1,Math.round(m*1.25/80));return(m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(m<10000?1:0)+' km')+(m<5000?' · ~'+walk+' min walk':'')}
-function loadLeaflet(){
- if(window.L&&L.map)return Promise.resolve();
- return new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.append(c);
-  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+const GLV='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl';
+function loadGL(){
+ if(window.maplibregl)return Promise.resolve();
+ return new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href=GLV+'.css';document.head.append(c);
+  const s=document.createElement('script');s.src=GLV+'.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 }
+const EN=['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']];
+function spotBounds(){const a=spots();if(!a.length)return[[141.346,43.054],[141.357,43.069]];
+ return[[Math.min(...a.map(x=>x.lng)),Math.min(...a.map(x=>x.lat))],[Math.max(...a.map(x=>x.lng)),Math.max(...a.map(x=>x.lat))]]}
+function lockArea(){if(!LMAP)return;const[[w,sw],[e,n]]=spotBounds(),px=.006,py=.0045;
+ LMAP.setMaxBounds(null);LMAP.setMinZoom(0);
+ const cam=LMAP.cameraForBounds([[w,sw],[e,n]],{padding:24});
+ LMAP.setMinZoom(Math.max(13,(cam&&cam.zoom||15)-.4));LMAP.setMaxBounds([[w-px,sw-py],[e+px,n+py]])}
 async function ensureMap(){
  if(PLOAD||LMAP)return;PLOAD=true;
- try{await loadLeaflet()}catch(e){PLOAD=false;$('#pMap').innerHTML='<div class="empty" style="padding:40px 16px">Could not load the map. Check your connection, then tap Places again. The list below still works, and every place opens in Google Maps.</div>';return}
+ try{await loadGL()}catch(e){PLOAD=false;$('#pMap').innerHTML='<div class="empty" style="padding:40px 16px">Could not load the map. Check your connection, then tap Places again. The list below still works, and every place opens in Google Maps.</div>';return}
  PLOAD=false;$('#pMap').innerHTML='';
- LMAP=L.map('pMap',{zoomControl:false}).setView([43.06,141.353],15);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(LMAP);
- L.control.zoom({position:'bottomright'}).addTo(LMAP);LLAY=L.layerGroup().addTo(LMAP);
- setTimeout(()=>{LMAP.invalidateSize();drawPins(true)},60);
+ const b=spotBounds();
+ LMAP=new maplibregl.Map({container:'pMap',style:'https://tiles.openfreemap.org/styles/positron',bounds:b,fitBoundsOptions:{padding:30},maxZoom:19,pitchWithRotate:false,dragRotate:false,touchPitch:false,attributionControl:{compact:false,customAttribution:'OpenFreeMap'}});
+ LMAP.touchZoomRotate.disableRotation();LMAP.keyboard.disableRotation&&LMAP.keyboard.disableRotation();
+ LMAP.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
+ LMAP.on('style.load',()=>{for(const l of LMAP.getStyle().layers){if(l.layout&&l.layout['text-field']!==undefined){try{LMAP.setLayoutProperty(l.id,'text-field',EN)}catch(e){}}}drawMe()});
+ LMAP.on('load',()=>{lockArea();drawPins(true)});
+ setTimeout(()=>{LMAP.resize();drawPins(true)},60);
 }
 const gdir=x=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(x.name)+(x.pid?'&destination_place_id='+encodeURIComponent(x.pid):'');
 const gplace=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name)+(x.pid?'&query_place_id='+encodeURIComponent(x.pid):'');
 function popHtml(x,n){const st=pstat(x),d=dist(x);
  return `<div class="pp"><b>${n}. ${esc(x.name)}</b><div class="ps">${esc(x.cat||'')}${x.h?' · '+esc(x.h==='00:00-24:00'?'24 hours':x.h):''}${st?' · '+esc(st.open?'Open now':'Closed now'):''}</div>${d!=null?`<div class="dist"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>${esc(dtxt(d))} from you</div>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}<div class="row"><a class="btn dark" href="${esc(gdir(x))}" target="_blank" rel="noopener">Walk there</a><a class="btn" href="${esc(gplace(x))}" target="_blank" rel="noopener">Google Maps</a></div></div>`}
 function drawPins(fit){
- if(!LMAP)return;LLAY.clearLayers();LMK={};const all=spots(),pts=[];
+ if(!LMAP)return;Object.values(LMK).forEach(m=>m.remove());LMK={};const all=spots(),pts=[];
  all.forEach((x,i)=>{if(PF!=='All'&&x.cat!==PF)return;const st=pstat(x);
-  const mk=L.marker([x.lat,x.lng],{icon:L.divIcon({className:'pin'+(st&&!st.open?' shut':'')+(PSEL===i?' on':''),html:`<b style="background:${pcol(x.cat)}"><i>${i+1}</i></b>`,iconSize:[28,28],iconAnchor:[4,30]}),title:x.name,keyboard:true,riseOnHover:true});
-  mk.on('click',()=>selSpot(i,false));mk.addTo(LLAY);LMK[i]=mk;pts.push([x.lat,x.lng])});
+  const el=document.createElement('div');el.className='pin'+(st&&!st.open?' shut':'')+(PSEL===i?' on':'');el.title=x.name;el.innerHTML=`<b style="background:${pcol(x.cat)}"><i>${i+1}</i></b>`;
+  el.addEventListener('click',e=>{e.stopPropagation();selSpot(i,false)});
+  LMK[i]=new maplibregl.Marker({element:el,anchor:'bottom-left',offset:[-4,2]}).setLngLat([x.lng,x.lat]).addTo(LMAP);pts.push([x.lng,x.lat])});
  drawMe();
- if(fit&&pts.length)LMAP.fitBounds(pts,{padding:[30,30],maxZoom:17});
+ if(fit&&pts.length){const b=pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));LMAP.fitBounds(b,{padding:40,maxZoom:17,duration:0})}
 }
-function drawMe(){if(!LMAP)return;if(LMEM){LMEM.remove();LMEM=null}if(LLINE){LLINE.remove();LLINE=null}
- if(!ME)return;LMEM=L.marker(ME,{icon:L.divIcon({className:'meDot',iconSize:[18,18]}),zIndexOffset:1000,interactive:false}).addTo(LMAP);
- const x=PSEL!=null&&spots()[PSEL];if(x)LLINE=L.polyline([ME,[x.lat,x.lng]],{color:'#3D6FE0',weight:3,dashArray:'6 8',opacity:.85,interactive:false}).addTo(LMAP)}
+function drawMe(){if(!LMAP)return;if(LMEM){LMEM.remove();LMEM=null}
+ const x=PSEL!=null&&spots()[PSEL],gj={type:'FeatureCollection',features:ME&&x?[{type:'Feature',geometry:{type:'LineString',coordinates:[[ME[1],ME[0]],[x.lng,x.lat]]}}]:[]};
+ try{if(LMAP.isStyleLoaded()||LMAP.getSource('meline')){if(LMAP.getSource('meline'))LMAP.getSource('meline').setData(gj);else{LMAP.addSource('meline',{type:'geojson',data:gj});LMAP.addLayer({id:'meline',type:'line',source:'meline',paint:{'line-color':'#3D6FE0','line-width':3,'line-dasharray':[2,2.5],'line-opacity':.85}})}}}catch(e){}
+ if(!ME)return;const el=document.createElement('div');el.className='meDot';LMEM=new maplibregl.Marker({element:el}).setLngLat([ME[1],ME[0]]).addTo(LMAP)}
 function selSpot(i,fly){PSEL=i;const x=spots()[i];if(!x)return;
  document.querySelectorAll('.spot').forEach(b=>b.classList.toggle('on',+b.dataset.sp===i));
- Object.entries(LMK).forEach(([k,m])=>{const e=m.getElement&&m.getElement();if(e)e.classList.toggle('on',+k===i)});
+ Object.entries(LMK).forEach(([k,m])=>m.getElement().classList.toggle('on',+k===i));
  $('#pSel').hidden=false;$('#pSel').innerHTML=`<button type="button" class="x" id="pSelX" aria-label="Close">✕</button>`+popHtml(x,i+1);
  $('#pSelX').onclick=()=>{$('#pSel').hidden=true;PSEL=null;document.querySelectorAll('.pin.on,.spot.on').forEach(b=>b.classList.remove('on'));drawMe()};
  drawMe();
- if(LMAP){if(ME&&dist(x)<4000)LMAP.flyToBounds([ME,[x.lat,x.lng]],{padding:[50,50],maxZoom:18,duration:.6});else if(fly)LMAP.flyTo([x.lat,x.lng],Math.max(LMAP.getZoom(),17),{duration:.6})}
+ if(LMAP){if(ME&&dist(x)<1500)LMAP.fitBounds([[Math.min(ME[1],x.lng),Math.min(ME[0],x.lat)],[Math.max(ME[1],x.lng),Math.max(ME[0],x.lat)]],{padding:60,maxZoom:18,duration:600});else if(fly)LMAP.flyTo({center:[x.lng,x.lat],zoom:Math.max(LMAP.getZoom(),17),duration:600})}
  if(fly)$('#pMap').scrollIntoView({behavior:'smooth',block:'start'})}
-function openPlaces(){renderPlaces();if(LMAP)setTimeout(()=>{LMAP.invalidateSize();drawPins(true)},60)}
+function openPlaces(){renderPlaces();if(LMAP)setTimeout(()=>{LMAP.resize();lockArea();drawPins(true)},60)}
 function renderPlaces(){
  const all=spots();
  if(!all.length){$('#pArea').textContent='Places';$('#pMap').hidden=true;$('#pMe').hidden=true;$('#pSel').hidden=true;$('#pFil').innerHTML='';$('#pList').innerHTML='<div class="empty">No places yet. Import a places file in More → Sync, share &amp; backup.</div>';return}
@@ -1085,10 +1099,10 @@ function renderPlaces(){
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-pf]');if(f){PF=f.dataset.pf;PSEL=null;$('#pSel').hidden=true;renderPlaces();drawPins(true);return}
  const sp=e.target.closest('[data-sp]');if(sp)selSpot(+sp.dataset.sp,true)});
-function locate(center){if(!navigator.geolocation)return;if(MEW!=null){if(center&&ME&&LMAP)LMAP.flyTo(ME,17,{duration:.6});return}
+function locate(center){if(!navigator.geolocation)return;if(MEW!=null){if(center&&ME&&LMAP)LMAP.flyTo({center:[ME[1],ME[0]],zoom:17,duration:600});return}
  $('#pMe').textContent='Finding you…';let first=true;
  MEW=navigator.geolocation.watchPosition(p=>{ME=[p.coords.latitude,p.coords.longitude];$('#pMe').textContent='You are here';ls.set('loc-ok','1');renderPlaces();drawMe();
-   if(first&&center&&LMAP){first=false;LMAP.flyTo(ME,16,{duration:.6})}first=false},
+   if(first&&center&&LMAP){first=false;LMAP.flyTo({center:[ME[1],ME[0]],zoom:16,duration:600})}first=false},
   ()=>{MEW=null;ls.set('loc-ok','');$('#pMe').textContent='Location off';banner('To see distances: iPhone Settings → Privacy & Security → Location Services → Safari Websites → While Using, then tap Near me.')},{enableHighAccuracy:true,timeout:15000,maximumAge:15000})}
 $('#pMe').onclick=()=>locate(true);
 if(ls.get('loc-ok'))setTimeout(()=>locate(false),1500);
@@ -1235,7 +1249,7 @@ function route(){const h=location.hash.slice(1),v=V.some(x=>x[0]===h)?h:'today';
  VIEW=v;renderHero();
  scrollTo(0,0)}
 addEventListener('hashchange',route);
-addEventListener('hashchange',()=>{if(location.hash==='#lists'&&LMAP&&!$('#pP').hidden)setTimeout(()=>{LMAP.invalidateSize();drawPins(true)},80)});
+addEventListener('hashchange',()=>{if(location.hash==='#lists'&&LMAP&&!$('#pP').hidden)setTimeout(()=>{LMAP.resize();lockArea();drawPins(true)},80)});
 
 function renderAll(){renderHero();renderTop();renderToday();renderPlan();renderBudget();renderTasks();renderNotes();renderMore();renderRecap();renderPlaces()}
 route();renderAll();clocks();
