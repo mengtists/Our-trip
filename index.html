@@ -515,11 +515,13 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 .pmap .maplibregl-ctrl-group{border-radius:14px!important;box-shadow:0 2px 10px rgba(27,42,92,.18)!important;overflow:hidden}
 .pmap .maplibregl-ctrl-group button{width:40px!important;height:40px!important}
 .pin{cursor:pointer}
-.pin{width:28px!important;height:28px!important}
-.pin b{display:grid;place-items:center;width:28px;height:28px;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);color:#fff;font:800 12px Nunito,sans-serif;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(27,42,92,.35)}
-.pin b i{transform:rotate(45deg);font-style:normal}
-.pin.on{z-index:5!important}.pin.on b{transform:rotate(-45deg) scale(1.3);box-shadow:0 0 0 4px var(--yellow),0 3px 8px rgba(27,42,92,.4)}
-.pin.shut b{filter:saturate(.3) brightness(1.08)}
+.pin{width:34px;height:40px}
+.pin b{position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(27,42,92,.35)}
+.pin b svg{transform:rotate(45deg);width:17px;height:17px}
+.pin em{position:absolute;right:-7px;top:-6px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:#fff;font:900 11px/18px Nunito,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 4px rgba(27,42,92,.3)}
+.pin.on{z-index:5!important}.pin.on b{box-shadow:0 0 0 4px var(--yellow),0 3px 8px rgba(27,42,92,.4)}
+.pin.on b,.pin.on em{animation:none}.pin.on{transform-origin:4px 40px}
+.pin.shut b{opacity:.5}.pin.shut em{opacity:.75}
 .meDot{width:18px!important;height:18px!important;border-radius:50%;background:#3D6FE0;border:3px solid #fff;box-shadow:0 0 0 7px rgba(61,111,224,.25)}
 .psel{background:#fff;border-radius:24px;padding:14px 16px;margin-top:10px;position:relative}
 .psel .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:var(--bg);font-weight:800;color:var(--mut)}
@@ -538,9 +540,11 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 .ppop .pp a.btn{height:38px;font-size:12px}
 .pp a.btn{flex:1;height:42px;font-size:13px;text-decoration:none;padding:0 10px}.pp a.btn:not(.dark){background:var(--ice);color:var(--navy)}
 .spot .dd{color:var(--navy)}
-.spot{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px 14px;margin-top:8px;border:0;width:100%;text-align:left;font:inherit;color:inherit}
+.spot{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px 14px;margin-top:8px;border:0;width:100%;text-align:left;font:inherit;color:inherit}
 .spot.on{box-shadow:0 0 0 2.5px var(--yellow)}
-.spot .no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:13px}
+.spot .no{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}.spot .no svg{width:18px;height:18px}.spot .no em{position:absolute;right:-6px;top:-5px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:#fff;font:900 11px/18px Nunito,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 4px rgba(27,42,92,.25)}
+.pcount{font-size:13px;color:var(--mut);font-weight:800;margin:6px 4px 0}
+.chip svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px}
 .spot b{display:block;font-weight:800;font-size:15px;line-height:1.25}
 .spot small{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .otag{font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap}
@@ -1028,7 +1032,9 @@ function seg(k){for(const x of 'TNP'){$('#seg'+x).setAttribute('aria-pressed',St
 $('#segT').onclick=()=>seg('T');$('#segN').onclick=()=>seg('N');$('#segP').onclick=()=>seg('P');
 
 /* ---------- places map ---------- */
-const PCOL={Malls:'#23408E',Fashion:'#E8457A',Shoes:'#3D6FE0',Lifestyle:'#8A5CF0',Drugstore:'#17A386',Discount:'#E89A00',Food:'#C2551F',Sights:'#5B6B8C'};
+const PCOL={Malls:'#6B4FD8',Fashion:'#E8457A',Shoes:'#3D6FE0',Lifestyle:'#F07B3F',Drugstore:'#17A386',Discount:'#D99A00',Food:'#C2551F',Sights:'#5B6B8C'};
+const PIC={Malls:'M4 21V9l8-5 8 5v12M4 21h16M9 21v-5h6v5M9 11h.01M15 11h.01',Fashion:'M8 3L3 7l3 3 2-1v12h8V9l2 1 3-3-5-4c0 2-1.8 3-4 3S8 5 8 3z',Shoes:'M3 9h4l3 3 5 1.3 5 1.7a1 1 0 011 1V18H3zM3 18h18M10 12l1.5-2M13 13l1.5-2',Lifestyle:'M12 3l2.4 5 5.6.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.6-.8z',Drugstore:'M12 5v14M5 12h14',Discount:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',Food:'M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-2 6 0 8v10',Sights:'M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z'};
+const picon=(c,col='#fff',w=2.4)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PIC[c]||PIC.Sights}"/></svg>`;
 const pcol=c=>PCOL[c]||'#23408E';
 let PF='All',PSEL=null,ME=null,MEW=null,LMAP=null,LMK={},LMEM=null,PLOAD=false;
 const spots=()=>(Array.isArray(S.meta.spots)?S.meta.spots:[]).filter(x=>x&&isFinite(x.lat)&&isFinite(x.lng));
@@ -1053,12 +1059,13 @@ const EN=['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['
 function spotBounds(){const a=spots();if(!a.length)return[[141.346,43.054],[141.357,43.069]];
  return[[Math.min(...a.map(x=>x.lng)),Math.min(...a.map(x=>x.lat))],[Math.max(...a.map(x=>x.lng)),Math.max(...a.map(x=>x.lat))]]}
 /* Odori → Susukino, the main shopping blocks: this is the furthest you can zoom out */
-const CORE=[[141.3478,43.0533],[141.3590,43.0618]];
-function lockArea(){if(!LMAP)return;const[[w,sw],[e,n]]=spotBounds(),px=.0025,py=.002;
- LMAP.setMaxBounds(null);LMAP.setMinZoom(0);
- const cam=LMAP.cameraForBounds(CORE,{padding:0});
- LMAP.setMinZoom(Math.max(13,(cam&&cam.zoom||15.3)));
- LMAP.setMaxBounds([[Math.min(w,CORE[0][0])-px,Math.min(sw,CORE[0][1])-py],[Math.max(e,CORE[1][0])+px,Math.max(n,CORE[1][1])+py]])}
+const CORE=[[141.3478,43.0533],[141.3590,43.0620]];
+function lockArea(){if(!LMAP)return;const m=LMAP;
+ m.setMaxBounds(null);m.setMinZoom(0);
+ const cam=m.cameraForBounds(CORE,{padding:0});if(!cam)return;
+ m.jumpTo({center:cam.center,zoom:cam.zoom});
+ const vb=m.getBounds();m.setMinZoom(cam.zoom);m.setMaxBounds(vb);
+ m.jumpTo({center:cam.center,zoom:cam.zoom})}
 /* Recolour the base map to match the app */
 function themeMap(){const m=LMAP;if(!m)return;
  const set=(id,k,v)=>{try{m.setPaintProperty(id,k,v)}catch(e){}},lay=(id,k,v)=>{try{m.setLayoutProperty(id,k,v)}catch(e){}};
@@ -1094,7 +1101,8 @@ async function ensureMap(){
  LMAP.touchZoomRotate.disableRotation();LMAP.keyboard.disableRotation&&LMAP.keyboard.disableRotation();
  LMAP.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
  LMAP.on('style.load',()=>{for(const l of LMAP.getStyle().layers){if(l.layout&&l.layout['text-field']!==undefined){try{LMAP.setLayoutProperty(l.id,'text-field',EN)}catch(e){}}}try{themeMap()}catch(e){}drawMe()});
- LMAP.on('load',()=>{lockArea();drawPins(true)});
+ LMAP.on('load',()=>{lockArea();drawPins(true);renderList()});
+ LMAP.on('moveend',()=>renderList());
  setTimeout(()=>{LMAP.resize();drawPins(true)},60);
 }
 const gdir=x=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(x.name)+(x.pid?'&destination_place_id='+encodeURIComponent(x.pid):'');
@@ -1104,11 +1112,11 @@ function popHtml(x,n){const st=pstat(x),d=dist(x);
 function drawPins(fit){
  if(!LMAP)return;Object.values(LMK).forEach(m=>m.remove());LMK={};const all=spots(),pts=[];
  all.forEach((x,i)=>{if(PF!=='All'&&x.cat!==PF)return;const st=pstat(x);
-  const el=document.createElement('div');el.className='pin'+(st&&!st.open?' shut':'')+(PSEL===i?' on':'');el.title=x.name;el.innerHTML=`<b style="background:${pcol(x.cat)}"><i>${i+1}</i></b>`;
+  const el=document.createElement('div');el.className='pin'+(st&&!st.open?' shut':'')+(PSEL===i?' on':'');el.title=x.name;el.innerHTML=`<b style="background:${pcol(x.cat)}">${picon(x.cat)}</b><em style="color:${pcol(x.cat)}">${i+1}</em>`;
   el.addEventListener('click',e=>{e.stopPropagation();selSpot(i,false)});
-  LMK[i]=new maplibregl.Marker({element:el,anchor:'bottom-left',offset:[-4,2]}).setLngLat([x.lng,x.lat]).addTo(LMAP);pts.push([x.lng,x.lat])});
+  LMK[i]=new maplibregl.Marker({element:el,anchor:'bottom-left',offset:[-1,4]}).setLngLat([x.lng,x.lat]).addTo(LMAP);pts.push([x.lng,x.lat])});
  drawMe();
- if(fit&&pts.length){const b=PF==='All'?CORE:pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));LMAP.fitBounds(b,{padding:PF==='All'?0:40,maxZoom:17,duration:0})}
+ if(fit&&pts.length){if(PF==='All'){const mb=LMAP.getMaxBounds();if(mb)LMAP.jumpTo({center:mb.getCenter(),zoom:LMAP.getMinZoom()});else LMAP.fitBounds(CORE,{padding:0,duration:0})}else{const b=pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));LMAP.fitBounds(b,{padding:40,maxZoom:17,duration:0})}}
 }
 function drawMe(){if(!LMAP)return;if(LMEM){LMEM.remove();LMEM=null}
  const x=PSEL!=null&&spots()[PSEL],gj={type:'FeatureCollection',features:ME&&x?[{type:'Feature',geometry:{type:'LineString',coordinates:[[ME[1],ME[0]],[x.lng,x.lat]]}}]:[]};
@@ -1127,14 +1135,18 @@ function selSpot(i,fly){PSEL=i;const x=spots()[i];if(!x)return;
  LMAP.easeTo({center:[x.lng,x.lat],zoom:Math.max(LMAP.getZoom(),16.5),offset:[0,120],duration:500});
  if(fly)$('#pMap').scrollIntoView({behavior:'smooth',block:'start'})}
 function openPlaces(){renderPlaces();if(LMAP)setTimeout(()=>{LMAP.resize();lockArea();drawPins(true)},60)}
+function inView(x){if(!LMAP||!LMAP.loaded())return x.lng>=CORE[0][0]&&x.lng<=CORE[1][0]&&x.lat>=CORE[0][1]&&x.lat<=CORE[1][1];return LMAP.getBounds().contains([x.lng,x.lat])}
+function renderList(){const all=spots();if(!all.length)return;
+ const base=all.map((x,i)=>({x,i,st:pstat(x),d:dist(x)})).filter(r=>PF==='All'||r.x.cat===PF),rows=base.filter(r=>inView(r.x)).sort((a,b)=>((b.st&&b.st.open)|0)-((a.st&&a.st.open)|0)||(a.d!=null&&b.d!=null?a.d-b.d:a.i-b.i));
+ const zoomed=LMAP&&LMAP.loaded()&&LMAP.getZoom()>LMAP.getMinZoom()+.05;
+ $('#pList').innerHTML=`<p class="pcount">${rows.length} place${rows.length===1?'':'s'} ${zoomed?'in this part of the map':'on the map'}${zoomed?' · zoom out to see all':''}</p>`+rows.map(({x,i,st,d})=>`<button type="button" class="spot${PSEL===i?' on':''}" data-sp="${i}"><span class="no" style="background:${pcol(x.cat)}">${picon(x.cat)}<em style="color:${pcol(x.cat)}">${i+1}</em></span><span style="min-width:0"><b>${esc(x.name)}</b><small>${d!=null?`<span class="dd">${esc(dtxt(d))}</span> · `:''}${esc([x.cat,x.where||x.note].filter(Boolean).join(' · '))}</small></span>${st?`<span class="otag ${st.cls}">${esc(st.t)}</span>`:''}</button>`).join('')+`<p class="pfoot">${ME?'Distances are straight-line from where you are; walking time adds a little for the street grid. ':'Tap Near me to see how far each place is. '}Hours are from Google Maps and can change.</p>`}
 function renderPlaces(){
  const all=spots();
  if(!all.length){$('#pArea').textContent='Places';$('#pMap').hidden=true;$('#pMe').hidden=true;$('#pSel').hidden=true;$('#pFil').innerHTML='';$('#pList').innerHTML='<div class="empty">No places yet. Import a places file in More → Sync, share &amp; backup.</div>';return}
  $('#pMap').hidden=false;$('#pMe').hidden=false;$('#pArea').textContent=S.meta.spotsArea||'Places';
- const cats=[...new Set(all.map(x=>x.cat).filter(Boolean))].sort((a,b)=>{const k=Object.keys(PCOL),i=k.indexOf(a),j=k.indexOf(b);return(i<0?99:i)-(j<0?99:j)});if(PF!=='All'&&!cats.includes(PF))PF='All';
- $('#pFil').innerHTML=['All',...cats].map(c=>`<button type="button" class="chip" data-pf="${esc(c)}" aria-pressed="${PF===c}" style="${PF===c?'background:var(--ink);color:#fff':''}">${c==='All'?'All':`<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${pcol(c)};margin-right:6px"></span>`+esc(c)} ${c==='All'?all.length:all.filter(x=>x.cat===c).length}</button>`).join('');
- const rows=all.map((x,i)=>({x,i,st:pstat(x),d:dist(x)})).filter(r=>PF==='All'||r.x.cat===PF).sort((a,b)=>((b.st&&b.st.open)|0)-((a.st&&a.st.open)|0)||(a.d!=null&&b.d!=null?a.d-b.d:a.i-b.i));
- $('#pList').innerHTML=rows.map(({x,i,st,d})=>`<button type="button" class="spot${PSEL===i?' on':''}" data-sp="${i}"><span class="no" style="background:${pcol(x.cat)}">${i+1}</span><span style="min-width:0"><b>${esc(x.name)}</b><small>${d!=null?`<span class="dd">${esc(dtxt(d))}</span> · `:''}${esc([x.cat,x.note].filter(Boolean).join(' · '))}</small></span>${st?`<span class="otag ${st.cls}">${esc(st.t)}</span>`:''}</button>`).join('')+`<p class="pfoot">${ME?'Distances are straight-line from where you are; walking time adds a little for the street grid. ':'Tap Near me to see how far each place is. '}Hours are from Google Maps and can change.</p>`;
+ const cats=[...new Set(all.map(x=>x.cat).filter(Boolean))].sort((a,b)=>{const k=Object.keys(PCOL),i=k.indexOf(a),j=k.indexOf(b);return(i<0?99:i)-(j<0?99:j)});const inCore=x=>x.lng>=CORE[0][0]&&x.lng<=CORE[1][0]&&x.lat>=CORE[0][1]&&x.lat<=CORE[1][1];for(let k=cats.length-1;k>=0;k--)if(!all.some(x=>x.cat===cats[k]&&inCore(x)))cats.splice(k,1);if(PF!=='All'&&!cats.includes(PF))PF='All';
+ $('#pFil').innerHTML=['All',...cats].map(c=>`<button type="button" class="chip" data-pf="${esc(c)}" aria-pressed="${PF===c}" style="${PF===c?'background:var(--ink);color:#fff':''}">${c==='All'?'All':picon(c,PF===c?'#fff':pcol(c),2.6)+esc(c)} ${(c==='All'?all:all.filter(x=>x.cat===c)).filter(inCore).length}</button>`).join('');
+ renderList();
  if(!$('#pP').hidden){if(!LMAP)ensureMap();else drawPins(false)}
  if(PSEL!=null&&PPOP&&PPOP.isOpen()&&spots()[PSEL])PPOP.setHTML(popHtml(spots()[PSEL],PSEL+1));
 }
