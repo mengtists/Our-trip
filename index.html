@@ -528,6 +528,14 @@ nav a[aria-current]{animation:popIn .3s cubic-bezier(.3,1.6,.5,1)}
 .pp p{margin:0 0 10px;font-size:13px;line-height:1.4}
 .pp .dist{display:inline-flex;align-items:center;gap:6px;background:var(--ice);color:var(--navy);font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;margin:0 0 10px}
 .pp .row{gap:8px;flex-wrap:nowrap}
+.pp .pcat{display:inline-block;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:6px;letter-spacing:.02em}
+.pp .pw{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);font-weight:700;margin:4px 0 6px}
+.pp p{margin:0 0 8px!important;font-size:13px;line-height:1.45;color:var(--ink)}
+.pp .ptags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.otag.d{background:var(--ice);color:var(--navy)}
+.ppop .maplibregl-popup-content{border-radius:22px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(27,42,92,.28);font-family:Nunito,"IBM Plex Sans Thai",sans-serif}
+.ppop .maplibregl-popup-close-button{width:30px;height:30px;right:8px;top:8px;border-radius:50%;background:var(--bg);font-size:18px;color:var(--mut);line-height:1}
+.ppop .pp b{font-size:15px;padding-right:30px}
+.ppop .pp a.btn{height:38px;font-size:12px}
 .pp a.btn{flex:1;height:42px;font-size:13px;text-decoration:none;padding:0 10px}.pp a.btn:not(.dark){background:var(--ice);color:var(--navy)}
 .spot .dd{color:var(--navy)}
 .spot{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px 14px;margin-top:8px;border:0;width:100%;text-align:left;font:inherit;color:inherit}
@@ -1063,7 +1071,7 @@ async function ensureMap(){
 const gdir=x=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(x.name)+(x.pid?'&destination_place_id='+encodeURIComponent(x.pid):'');
 const gplace=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name)+(x.pid?'&query_place_id='+encodeURIComponent(x.pid):'');
 function popHtml(x,n){const st=pstat(x),d=dist(x);
- return `<div class="pp"><b>${n}. ${esc(x.name)}</b><div class="ps">${esc(x.cat||'')}${x.h?' · '+esc(x.h==='00:00-24:00'?'24 hours':x.h):''}${st?' · '+esc(st.open?'Open now':'Closed now'):''}</div>${d!=null?`<div class="dist"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>${esc(dtxt(d))} from you</div>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}<div class="row"><a class="btn dark" href="${esc(gdir(x))}" target="_blank" rel="noopener">Walk there</a><a class="btn" href="${esc(gplace(x))}" target="_blank" rel="noopener">Google Maps</a></div></div>`}
+ return `<div class="pp"><span class="pcat" style="background:${pcol(x.cat)}">${esc(x.cat||'Place')}</span><b>${n}. ${esc(x.name)}</b>${x.where?`<div class="pw"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(x.where)}</div>`:''}<p>${esc(x.desc||x.note||'')}</p><div class="ptags">${st?`<span class="otag ${st.cls}">${esc(st.t)}</span>`:''}${x.h&&x.h!=='00:00-24:00'?`<span class="otag n">${esc(x.h)}</span>`:''}${d!=null?`<span class="otag d">${esc(dtxt(d))}</span>`:''}</div><div class="row"><a class="btn dark" href="${esc(gdir(x))}" target="_blank" rel="noopener">Walk there</a><a class="btn" href="${esc(gplace(x))}" target="_blank" rel="noopener">Google Maps</a></div></div>`}
 function drawPins(fit){
  if(!LMAP)return;Object.values(LMK).forEach(m=>m.remove());LMK={};const all=spots(),pts=[];
  all.forEach((x,i)=>{if(PF!=='All'&&x.cat!==PF)return;const st=pstat(x);
@@ -1077,13 +1085,17 @@ function drawMe(){if(!LMAP)return;if(LMEM){LMEM.remove();LMEM=null}
  const x=PSEL!=null&&spots()[PSEL],gj={type:'FeatureCollection',features:ME&&x?[{type:'Feature',geometry:{type:'LineString',coordinates:[[ME[1],ME[0]],[x.lng,x.lat]]}}]:[]};
  try{if(LMAP.isStyleLoaded()||LMAP.getSource('meline')){if(LMAP.getSource('meline'))LMAP.getSource('meline').setData(gj);else{LMAP.addSource('meline',{type:'geojson',data:gj});LMAP.addLayer({id:'meline',type:'line',source:'meline',paint:{'line-color':'#3D6FE0','line-width':3,'line-dasharray':[2,2.5],'line-opacity':.85}})}}}catch(e){}
  if(!ME)return;const el=document.createElement('div');el.className='meDot';LMEM=new maplibregl.Marker({element:el}).setLngLat([ME[1],ME[0]]).addTo(LMAP)}
+let PPOP=null;
+function unsel(){PSEL=null;document.querySelectorAll('.pin.on,.spot.on').forEach(b=>b.classList.remove('on'));drawMe()}
 function selSpot(i,fly){PSEL=i;const x=spots()[i];if(!x)return;
  document.querySelectorAll('.spot').forEach(b=>b.classList.toggle('on',+b.dataset.sp===i));
  Object.entries(LMK).forEach(([k,m])=>m.getElement().classList.toggle('on',+k===i));
- $('#pSel').hidden=false;$('#pSel').innerHTML=`<button type="button" class="x" id="pSelX" aria-label="Close">✕</button>`+popHtml(x,i+1);
- $('#pSelX').onclick=()=>{$('#pSel').hidden=true;PSEL=null;document.querySelectorAll('.pin.on,.spot.on').forEach(b=>b.classList.remove('on'));drawMe()};
  drawMe();
- if(LMAP){if(ME&&dist(x)<1500)LMAP.fitBounds([[Math.min(ME[1],x.lng),Math.min(ME[0],x.lat)],[Math.max(ME[1],x.lng),Math.max(ME[0],x.lat)]],{padding:60,maxZoom:18,duration:600});else if(fly)LMAP.flyTo({center:[x.lng,x.lat],zoom:Math.max(LMAP.getZoom(),17),duration:600})}
+ if(!LMAP){$('#pSel').hidden=false;$('#pSel').innerHTML=popHtml(x,i+1);return}
+ if(PPOP){PPOP.off('close',unsel);PPOP.remove()}
+ PPOP=new maplibregl.Popup({offset:{bottom:[8,-34],top:[8,4],left:[16,-16],right:[0,-16]},closeButton:true,maxWidth:'280px',focusAfterOpen:false,className:'ppop'}).setLngLat([x.lng,x.lat]).setHTML(popHtml(x,i+1)).addTo(LMAP);
+ PPOP.on('close',unsel);
+ LMAP.easeTo({center:[x.lng,x.lat],zoom:Math.max(LMAP.getZoom(),16.5),offset:[0,120],duration:500});
  if(fly)$('#pMap').scrollIntoView({behavior:'smooth',block:'start'})}
 function openPlaces(){renderPlaces();if(LMAP)setTimeout(()=>{LMAP.resize();lockArea();drawPins(true)},60)}
 function renderPlaces(){
@@ -1095,9 +1107,9 @@ function renderPlaces(){
  const rows=all.map((x,i)=>({x,i,st:pstat(x),d:dist(x)})).filter(r=>PF==='All'||r.x.cat===PF).sort((a,b)=>((b.st&&b.st.open)|0)-((a.st&&a.st.open)|0)||(a.d!=null&&b.d!=null?a.d-b.d:a.i-b.i));
  $('#pList').innerHTML=rows.map(({x,i,st,d})=>`<button type="button" class="spot${PSEL===i?' on':''}" data-sp="${i}"><span class="no" style="background:${pcol(x.cat)}">${i+1}</span><span style="min-width:0"><b>${esc(x.name)}</b><small>${d!=null?`<span class="dd">${esc(dtxt(d))}</span> · `:''}${esc([x.cat,x.note].filter(Boolean).join(' · '))}</small></span>${st?`<span class="otag ${st.cls}">${esc(st.t)}</span>`:''}</button>`).join('')+`<p class="pfoot">${ME?'Distances are straight-line from where you are; walking time adds a little for the street grid. ':'Tap Near me to see how far each place is. '}Hours are from Google Maps and can change.</p>`;
  if(!$('#pP').hidden){if(!LMAP)ensureMap();else drawPins(false)}
- if(PSEL!=null&&!$('#pSel').hidden&&spots()[PSEL]){const x=spots()[PSEL];$('#pSel').querySelector('.pp').outerHTML=popHtml(x,PSEL+1)}
+ if(PSEL!=null&&PPOP&&PPOP.isOpen()&&spots()[PSEL])PPOP.setHTML(popHtml(spots()[PSEL],PSEL+1));
 }
-document.addEventListener('click',e=>{const f=e.target.closest('[data-pf]');if(f){PF=f.dataset.pf;PSEL=null;$('#pSel').hidden=true;renderPlaces();drawPins(true);return}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-pf]');if(f){PF=f.dataset.pf;PSEL=null;$('#pSel').hidden=true;if(PPOP){PPOP.off('close',unsel);PPOP.remove();PPOP=null}renderPlaces();drawPins(true);return}
  const sp=e.target.closest('[data-sp]');if(sp)selSpot(+sp.dataset.sp,true)});
 function locate(center){if(!navigator.geolocation)return;if(MEW!=null){if(center&&ME&&LMAP)LMAP.flyTo({center:[ME[1],ME[0]],zoom:17,duration:600});return}
  $('#pMe').textContent='Finding you…';let first=true;
