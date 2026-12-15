@@ -1015,7 +1015,7 @@ function seg(k){for(const x of 'TNP'){$('#seg'+x).setAttribute('aria-pressed',St
 $('#segT').onclick=()=>seg('T');$('#segN').onclick=()=>seg('N');$('#segP').onclick=()=>seg('P');
 
 /* ---------- places map ---------- */
-const PCOL={Fashion:'#E8457A',Shoes:'#3D6FE0',Drugstore:'#17A386',Discount:'#E89A00',Food:'#8A5CF0',Sights:'#23408E'};
+const PCOL={Malls:'#23408E',Fashion:'#E8457A',Shoes:'#3D6FE0',Lifestyle:'#8A5CF0',Drugstore:'#17A386',Discount:'#E89A00',Food:'#C2551F',Sights:'#5B6B8C'};
 const pcol=c=>PCOL[c]||'#23408E';
 let PF='All',LMAP=null,LLAY=null,LMK={},PSEL=null,LME=null;
 const spots=()=>(Array.isArray(S.meta.spots)?S.meta.spots:[]).filter(x=>x&&isFinite(x.lat)&&isFinite(x.lng));
@@ -1023,7 +1023,7 @@ function jst(){const d=new Date(Date.now()+9*36e5);return{m:d.getUTCHours()*60+d
 const hm=t=>{const[a,b]=String(t).split(':');return(+a)*60+(+b||0)};
 function pstat(x){
  const{m,w}=jst(),h=(x.hd&&x.hd[w])||x.h;if(!h||!/\d+:\d+\s*-\s*\d+:\d+/.test(h))return null;
- const[o0,c0]=h.split('-').map(s=>s.trim());let o=hm(o0),c=hm(c0);if(c<=o)c+=1440;
+ const[o0,c0]=h.split('-').map(s=>s.trim());let o=hm(o0),c=hm(c0);if(c<=o)c+=1440;if(c-o>=1440)return{open:1,t:'Open 24 hours',cls:'y'};
  const inr=v=>v>=o&&v<c;
  if(inr(m)||inr(m+1440)){const left=(inr(m)?c-m:c-m-1440);return{open:1,t:left<=45?'Closes '+c0:'Open · till '+c0,cls:left<=45?'s':'y'}}
  return{open:0,t:'Opens '+o0,cls:'n'};
@@ -1064,7 +1064,7 @@ function renderPlaces(){
  const all=spots();
  if(!all.length){$('#pArea').textContent='Places';$('#pMap').hidden=true;$('#pMe').hidden=true;$('#pFil').innerHTML='';$('#pList').innerHTML='<div class="empty">No places yet. Import a places file in More → Sync, share &amp; backup.</div>';return}
  $('#pMap').hidden=false;$('#pMe').hidden=false;$('#pArea').textContent=S.meta.spotsArea||'Places';
- const cats=[...new Set(all.map(x=>x.cat).filter(Boolean))];if(PF!=='All'&&!cats.includes(PF))PF='All';
+ const cats=[...new Set(all.map(x=>x.cat).filter(Boolean))].sort((a,b)=>{const k=Object.keys(PCOL),i=k.indexOf(a),j=k.indexOf(b);return(i<0?99:i)-(j<0?99:j)});if(PF!=='All'&&!cats.includes(PF))PF='All';
  $('#pFil').innerHTML=['All',...cats].map(c=>`<button type="button" class="chip" data-pf="${esc(c)}" aria-pressed="${PF===c}" style="${PF===c?'background:var(--ink);color:#fff':''}">${c==='All'?'All':`<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${pcol(c)};margin-right:6px"></span>`+esc(c)} ${c==='All'?all.length:all.filter(x=>x.cat===c).length}</button>`).join('');
  const rows=all.map((x,i)=>({x,i,st:pstat(x)})).filter(r=>PF==='All'||r.x.cat===PF).sort((a,b)=>((b.st&&b.st.open)|0)-((a.st&&a.st.open)|0)||a.i-b.i);
  $('#pList').innerHTML=rows.map(({x,i,st})=>`<button type="button" class="spot${PSEL===i?' on':''}" data-sp="${i}"><span class="no" style="background:${pcol(x.cat)}">${i+1}</span><span style="min-width:0"><b>${esc(x.name)}</b><small>${esc([x.cat,x.note].filter(Boolean).join(' · '))}</small></span>${st?`<span class="otag ${st.cls}">${esc(st.t)}</span>`:''}</button>`).join('')+'<p class="pfoot">Hours are from Google Maps and can change, especially around holidays. Tap a place to find it on the map.</p>';
