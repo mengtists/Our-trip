@@ -1052,19 +1052,48 @@ function loadGL(){
 const EN=['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']];
 function spotBounds(){const a=spots();if(!a.length)return[[141.346,43.054],[141.357,43.069]];
  return[[Math.min(...a.map(x=>x.lng)),Math.min(...a.map(x=>x.lat))],[Math.max(...a.map(x=>x.lng)),Math.max(...a.map(x=>x.lat))]]}
-function lockArea(){if(!LMAP)return;const[[w,sw],[e,n]]=spotBounds(),px=.006,py=.0045;
+/* Odori → Susukino, the main shopping blocks: this is the furthest you can zoom out */
+const CORE=[[141.3478,43.0533],[141.3590,43.0618]];
+function lockArea(){if(!LMAP)return;const[[w,sw],[e,n]]=spotBounds(),px=.0025,py=.002;
  LMAP.setMaxBounds(null);LMAP.setMinZoom(0);
- const cam=LMAP.cameraForBounds([[w,sw],[e,n]],{padding:24});
- LMAP.setMinZoom(Math.max(13,(cam&&cam.zoom||15)-.4));LMAP.setMaxBounds([[w-px,sw-py],[e+px,n+py]])}
+ const cam=LMAP.cameraForBounds(CORE,{padding:0});
+ LMAP.setMinZoom(Math.max(13,(cam&&cam.zoom||15.3)));
+ LMAP.setMaxBounds([[Math.min(w,CORE[0][0])-px,Math.min(sw,CORE[0][1])-py],[Math.max(e,CORE[1][0])+px,Math.max(n,CORE[1][1])+py]])}
+/* Recolour the base map to match the app */
+function themeMap(){const m=LMAP;if(!m)return;
+ const set=(id,k,v)=>{try{m.setPaintProperty(id,k,v)}catch(e){}},lay=(id,k,v)=>{try{m.setLayoutProperty(id,k,v)}catch(e){}};
+ for(const l of m.getStyle().layers){const sl=l['source-layer']||'',id=l.id;
+  if(l.type==='background')set(id,'background-color','#EAF1FC');
+  else if(l.type==='fill'){
+   if(sl==='water')set(id,'fill-color','#BFD8FB');
+   else if(sl==='park'||/grass|wood|park|landcover/.test(id))set(id,'fill-color','#C9EEDF');
+   else if(sl==='building'){set(id,'fill-color','#DCE5F6');try{m.setPaintProperty(id,'fill-outline-color','#CBD7EE')}catch(e){}}
+   else if(sl==='landuse')set(id,'fill-color','#E3EBF9');
+   else if(sl==='aeroway')set(id,'fill-color','#E3EBF9');}
+  else if(l.type==='line'){
+   if(sl==='transportation'){if(/rail|transit/.test(id))set(id,'line-color','#B3C1E0');else set(id,'line-color',/casing/.test(id)?'#D3DDF0':'#FFFFFF')}
+   else if(sl==='waterway')set(id,'line-color','#9DC2F5');
+   else if(sl==='boundary')lay(id,'visibility','none');}
+  else if(l.type==='symbol'){
+   if(sl==='place'||sl==='housenumber'||sl==='aerodrome_label'||sl==='mountain_peak')lay(id,'visibility','none');
+   else{set(id,'text-color',sl==='water_name'?'#3D6FE0':'#1B2A5C');set(id,'text-halo-color','#F2F7FF');set(id,'text-halo-width',1.6)}}
+ }
+ const font=['Noto Sans Bold'];
+ m.addSource('tanuki',{type:'geojson',data:{type:'FeatureCollection',features:[
+  {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[141.357427,43.05798],[141.346914,43.056483]]}},
+  {type:'Feature',properties:{t:'TANUKIKOJI ARCADE'},geometry:{type:'Point',coordinates:[141.3494,43.05683]}},
+  {type:'Feature',properties:{t:'ODORI PARK'},geometry:{type:'Point',coordinates:[141.3505,43.06045]}}]}});
+ m.addLayer({id:'tanuki-line',type:'line',source:'tanuki',filter:['==','$type','LineString'],layout:{'line-cap':'round'},paint:{'line-color':'#FF8FB1','line-width':['interpolate',['linear'],['zoom'],14,5,18,16],'line-opacity':.75}});
+ m.addLayer({id:'tanuki-lbl',type:'symbol',source:'tanuki',filter:['==','$type','Point'],layout:{'text-field':['get','t'],'text-font':font,'text-size':11,'text-letter-spacing':.12,'text-allow-overlap':true,'text-rotate':['case',['==',['get','t'],'TANUKIKOJI ARCADE'],8,0]},paint:{'text-color':['case',['==',['get','t'],'TANUKIKOJI ARCADE'],'#C2335F','#2E8C5A'],'text-halo-color':'#FFFFFF','text-halo-width':2}});
+}
 async function ensureMap(){
  if(PLOAD||LMAP)return;PLOAD=true;
  try{await loadGL()}catch(e){PLOAD=false;$('#pMap').innerHTML='<div class="empty" style="padding:40px 16px">Could not load the map. Check your connection, then tap Places again. The list below still works, and every place opens in Google Maps.</div>';return}
  PLOAD=false;$('#pMap').innerHTML='';
- const b=spotBounds();
- LMAP=new maplibregl.Map({container:'pMap',style:'https://tiles.openfreemap.org/styles/positron',bounds:b,fitBoundsOptions:{padding:30},maxZoom:19,pitchWithRotate:false,dragRotate:false,touchPitch:false,attributionControl:{compact:false,customAttribution:'OpenFreeMap'}});
+ LMAP=new maplibregl.Map({container:'pMap',style:'https://tiles.openfreemap.org/styles/positron',bounds:CORE,fitBoundsOptions:{padding:30},maxZoom:19,pitchWithRotate:false,dragRotate:false,touchPitch:false,attributionControl:{compact:false,customAttribution:'OpenFreeMap'}});
  LMAP.touchZoomRotate.disableRotation();LMAP.keyboard.disableRotation&&LMAP.keyboard.disableRotation();
  LMAP.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
- LMAP.on('style.load',()=>{for(const l of LMAP.getStyle().layers){if(l.layout&&l.layout['text-field']!==undefined){try{LMAP.setLayoutProperty(l.id,'text-field',EN)}catch(e){}}}drawMe()});
+ LMAP.on('style.load',()=>{for(const l of LMAP.getStyle().layers){if(l.layout&&l.layout['text-field']!==undefined){try{LMAP.setLayoutProperty(l.id,'text-field',EN)}catch(e){}}}try{themeMap()}catch(e){}drawMe()});
  LMAP.on('load',()=>{lockArea();drawPins(true)});
  setTimeout(()=>{LMAP.resize();drawPins(true)},60);
 }
@@ -1079,7 +1108,7 @@ function drawPins(fit){
   el.addEventListener('click',e=>{e.stopPropagation();selSpot(i,false)});
   LMK[i]=new maplibregl.Marker({element:el,anchor:'bottom-left',offset:[-4,2]}).setLngLat([x.lng,x.lat]).addTo(LMAP);pts.push([x.lng,x.lat])});
  drawMe();
- if(fit&&pts.length){const b=pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));LMAP.fitBounds(b,{padding:40,maxZoom:17,duration:0})}
+ if(fit&&pts.length){const b=PF==='All'?CORE:pts.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));LMAP.fitBounds(b,{padding:PF==='All'?0:40,maxZoom:17,duration:0})}
 }
 function drawMe(){if(!LMAP)return;if(LMEM){LMEM.remove();LMEM=null}
  const x=PSEL!=null&&spots()[PSEL],gj={type:'FeatureCollection',features:ME&&x?[{type:'Feature',geometry:{type:'LineString',coordinates:[[ME[1],ME[0]],[x.lng,x.lat]]}}]:[]};
