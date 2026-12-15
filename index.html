@@ -1033,10 +1033,14 @@ function loadLeaflet(){
  return new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.append(c);
   const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 }
-async function openPlaces(){
- renderPlaces();if(!spots().length)return;
- try{await loadLeaflet()}catch(e){$('#pMap').innerHTML='<div class="empty" style="padding:40px 16px">The map needs a connection the first time. The list below still works.</div>';return}
- if(!LMAP){
+let PLOAD=false;
+function openPlaces(){renderPlaces();if(LMAP)setTimeout(()=>{LMAP.invalidateSize();drawPins(true)},60)}
+async function ensureMap(){
+ if(PLOAD||LMAP)return;
+ PLOAD=true;
+ try{await loadLeaflet()}catch(e){PLOAD=false;$('#pMap').innerHTML='<div class="empty" style="padding:40px 16px">Could not load the map. Check your connection, then tap Places again. The list below still works.</div>';return}
+ PLOAD=false;
+ if(!LMAP){$('#pMap').innerHTML='';
   LMAP=L.map('pMap',{zoomControl:false,tap:true}).setView([43.057,141.353],16);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap © CARTO'}).addTo(LMAP);
   L.control.zoom({position:'bottomright'}).addTo(LMAP);LLAY=L.layerGroup().addTo(LMAP);
@@ -1065,6 +1069,7 @@ function renderPlaces(){
  const rows=all.map((x,i)=>({x,i,st:pstat(x)})).filter(r=>PF==='All'||r.x.cat===PF).sort((a,b)=>((b.st&&b.st.open)|0)-((a.st&&a.st.open)|0)||a.i-b.i);
  $('#pList').innerHTML=rows.map(({x,i,st})=>`<button type="button" class="spot${PSEL===i?' on':''}" data-sp="${i}"><span class="no" style="background:${pcol(x.cat)}">${i+1}</span><span style="min-width:0"><b>${esc(x.name)}</b><small>${esc([x.cat,x.note].filter(Boolean).join(' · '))}</small></span>${st?`<span class="otag ${st.cls}">${esc(st.t)}</span>`:''}</button>`).join('')+'<p class="pfoot">Hours are from Google Maps and can change, especially around holidays. Tap a place to find it on the map.</p>';
  drawPins(false);
+ if(!$('#pP').hidden)ensureMap();
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-pf]');if(f){PF=f.dataset.pf;PSEL=null;renderPlaces();drawPins(true);return}
  const sp=e.target.closest('[data-sp]');if(sp)selSpot(+sp.dataset.sp,true)});
@@ -1214,6 +1219,7 @@ function route(){const h=location.hash.slice(1),v=V.some(x=>x[0]===h)?h:'today';
  VIEW=v;renderHero();
  scrollTo(0,0)}
 addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(location.hash==='#lists'&&LMAP&&!$('#pP').hidden)setTimeout(()=>{LMAP.invalidateSize();drawPins(true)},80)});
 
 function renderAll(){renderHero();renderTop();renderToday();renderPlan();renderBudget();renderTasks();renderNotes();renderMore();renderRecap();renderPlaces()}
 route();renderAll();clocks();
